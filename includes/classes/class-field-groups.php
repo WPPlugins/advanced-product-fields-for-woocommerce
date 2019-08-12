@@ -1,0 +1,409 @@
+<?php
+
+namespace SW_WAPF\Includes\Classes {
+
+    use SW_WAPF\Includes\Models\Conditional;
+    use SW_WAPF\Includes\Models\ConditionalRule;
+    use SW_WAPF\Includes\Models\ConditionRule;
+    use SW_WAPF\Includes\Models\ConditionRuleGroup;
+    use SW_WAPF\Includes\Models\Field;
+    use SW_WAPF\Includes\Models\FieldGroup;
+
+    class Field_Groups
+    {
+
+        private static $all_groups_cache_key = 'field-groups-';
+        private static $field_group_cache_key = 'field-group-';
+        public static $allowed_html_minimal = array(
+            'a' => array(
+                'href' => array(),
+                'title' => array(),
+                'target' => array(),
+                'class' => array()
+            ),
+            'b' => array('class' => array()),
+            'em' => array('class' => array()),
+            'strong' => array('class' => array()),
+            'i' => array('class' => array()),
+            'span' => array('style' => array(),'class' => array()),
+            'ul' => array('class' => array()),
+            'ol' => array('class' => array()),
+            'li' => array('class' => array()),
+            'br' => array()
+        );
+
+        public static function field_group_to_raw_fields_json(FieldGroup $fg) {
+            $json_array = json_decode(json_encode($fg->fields),true);
+
+            foreach($json_array as &$field) {
+                // Everything in "options" has to be a property:
+                if (!empty($field["options"])) {
+                    foreach ($field["options"] as $k => $v) {
+                        $field[$k] = $v;
+                    }
+                    unset($field['options']);
+                }
+            }
+
+            return $json_array;
+        }
+
+        /**
+         * Will convert the JSON coming from to admin backend into a FieldGroup object.
+         * @param $raw
+         * @return FieldGroup
+         */
+        public static function raw_json_to_field_group($raw) {
+
+            $fg = new FieldGroup();
+
+            $fg->id = sanitize_text_field($raw['id']);
+            $fg->type = sanitize_text_field($raw['type']);
+
+            if(isset($raw['layout'])) {
+
+                if(isset($raw['layout']['labels_position']))
+                    $fg->layout['labels_position'] = sanitize_text_field($raw['layout']['labels_position']);
+
+                if(isset($raw['layout']['instructions_position']))
+                    $fg->layout['instructions_position'] = sanitize_text_field($raw['layout']['instructions_position']);
+
+                if(isset($raw['layout']['mark_required']))
+                    $fg->layout['mark_required'] = $raw['layout']['mark_required'] == 'true' ? true : false;
+
+                if(isset($raw['layout']['position']))
+                    $fg->layout['position'] = sanitize_text_field($raw['layout']['position']);
+
+            }
+
+            foreach($raw['fields'] as $raw_field) {
+
+                $field = new Field();
+                $field->id = sanitize_text_field($raw_field['id']);
+                $field->key = sanitize_text_field($raw_field['key']);
+                $field->label = wp_kses($raw_field['label'], self::$allowed_html_minimal);
+                $field->description = wp_kses($raw_field['description'], self::$allowed_html_minimal);
+                $field->type = sanitize_text_field($raw_field['type']);
+                $field->required = $raw_field['required'] == 'true' ? true : false;
+                if(isset($raw_field['class']))
+                    $field->class = sanitize_html_class($raw_field['class']);
+                if(isset($raw_field['width']))
+                    $field->width = intval($raw_field['width']);
+
+                if(isset($raw_field['choices'])) {
+                    $field->options['choices'] = array();
+                    foreach ($raw_field['choices'] as $raw_choice) {
+                        $choice = array(
+                            'slug'      => sanitize_text_field($raw_choice['slug']),
+                            'label'     => wp_kses($raw_choice['label'], self::$allowed_html_minimal),
+                            'selected'  =>  $raw_choice['selected'] == 'true' ? true : false
+                        );
+
+                        if(isset($raw_choice['pricing_type']))
+                            $choice['pricing_type'] = sanitize_text_field($raw_choice['pricing_type']);
+                        if(isset($raw_choice['pricing_amount']))
+                            $choice['pricing_amount'] = floatval($raw_choice['pricing_amount']);
+                        if(isset($raw_choice['color']))
+                            $choice['color'] = sanitize_text_field($raw_choice['color']);
+                        if(isset($raw_choice['image']) && filter_var($raw_choice['image'], FILTER_VALIDATE_URL) === true)
+                            $choice['image'] = esc_url_raw($raw_choice['color']);
+
+                        $field->options['choices'][] = $choice;
+                    }
+                }
+
+                if(isset($raw_field['placeholder']))
+                    $field->options['placeholder'] = sanitize_text_field($raw_field['placeholder']);
+                if(isset($raw_field['default']))
+                    $field->options['default'] = sanitize_text_field($raw_field['default']);
+
+                // Set other attributes as options.
+                foreach($raw_field as $k => $v) {
+                    if( in_array($k, ['id','key','label','description','default','placeholder','choices','conditionals','type','required','options','class','width','pricing','qty_based']) )
+                        continue;
+                    $field->options[sanitize_text_field($k)] = sanitize_textarea_field($v);
+                }
+
+                if(isset($raw_field['pricing'])) {
+                    $field->pricing->enabled = $raw_field['pricing']['enabled'] == 'true' ? true : false;
+                    $field->pricing->amount = (float) floatval(Helper::normalize_string_decimal($raw_field['pricing']['amount']));
+                    $field->pricing->type = sanitize_text_field($raw_field['pricing']['type']);
+                }
+
+                foreach($raw_field['conditionals'] as $raw_conditional) {
+
+                    $conditional = new Conditional();
+
+                    foreach($raw_conditional['rules'] as $raw_rule){
+                        $rule = new ConditionalRule();
+                        $rule->field = sanitize_text_field($raw_rule['field']);
+                        $rule->value = sanitize_text_field($raw_rule['value']);
+                        $rule->condition = sanitize_text_field($raw_rule['condition']); // make sure condition doesn't contain "<" or ">" as that is part of html entities.
+
+                        $conditional->rules[] = $rule;
+                    }
+
+                    $field->conditionals[] = $conditional;
+
+                }
+
+                $fg->fields[] = $field;
+
+            }
+
+            foreach($raw['conditions'] as $raw_condition) {
+                $condition = new ConditionRuleGroup();
+
+                foreach($raw_condition['rules'] as $raw_rule) {
+                    $rule = new ConditionRule();
+
+                    $rule->condition = sanitize_text_field($raw_rule['condition']);
+                    $rule->value = is_string($raw_rule['value']) ? sanitize_text_field($raw_rule['value']) : Enumerable::from($raw_rule['value'])->select(function($value){
+                        return array(
+                            'id'    => sanitize_text_field($value['id']),
+                            'text'  => sanitize_text_field($value['text'])
+                        );
+                    })->toArray();
+                    $rule->subject = sanitize_text_field($raw_rule['subject']);
+
+                    $condition->rules[] = $rule;
+                }
+
+                $fg->rules_groups[] = $condition;
+
+            }
+
+            return $fg;
+
+        }
+
+        /**
+         * Get all field groups
+         * @param $of_type string
+         * @return FieldGroup[]
+         */
+        public static function get_all($of_type) {
+
+            $cache_key = self::$all_groups_cache_key . $of_type;
+
+            $cached = Cache::get($cache_key);
+
+            if($cached === false) {
+
+                $posts = get_posts(array(
+                    'numberposts'               => -1,
+                    'post_type'                 => 'wapf_' . $of_type,
+                    'posts_per_page'            => -1,
+                    'post_status'               => 'publish',
+                    'update_post_meta_cache'    => false    // We don't have meta keys so don't allow an extra DB query to cache them.
+                ));
+
+                $groups = array();
+
+                foreach ($posts as $post) {
+                    $groups[] = maybe_unserialize($post->post_content);
+                }
+
+                $cached = $groups;
+
+                Cache::set($cache_key,$groups);
+
+            }
+
+            return $cached;
+        }
+
+        /**
+         * Get by the field group's ID.
+         * @param $id
+         * @throws
+         * @return FieldGroup | null
+         */
+        public static function get_by_id($id) {
+
+            global $post;
+
+            // Post ID is the current post we're viewing (handy for in backend)
+            if($post && $post->ID == $id && in_array($post->post_type, wapf_get_setting('cpts')))
+                return maybe_unserialize($post->post_content);
+
+            $cache_key = self::$field_group_cache_key . $id;
+
+            // Is this single group already in cache?
+            $cached = Cache::get($cache_key );
+            if($cached !== false) {
+                return $cached;
+            }
+
+            // The ID is not from the CPT but from the product meta directly.
+            if(strpos($id, 'p_') !== false) {
+                $the_group = maybe_unserialize(get_post_meta(intval(str_replace('p_','',$id)),'_wapf_fieldgroup', true));
+                Cache::set($cache_key,$the_group);
+                return $the_group;
+            }
+
+            // If all groups are already in cache, loop them to get the correct group.
+            $types = array('product');
+
+            foreach($types as $type) {
+                $all_groups_cached = Cache::get(self::$all_groups_cache_key . $type);
+
+                if($all_groups_cached !== false) {
+
+                    $the_group = Enumerable::from($all_groups_cached)->firstOrDefault(function($x) use($id) {
+                        return $x->id === $id;
+                    });
+
+                    if($the_group) {
+                        Cache::set($cache_key, $the_group);
+                        return $the_group;
+                    }
+                }
+            }
+
+            // Not in cache, fetch from DB
+            $post = get_post(intval($id));
+            if(!$post || !in_array($post->post_type,wapf_get_setting('cpts')))
+                return null;
+
+            // Add to cache and return
+            $cached = maybe_unserialize($post->post_content);
+            Cache::set($cache_key,$cached);
+
+            return $cached;
+
+        }
+
+        public static function get_by_ids(array $ids) {
+
+            $field_groups = array();
+
+            foreach($ids as $id) {
+
+                $field_group = self::get_by_id($id);
+                if($field_group)
+                    $field_groups[] = $field_group;
+            }
+
+            return $field_groups;
+
+        }
+
+        /**
+         * Get all field groups that pass conditions (and thus should be displayed)
+         * @return FieldGroup[]
+         */
+        public static function get_valid_field_groups($of_type) {
+
+            // Query for global field groups
+            $field_groups = Field_Groups::get_all($of_type);
+            $valid_field_groups = array();
+
+            foreach ($field_groups as $field_group) {
+                if(Conditions::is_field_group_valid($field_group))
+                    $valid_field_groups[] = $field_group;
+            }
+
+            return $valid_field_groups;
+
+        }
+
+        public static function get_valid_rule_groups(FieldGroup $field_group) {
+
+            $valids = [];
+
+            foreach ($field_group->rules_groups as $rules_group) {
+                if(Conditions::is_rule_group_valid($rules_group))
+                    $valids[] = $rules_group;
+            }
+
+            return $valids;
+
+        }
+
+        public static function product_has_field_group($product) {
+
+            // Allow an ID to be passed in
+            if(is_int($product))
+                $product = wc_get_product($product);
+
+            $field_group_on_product = get_post_meta($product->get_id(),'_wapf_fieldgroup', true);
+
+            if(!empty($field_group_on_product))
+                return true;
+
+            $field_groups = Field_Groups::get_all('product');
+
+            foreach ($field_groups as $group) {
+
+                if(Conditions::is_field_group_valid_for_product($group,$product))
+                    return true;
+
+            }
+
+            return false;
+
+        }
+
+        /**
+         * save or update a post with a field group. If post_id is give, we update. Otherwise, insert.
+         * @param FieldGroup $fg
+         * @param $post_type
+         * @param null $post_id
+         * @param null $post_title
+         * @param null $status
+         * @return int
+         */
+        public static function save(FieldGroup $fg, $post_type = 'wapf_product', $post_id = null, $post_title = null, $status = null) {
+
+            $post_type = strtolower($post_type);
+            $fg->type = $post_type;
+
+            $save = array(
+                'post_type' => $post_type
+            );
+
+            if($post_id != null) {
+                $save['ID'] = $post_id;
+                $fg->id = $post_id;
+            }
+
+            if($status != null)
+                $save['post_status'] = $status;
+
+            if($post_title != null)
+                $save['post_title'] = sanitize_text_field($post_title);
+
+            $save['post_content'] = wp_slash(serialize($fg));
+
+            // Update or insert the post.
+            if($post_id)
+                $id = wp_update_post($save);
+            else {
+                // First insert
+                $id = wp_insert_post($save);
+
+                // Then update the returned ID on the Field Group.
+                $fg->id = $id;
+                $update_data = array(
+                    'ID'            => $id,
+                    'post_content'  => wp_slash(serialize($fg))
+                );
+                // And update DB
+                wp_update_post($update_data);
+            }
+
+            return $id;
+        }
+
+        public static function has_pricing_logic($groups) {
+            return Enumerable::from($groups)->any(function($group){
+                return Enumerable::from($group->fields)->any(function($field) {
+                    return $field->pricing_enabled();
+                });
+            });
+        }
+
+    }
+
+}
