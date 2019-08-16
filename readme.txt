@@ -6,7 +6,7 @@ Tested up to: 5.2.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 
 Customize WooCommerce product pages with powerful and intuitive fields ( = product add-ons).
 
@@ -14,24 +14,48 @@ Customize WooCommerce product pages with powerful and intuitive fields ( = produ
 
 Advaced Product Fields allows you to add custom input fields to your WooCommerce product pages. Whether you want to create a pizza configurator or simply add a few extra options, this plugin has got you covered!
 
+= Quick Links =
+
+* [&raquo; Demos](https://product-demo.studiowombat.com/)
+* [&raquo; More info](https://studiowombat.com/plugin/advanced-product-fields-for-woocommerce/)
+
 = Features =
 
 * Intuitive and beautiful backend builder which looks like Advanced Custom Fields.
-* 9 different input types to choose from
-  * Text
-  * Text area
-  * Email
-  * URL
-  * Number
-  * Select (dropdown)
-  * Checkboxes
-  * Radio buttons
-  * True/false
+* 9 different form elements to choose from
+  * **Text field** - Normal text field
+  * **Text area** - For multi-line text
+  * **Email** - To accept only email addresses
+  * **URL** - To accept only links (URLs)
+  * **Number** - To accept numbers (both decimal or whole numbers)
+  * **Select (drop-down)** - To select one option from a list
+  * **Checkboxes** - To choose one or more options
+  * **Radio buttons** - To select one option from multiple options
+  * **True/false** - A "yes/no" checkbox
 * Conditional logic (show/hide fields based on other fields)
 * Dynamic product price: Change the price depending on field value(s)
 * Optimized for speed and faster than other plugins in this genre
 * Visibility options: decide on which product(s) to show your fields
 * Translation-ready
+
+= Requirements =
+
+ * WooCommerce 3.2.0 or higher
+ * WordPress 4.7 or higher
+ * PHP 5.6 or higher
+
+= Premium Features =
+
+* Everything from the free version, plus:
+* Quantity-based fields: repeat fields if your visitors change product quantity.
+* More field types:
+  * **Image swatches** - multi and single choice options with images.
+  * **Color swatches** - multi and single color options.
+* More pricing options: quantity-based pricing and percentage-based pricing.
+* Actions & filters so you can extend the plugin with additional features.
+* More options to style the fields.
+
+Find out more about the [pro version here](https://studiowombat.com/plugin/advanced-product-fields-for-woocommerce/)
 
  == Installation ==
 
@@ -51,6 +75,9 @@ Advaced Product Fields allows you to add custom input fields to your WooCommerce
 Coming soon…
 
 == Changelog ==
+
+= 1.0.1 =
+ * HTML Changes so it can more easily be styled with CSS
 
 = 1.0.0 =
 

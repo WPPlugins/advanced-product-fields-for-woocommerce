@@ -156,7 +156,7 @@ namespace SW_WAPF\Includes\Classes
             if($show_required_symbol && $field->required)
                 $label .= ' <abbr class="required" title="' . esc_attr__( 'required', 'woocommerce' ) . '">*</abbr>';
 
-            if($field->pricing_enabled() && empty($field->options['choices']))
+            if($field->pricing_enabled() && $field->type !== 'true-false' && empty($field->options['choices']))
                 $label .= ' <span class="wapf-pricing-hint">('. Helper::format_pricing_hint($field->pricing->type, $field->pricing->amount) .')</span>';
 
             return $label;

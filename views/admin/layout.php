@@ -24,8 +24,8 @@ use SW_WAPF\Includes\Classes\Field_Groups;
                     'options'           => array(
                         'above'         => __('Above the field', 'sw-wapf'),
                         'below'         => __('Below the field', 'sw-wapf'),
-                        'left'          => __('Left from the field', 'sw-wapf'),
-                        'right'         => __('Right from the field', 'sw-wapf'),
+                        /*'left'          => __('Left from the field', 'sw-wapf'),
+                        'right'         => __('Right from the field', 'sw-wapf'),*/
                     ),
                     'is_field_setting'  => false
                 ));

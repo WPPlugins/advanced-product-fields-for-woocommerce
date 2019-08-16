@@ -103,10 +103,6 @@ namespace SW_WAPF\Includes\Classes {
                             $choice['pricing_type'] = sanitize_text_field($raw_choice['pricing_type']);
                         if(isset($raw_choice['pricing_amount']))
                             $choice['pricing_amount'] = floatval($raw_choice['pricing_amount']);
-                        if(isset($raw_choice['color']))
-                            $choice['color'] = sanitize_text_field($raw_choice['color']);
-                        if(isset($raw_choice['image']) && filter_var($raw_choice['image'], FILTER_VALIDATE_URL) === true)
-                            $choice['image'] = esc_url_raw($raw_choice['color']);
 
                         $field->options['choices'][] = $choice;
                     }

@@ -8,7 +8,7 @@ if(!empty($model['field']->conditionals))
 
 if(!empty($model['field']->options['choices'])) {
 
-    echo '<div class="wapf-radio">';
+    echo '<div class="wapf-radios">';
 
     foreach ($model['field']->options['choices'] as $option) {
 
@@ -32,14 +32,19 @@ if(!empty($model['field']->options['choices'])) {
             $attributes['data-wapf-pricetype'] = $option['pricing_type'];
         }
 
+        $wrapper_classes = array('wapf-checkable');
+        if(isset($attributes['checked']))
+            $wrapper_classes[] = 'wapf-checked';
+
         echo sprintf(
-            '<div><input %s /><label for="%s" class="wapf-input-label">%s</label></div>',
+            '<div class="%s"><label for="%s" class="wapf-input-label"><input %s /><span class="wapf-label-text">%s</span></label></div>',
+            join(' ',$wrapper_classes),
+            'wapf_field_' . $model['field']->id .'_' . $option['slug'],
             Enumerable::from($attributes)->join(function($value,$key) {
                 if($value)
                     return $key . '="' . esc_attr($value) .'"';
                 else return $key;
             },' '),
-            'wapf_field_' . $model['field']->id .'_' . $option['slug'],
             esc_html($option['label']) . (isset($option['pricing_type']) && $option['pricing_type'] === 'none' ? '' : ' <span class="wapf-pricing-hint">('. Helper::format_pricing_hint($option['pricing_type'], $option['pricing_amount']) .')</span>')
         );
 
