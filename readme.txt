@@ -6,7 +6,7 @@ Tested up to: 5.2.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 
 Customize WooCommerce product pages with powerful and intuitive fields ( = product add-ons).
 
@@ -75,6 +75,9 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+= 1.0.2 =
+ * Update: Made frontend Javascript file 19% smaller, to 5.9kb.
 
 = 1.0.1 =
  * HTML Changes so it can more easily be styled with CSS

@@ -14,8 +14,8 @@ namespace SW_WAPF\Includes\Classes {
                 array(
                     'type'          => 'text',
                     'conditions'    => array(
-                        array('value' => '==empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
-                        array('value' => '!=empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
+                        array('value' => 'empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
+                        array('value' => '!empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
                         array('value' => '==', 'label' => __('Value is equal to','sw-wapf'), 'type' => 'text'),
                         array('value' => '!=', 'label' => __('Value is not equal to','sw-wapf'), 'type' => 'text'),
                         array('value' => '==contains', 'label' => __('Value contains (Pro only)','sw-wapf'), 'type' => 'text', 'pro' => true),
@@ -24,8 +24,8 @@ namespace SW_WAPF\Includes\Classes {
                 array(
                     'type'          => 'email',
                     'conditions'    => array(
-                        array('value' => '==empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
-                        array('value' => '!=empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
+                        array('value' => 'empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
+                        array('value' => '!empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
                         array('value' => '==', 'label' => __('Value is equal to','sw-wapf'), 'type' => 'text'),
                         array('value' => '!=', 'label' => __('Value is not equal to','sw-wapf'), 'type' => 'text'),
                         array('value' => '==contains', 'label' => __('Value contains (Pro only)','sw-wapf'), 'type' => 'text', 'pro' => true),
@@ -34,8 +34,8 @@ namespace SW_WAPF\Includes\Classes {
                 array(
                     'type'          => 'url',
                     'conditions'    => array(
-                        array('value' => '==empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
-                        array('value' => '!=empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
+                        array('value' => 'empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
+                        array('value' => '!empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
                         array('value' => '==', 'label' => __('Value is equal to','sw-wapf'), 'type' => 'text'),
                         array('value' => '!=', 'label' => __('Value is not equal to','sw-wapf'), 'type' => 'text'),
                         array('value' => '==contains', 'label' => __('Value contains (Pro only)','sw-wapf'), 'type' => 'text', 'pro' => true),
@@ -44,8 +44,8 @@ namespace SW_WAPF\Includes\Classes {
                 array(
                     'type'          => 'number',
                     'conditions'    => array(
-                        array('value' => '==empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
-                        array('value' => '!=empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
+                        array('value' => 'empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
+                        array('value' => '!empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
                         array('value' => '==', 'label' => __('Value is equal to','sw-wapf'), 'type' => 'text'),
                         array('value' => '!=', 'label' => __('Value is not equal to','sw-wapf'), 'type' => 'text'),
                         array('value' => 'gt', 'label' => __('Value is greater than','sw-wapf'), 'type' => 'number'),
@@ -56,8 +56,8 @@ namespace SW_WAPF\Includes\Classes {
                 array(
                     'type'          => 'textarea',
                     'conditions'    => array(
-                        array('value' => '==empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
-                        array('value' => '!=empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
+                        array('value' => 'empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
+                        array('value' => '!empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
                         array('value' => '==', 'label' => __('Value is equal to','sw-wapf'), 'type' => 'text'),
                         array('value' => '!=', 'label' => __('Value is not equal to','sw-wapf'), 'type' => 'text'),
                         array('value' => '==contains', 'label' => __('Value contains (Pro only)','sw-wapf'), 'type' => 'text', 'pro' => true),
@@ -65,30 +65,30 @@ namespace SW_WAPF\Includes\Classes {
                 ), array(
                     'type'          => 'true-false',
                     'conditions'    => array(
-                        array('value' => '==checked', 'label' => __('Is checked', 'sw-wapf'), 'type' => false),
-                        array('value' => '!=checked', 'label' => __('Is not checked', 'sw-wapf'), 'type' => false)
+                        array('value' => 'check', 'label' => __('Is checked', 'sw-wapf'), 'type' => false),
+                        array('value' => '!check', 'label' => __('Is not checked', 'sw-wapf'), 'type' => false)
                     )
                 ), array(
                     'type'          => 'select',
                     'conditions'    => array(
-                        array('value' => '==empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
-                        array('value' => '!=empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
+                        array('value' => 'empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
+                        array('value' => '!empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
                         array('value' => '==', 'label' => __('Value is equal to','sw-wapf'), 'type' => 'options'),
                         array('value' => '!=', 'label' => __('Value is not equal to','sw-wapf'), 'type' => 'options'),
                     )
                 ), array(
                     'type'          => 'checkboxes',
                     'conditions'    => array(
-                        array('value' => '==empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
-                        array('value' => '!=empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
+                        array('value' => 'empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
+                        array('value' => '!empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
                         array('value' => '==', 'label' => __('Value is equal to','sw-wapf'), 'type' => 'options'),
                         array('value' => '!=', 'label' => __('Value is not equal to','sw-wapf'), 'type' => 'options'),
                     )
                 ), array(
                     'type'          => 'radio',
                     'conditions'    => array(
-                        array('value' => '==empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
-                        array('value' => '!=empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
+                        array('value' => 'empty', 'label' => __('Value is empty','sw-wapf'), 'type' => false),
+                        array('value' => '!empty', 'label' => __('Value is any value','sw-wapf'), 'type' => false),
                         array('value' => '==', 'label' => __('Value is equal to','sw-wapf'), 'type' => 'options'),
                         array('value' => '!=', 'label' => __('Value is not equal to','sw-wapf'), 'type' => 'options'),
                     )

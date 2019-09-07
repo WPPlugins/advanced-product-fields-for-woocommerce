@@ -254,7 +254,7 @@ namespace SW_WAPF\Includes\Controllers {
         }
 
         public function woocommerce_settings_tab($tabs) {
-            $tabs['wapf_settings'] = __( 'Custom fields', 'sw-wapf' );
+            $tabs['wapf_settings'] = __( 'Product fields', 'sw-wapf' );
             return $tabs;
         }
         #endregion
