@@ -11,9 +11,9 @@ if(!empty($model['field']->options['choices'])) {
     echo '<div class="wapf-radios">';
 
     foreach ($model['field']->options['choices'] as $option) {
-
+        $unique = mt_rand(10000,99999);
         $attributes = array(
-            'id'            => 'wapf_field_' . $model['field']->id .'_' . $option['slug'],
+            'id'            => $unique, //'wapf_field_' . $model['field']->id .'_' . $option['slug'],
             'name'          => sprintf('wapf[field_%s]', $model['field']->id),
             'class'         => 'wapf-input',
             'type'          => 'radio',
@@ -39,7 +39,7 @@ if(!empty($model['field']->options['choices'])) {
         echo sprintf(
             '<div class="%s"><label for="%s" class="wapf-input-label"><input %s /><span class="wapf-label-text">%s</span></label></div>',
             join(' ',$wrapper_classes),
-            'wapf_field_' . $model['field']->id .'_' . $option['slug'],
+            $unique, //'wapf_field_' . $model['field']->id .'_' . $option['slug'],
             Enumerable::from($attributes)->join(function($value,$key) {
                 if($value)
                     return $key . '="' . esc_attr($value) .'"';

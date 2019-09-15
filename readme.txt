@@ -2,11 +2,11 @@
 Contributors: studiowombat,maartenbelmans
 Tags: woocommerce, custom fields, product, addon, acf
 Requires at least: 4.5
-Tested up to: 5.2.2
+Tested up to: 5.2.3
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 
 Customize WooCommerce product pages with powerful and intuitive fields ( = product add-ons).
 
@@ -75,6 +75,9 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+= 1.0.3 =
+ * Update: added support for "quick view" and "product table" plugins.
 
 = 1.0.2 =
  * Update: Made frontend Javascript file 19% smaller, to 5.9kb.

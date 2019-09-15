@@ -210,10 +210,6 @@ namespace SW_WAPF\Includes\Classes {
             if(empty($field_group->rules_groups))
                 return true;
 
-            // Just in case.
-            if(!is_product())
-                return false;
-
             // Check rule group validity (in "or" fashion)
             foreach ($field_group->rules_groups as $rule_group) {
                 if(self::is_rule_group_valid($rule_group))
