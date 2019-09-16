@@ -13,14 +13,11 @@ namespace SW_WAPF\Includes\Controllers {
         public function __construct()
         {
 
-            // Bail early if Woo isn't activated.
             if(!$this->is_woocommerce_active())
                 return;
 
-            // Cover the basics
             add_action( 'wp_enqueue_scripts', array($this, 'register_assets') );
 
-            // Single product page logic
             new Product_Controller();
 
         }

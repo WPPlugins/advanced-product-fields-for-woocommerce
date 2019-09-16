@@ -11,7 +11,7 @@ namespace SW_WAPF\Includes\Classes {
         public function get_columns() {
 
             $table_columns = array(
-                'cb'                => '<input type="checkbox" />', // to display the checkbox for bulk operations.
+                'cb'                => '<input type="checkbox" />', 
                 'post_title'        => __( 'Title', 'sw-wapf' ),
                 'type'              => __('Type', 'sw-wapf'),
                 'fields'            => __('Fields', 'sw-wapf'),
@@ -209,7 +209,6 @@ namespace SW_WAPF\Includes\Classes {
             $status_links = array();
 
 
-            // Always show 'all'
             $status_links['all'] = sprintf('<a href="%s" class="%s">%s</a> (%d)', admin_url('admin.php?page=wapf-field-groups'), $status === 'all' ? 'current' : '',  __('All'), $counts['all']);
 
             if($counts['publish']>0)
@@ -226,18 +225,15 @@ namespace SW_WAPF\Includes\Classes {
 
         public function prepare_items() {
 
-            // Columns
             $columns                = $this->get_columns();
             $hidden                 = array();
             $sortable               = $this->get_sortable_columns();
             $this->_column_headers  = array($columns, $hidden, $sortable);
 
-            // Config
-            $items_per_page         = 10; // TODO: get from a screen option.
+            $items_per_page         = 10; 
             $page                   = isset($_GET['paged']) ? $_GET['paged'] : 1;
             $status                 = $this->get_current_post_status();
 
-            // Options for get_posts()
             $query_options = array(
                 'post_type'     => wapf_get_setting('cpts'),
                 'numberposts'   => $items_per_page,
@@ -245,24 +241,20 @@ namespace SW_WAPF\Includes\Classes {
                 'post_status'   => $status === 'all' ? array('publish','draft') : $status
             );
 
-            // Pagination
             $this->set_pagination_args(array(
                 'total_items' => $this->get_all_counts()[$status],
                 'per_page'    => $items_per_page
             ));
 
-            // Handle sorting
             if(!empty($_GET['orderby']))
                 $query_options['orderby'] = $_GET['orderby'];
 
             if(!empty($_GET['order']))
                 $query_options['order'] = strtoupper($_GET['order']);
 
-            // Process bulk actions
             $this->process_bulk_actions();
 
 
-            // Finally, get the data
             $posts = get_posts($query_options);
             $this->items = $posts;
 

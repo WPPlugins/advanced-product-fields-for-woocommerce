@@ -18,11 +18,6 @@ namespace SW_WAPF\Includes\Classes
         );
 
         #region General views
-        /**
-         * Echo a view
-         * @param $view
-         * @param $model
-         */
         public static function partial($view, $model = null)
         {
             ob_start();
@@ -31,13 +26,6 @@ namespace SW_WAPF\Includes\Classes
             echo ob_get_clean();
         }
 
-        /**
-         * return a view.
-         * @param $view
-         * @param $model
-         *
-         * @return string
-         */
         public static function view($view, $model = null)
         {
             ob_start();
@@ -177,7 +165,7 @@ namespace SW_WAPF\Includes\Classes
             if($field->required)
                 $field_attributes['required'] = '';
 
-            if($field->type !== 'select' && $field->pricing_enabled() ) { // Select lists will have to pricing attributes on their <option> elements.
+            if($field->type !== 'select' && $field->pricing_enabled() ) { 
                 $field_attributes['data-wapf-price'] = $field->pricing->amount;
                 $field_attributes['data-wapf-pricetype'] = $field->pricing->type;
             }

@@ -22,30 +22,25 @@ namespace SW_WAPF\Includes\Controllers {
 
         public function __construct()
         {
-            // Cover the basics
             add_action( 'admin_enqueue_scripts',                                array($this, 'register_assets') );
             add_action('admin_menu',                                            array($this, 'admin_menus'));
             add_filter('plugin_action_links_' . wapf_get_setting('basename'),   array($this, 'add_plugin_action_links'));
 
-            // Setup screen and post saving
             add_action('current_screen',                                        array($this, 'setup_screen'));
             add_action('admin_notices',                                         array($this, 'display_preloader'));
             foreach(wapf_get_setting('cpts') as $cpt) {
                 add_action('save_post_' . $cpt,                                 array($this, 'save_post'), 10, 3);
             }
 
-            // WooCommerce settings screen
             add_filter('woocommerce_settings_tabs_array',                       array($this,'woocommerce_settings_tab'), 100);
             add_action('woocommerce_settings_tabs_wapf_settings',               array($this,'woocommerce_settings_screen'));
             add_action( 'woocommerce_update_options_wapf_settings',             array($this, 'update_woo_settings') );
 
-            // WooCommerce "edit product" screen
             add_filter( 'woocommerce_product_data_tabs',                        array($this, 'add_product_tab'));
             add_action( 'woocommerce_product_data_panels',                      array($this, 'customfields_options_product_tab_content') );
             add_action( 'woocommerce_process_product_meta_simple',              array($this, 'save_fieldgroup_on_product'));
             add_action( 'woocommerce_process_product_meta_variable',            array($this, 'save_fieldgroup_on_product'));
 
-            // Ajax
             add_action('wp_ajax_wapf_search_products',                          array($this, 'search_woo_products'));
             add_action('wp_ajax_wapf_search_coupons',                           array($this, 'search_woo_coupons'));
             add_action('wp_ajax_wapf_search_tags',                              array($this, 'search_woo_tags'));
@@ -67,10 +62,8 @@ namespace SW_WAPF\Includes\Controllers {
                 $version = wapf_get_setting('version');
 
                 wp_enqueue_style('wapf-admin-css', $url . 'css/admin.min.css', array(), $version);
-                wp_enqueue_script('wapf-admin-js', $url . 'js/admin.min.js', array('jquery','wp-color-picker'), $version, false); // Make sure colorpicker is loaded as well.
-                // Styles & scripts for media selector
+                wp_enqueue_script('wapf-admin-js', $url . 'js/admin.min.js', array('jquery','wp-color-picker'), $version, false); 
                 wp_enqueue_media();
-                // Add the color picker css file
                 wp_enqueue_style( 'wp-color-picker' );
 
                 wp_localize_script( 'wapf-admin-js', 'wapf_language',array(
@@ -84,7 +77,6 @@ namespace SW_WAPF\Includes\Controllers {
                     'isWooProductScreen'    => $this->is_screen('product')
                 ));
 
-                // Don't do autosave
                 wp_dequeue_script('autosave');
             }
 
@@ -131,14 +123,12 @@ namespace SW_WAPF\Includes\Controllers {
             if($fg === null)
                 return false;
 
-            // Unhook to avoid infinite loop when calling wp_update_post (see note: https://codex.wordpress.org/Plugin_API/Action_Reference/save_post)
             foreach(wapf_get_setting('cpts') as $cpt) {
                 remove_action('save_post_' . $cpt, array($this, 'save_post'), 10);
             }
 
             Field_Groups::save($fg,$post->post_type,null,$post->post_title . ' - '. __('Copy','sw-wapf'), 'publish' );
 
-            // Re-hook
             foreach(wapf_get_setting('cpts') as $cpt) {
                 remove_action( 'save_post_' . $cpt, array($this, 'save_post'),10 );
             }
@@ -167,7 +157,6 @@ namespace SW_WAPF\Includes\Controllers {
 
             $this->display_field_group_fields(true);
 
-            // Hide field group settings and make them default to only the product.
             echo '<div style="display:none;">';
             $this->display_field_group_conditions(true);
             echo '</div>';
@@ -179,7 +168,6 @@ namespace SW_WAPF\Includes\Controllers {
         }
 
         public function save_fieldgroup_on_product($post_id) {
-            // Nothing filled out - remove if it already existed
             if(empty($_POST['wapf-fields']) ||
                 empty($_POST['wapf-conditions']) ||
                 empty($_POST['wapf-layout'])) {
@@ -227,16 +215,6 @@ namespace SW_WAPF\Includes\Controllers {
                 'desc'      => __( "Show on the checkout page.", 'sw-wapf' ),
                 'desc_tip'  => __('When a user has filled out your fields, should they be summarized on their checkout page?', 'sw-wapf')
             );
-
-            /*
-            $settings[] = array(
-                'name'      => __( "Show on order", 'sw-wapf' ),
-                'id'        => 'wapf_settings_show_in_order',
-                'type'      => 'checkbox',
-                'desc'      => __( "Show on the order detail page.", 'sw-wapf' ),
-                'default'   => 'yes',
-                'desc_tip'  => __('When a user has filled out your fields, should they be summarized on their order detail page?', 'sw-wapf')
-            );*/
 
             $settings[] = array(
                 'name'      => __( '"Add to cart" button text', 'sw-wapf' ),
@@ -320,32 +298,26 @@ namespace SW_WAPF\Includes\Controllers {
 
         #region Save to Backend
 
-        public function save_post($post_id, $post/*, $update*/) {
+        public function save_post($post_id, $post) {
 
-            // Don't do anything when this is a revision or autosave.
             if (defined('DOING_AUTOSAVE') || is_int(wp_is_post_autosave($post)) || is_int(wp_is_post_revision($post))) {
                 return;
             }
 
-            // AJAX? Not used here
             if (defined('DOING_AJAX') && DOING_AJAX) {
                 return;
             }
 
-            // Don't save an auto-draft
             if (isset($post->post_status) && $post->post_status === 'auto-draft')
                 return;
 
-            // Bail early if request is unauthorized.
             if( !current_user_can(wapf_get_setting('capability')) ) {
                 return;
             }
 
-            // Verify nonce
             if(wp_verify_nonce($_POST['_wpnonce'],'update-post_' . $post_id) === false)
                 return;
 
-            // Don't save when already 3 items.
             $type = $_REQUEST['wapf-fieldgroup-type'];
             if(array_sum((array)wp_count_posts($type)) < $this->clamp)
                 $this->save($post_id, true);
@@ -354,7 +326,6 @@ namespace SW_WAPF\Includes\Controllers {
 
         private function save($post_id, $saving_cpt = true) {
 
-            // Clear all cache as it will be stale.
             Cache::clear();
 
             $raw = array(
@@ -375,22 +346,18 @@ namespace SW_WAPF\Includes\Controllers {
 
             $fg = Field_Groups::raw_json_to_field_group($raw);
 
-            // We're saving from the cpt (global field group)
             if($saving_cpt) {
-                // Unhook to avoid infinite loop when calling wp_update_post (see note: https://codex.wordpress.org/Plugin_API/Action_Reference/save_post)
                 foreach(wapf_get_setting('cpts') as $cpt) {
                     remove_action('save_post_' . $cpt, array($this, 'save_post'), 10);
                 }
 
                 Field_Groups::save($fg,$_REQUEST['wapf-fieldgroup-type'], $post_id);
 
-                // Re-hook
                 foreach(wapf_get_setting('cpts') as $cpt) {
                     remove_action( 'save_post_' . $cpt, array($this, 'save_post'),10 );
                 }
             } else {
-                $fg->id = 'p_' . $fg->id; // Prefix the ID so we know this is from a single product instead of the custom post type.
-                // We're saving on the product itself
+                $fg->id = 'p_' . $fg->id; 
                 update_post_meta( $post_id, '_wapf_fieldgroup', wp_slash(serialize($fg)));
             }
 
@@ -415,12 +382,10 @@ namespace SW_WAPF\Includes\Controllers {
         public function setup_screen() {
 
 
-            // If on main list screen
             if($this->is_screen('woocommerce_page_wapf-field-groups')) {
                $this->maybe_duplicate();
             }
 
-            // If on "add field group" screens, add metaboxes
             $cpts = wapf_get_setting('cpts');
             if($this->is_screen($cpts)) {
 
@@ -477,7 +442,6 @@ namespace SW_WAPF\Includes\Controllers {
 
         private function create_layout_model($for_product_admin = false) {
 
-            // Defaults
            $fg = new FieldGroup();
            $model = array(
                'layout' => $fg->layout,
@@ -499,7 +463,6 @@ namespace SW_WAPF\Includes\Controllers {
 
         private function create_conditions_model($for_product_admin = false) {
 
-            // Defaults.
             $model = array(
                 'condition_options' => Conditions::get_fieldgroup_visibility_conditions(),
                 'conditions'        => array(),
@@ -508,8 +471,6 @@ namespace SW_WAPF\Includes\Controllers {
 
             global $post;
 
-            // We're showing this on the WC product edit screen, so we set the conditions
-            // ourselves to match the product.
             if(is_bool($for_product_admin) && $for_product_admin) {
 
                 $field_group_raw = get_post_meta($post->ID, '_wapf_fieldgroup', true);
@@ -535,7 +496,6 @@ namespace SW_WAPF\Includes\Controllers {
 
         private function create_field_group_model($for_product_admin = false) {
 
-            // Defaults.
             $model = array(
                 'fields'            => array(),
                 'condition_options' => Conditions::get_field_visibility_conditions(),

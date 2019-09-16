@@ -20,11 +20,6 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
-        /**
-         * Converts an object or array to a string suitable to print in a HTML attribute.
-         * @param $thing Object or array
-         * @return string
-         */
         public static function thing_to_html_attribute_string($thing){
 
             $encoded = wp_json_encode($thing);
@@ -51,12 +46,6 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
-        /**
-         * Normalize string decimal
-         *
-         * Changes 'xx.xxx,xx' to 'xxxxx.xx'
-         *
-         */
         public static function normalize_string_decimal($number)
         {
             return preg_replace('/\.(?=.*\.)/', '', (str_replace(',', '.', $number)));

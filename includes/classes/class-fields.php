@@ -324,21 +324,17 @@ namespace SW_WAPF\Includes\Classes {
             return $_REQUEST['wapf'][$field_name];
         }
 
-        public static function pricing_value(Field $field, $base_price, $qty, $raw_value, $is_clone = false) {
-            // Bail early
+        public static function pricing_value(Field $field, $raw_value) {
+
             if(empty($raw_value))
-                return 0;
+                return array();
 
-            // Checkbox wasn't checked.
             if($field->type === 'true-false' && $raw_value == '0')
-                return 0;
+                return array();
 
-            // If this isn't quantity pricing and it's a clone, skip pricing as we have already set the pricing on the 1st (main) item
+            $pricing = array();
 
-            // It's a choice field, pricing is on the choices.
-            if(!empty($field->options['choices'])) {
-
-                $total = 0;
+            if( $field->is_choice_field() ) {
 
                 foreach ((array) $raw_value as $rv) {
 
@@ -349,25 +345,23 @@ namespace SW_WAPF\Includes\Classes {
                     if(!$choice || $choice['pricing_type'] === 'none')
                         continue;
 
-                    $total += self::do_pricing($choice['pricing_type'],$choice['pricing_amount'],$base_price,$qty);
-                }
+                    $pricing[] = array('value' => $choice['pricing_amount'], 'type' => $choice['pricing_type']);
 
-                return $total;
+                }
+                return $pricing;
 
             }
 
-            // Field is "normal" pricing field/
-            return self::do_pricing($field->pricing->type,$field->pricing->amount,$base_price,$qty);
+            $pricing[] = array('value' => $field->pricing->amount, 'type' => $field->pricing->type);
 
+            return $pricing;
         }
 
         public static function value_to_string(Field $field, $raw_value, $include_price_label = true) {
 
             if($include_price_label) {
 
-                // Pricing field has options. We'll append the pricing indication to the labels.
                 if(!empty($field->options['choices'])) {
-                    // Raw value is an array with the option text
                     $labels = array();
 
                     foreach ((array) $raw_value as $rv) {
@@ -395,8 +389,7 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
-        private static function do_pricing($pricing_type, $amount, $base_price, $qty) {
-            // Fixed fee
+        public static function do_pricing($amount, $qty) {
             return (float) $amount/$qty;
         }
 

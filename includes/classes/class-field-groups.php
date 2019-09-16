@@ -36,7 +36,6 @@ namespace SW_WAPF\Includes\Classes {
             $json_array = json_decode(json_encode($fg->fields),true);
 
             foreach($json_array as &$field) {
-                // Everything in "options" has to be a property:
                 if (!empty($field["options"])) {
                     foreach ($field["options"] as $k => $v) {
                         $field[$k] = $v;
@@ -48,11 +47,6 @@ namespace SW_WAPF\Includes\Classes {
             return $json_array;
         }
 
-        /**
-         * Will convert the JSON coming from to admin backend into a FieldGroup object.
-         * @param $raw
-         * @return FieldGroup
-         */
         public static function raw_json_to_field_group($raw) {
 
             $fg = new FieldGroup();
@@ -113,7 +107,6 @@ namespace SW_WAPF\Includes\Classes {
                 if(isset($raw_field['default']))
                     $field->options['default'] = sanitize_text_field($raw_field['default']);
 
-                // Set other attributes as options.
                 foreach($raw_field as $k => $v) {
                     if( in_array($k, ['id','key','label','description','default','placeholder','choices','conditionals','type','required','options','class','width','pricing','qty_based']) )
                         continue;
@@ -134,7 +127,7 @@ namespace SW_WAPF\Includes\Classes {
                         $rule = new ConditionalRule();
                         $rule->field = sanitize_text_field($raw_rule['field']);
                         $rule->value = sanitize_text_field($raw_rule['value']);
-                        $rule->condition = sanitize_text_field($raw_rule['condition']); // make sure condition doesn't contain "<" or ">" as that is part of html entities.
+                        $rule->condition = sanitize_text_field($raw_rule['condition']); 
 
                         $conditional->rules[] = $rule;
                     }
@@ -173,11 +166,6 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
-        /**
-         * Get all field groups
-         * @param $of_type string
-         * @return FieldGroup[]
-         */
         public static function get_all($of_type) {
 
             $cache_key = self::$all_groups_cache_key . $of_type;
@@ -191,7 +179,7 @@ namespace SW_WAPF\Includes\Classes {
                     'post_type'                 => 'wapf_' . $of_type,
                     'posts_per_page'            => -1,
                     'post_status'               => 'publish',
-                    'update_post_meta_cache'    => false    // We don't have meta keys so don't allow an extra DB query to cache them.
+                    'update_post_meta_cache'    => false    
                 ));
 
                 $groups = array();
@@ -209,36 +197,26 @@ namespace SW_WAPF\Includes\Classes {
             return $cached;
         }
 
-        /**
-         * Get by the field group's ID.
-         * @param $id
-         * @throws
-         * @return FieldGroup | null
-         */
         public static function get_by_id($id) {
 
             global $post;
 
-            // Post ID is the current post we're viewing (handy for in backend)
             if($post && $post->ID == $id && in_array($post->post_type, wapf_get_setting('cpts')))
                 return maybe_unserialize($post->post_content);
 
             $cache_key = self::$field_group_cache_key . $id;
 
-            // Is this single group already in cache?
             $cached = Cache::get($cache_key );
             if($cached !== false) {
                 return $cached;
             }
 
-            // The ID is not from the CPT but from the product meta directly.
             if(strpos($id, 'p_') !== false) {
                 $the_group = maybe_unserialize(get_post_meta(intval(str_replace('p_','',$id)),'_wapf_fieldgroup', true));
                 Cache::set($cache_key,$the_group);
                 return $the_group;
             }
 
-            // If all groups are already in cache, loop them to get the correct group.
             $types = array('product');
 
             foreach($types as $type) {
@@ -257,12 +235,10 @@ namespace SW_WAPF\Includes\Classes {
                 }
             }
 
-            // Not in cache, fetch from DB
             $post = get_post(intval($id));
             if(!$post || !in_array($post->post_type,wapf_get_setting('cpts')))
                 return null;
 
-            // Add to cache and return
             $cached = maybe_unserialize($post->post_content);
             Cache::set($cache_key,$cached);
 
@@ -285,13 +261,8 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
-        /**
-         * Get all field groups that pass conditions (and thus should be displayed)
-         * @return FieldGroup[]
-         */
         public static function get_valid_field_groups($of_type) {
 
-            // Query for global field groups
             $field_groups = Field_Groups::get_all($of_type);
             $valid_field_groups = array();
 
@@ -319,7 +290,6 @@ namespace SW_WAPF\Includes\Classes {
 
         public static function product_has_field_group($product) {
 
-            // Allow an ID to be passed in
             if(is_int($product))
                 $product = wc_get_product($product);
 
@@ -341,15 +311,6 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
-        /**
-         * save or update a post with a field group. If post_id is give, we update. Otherwise, insert.
-         * @param FieldGroup $fg
-         * @param $post_type
-         * @param null $post_id
-         * @param null $post_title
-         * @param null $status
-         * @return int
-         */
         public static function save(FieldGroup $fg, $post_type = 'wapf_product', $post_id = null, $post_title = null, $status = null) {
 
             $post_type = strtolower($post_type);
@@ -372,20 +333,16 @@ namespace SW_WAPF\Includes\Classes {
 
             $save['post_content'] = wp_slash(serialize($fg));
 
-            // Update or insert the post.
             if($post_id)
                 $id = wp_update_post($save);
             else {
-                // First insert
                 $id = wp_insert_post($save);
 
-                // Then update the returned ID on the Field Group.
                 $fg->id = $id;
                 $update_data = array(
                     'ID'            => $id,
                     'post_content'  => wp_slash(serialize($fg))
                 );
-                // And update DB
                 wp_update_post($update_data);
             }
 
