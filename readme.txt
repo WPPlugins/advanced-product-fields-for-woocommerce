@@ -6,7 +6,7 @@ Tested up to: 5.2.3
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 
 Customize WooCommerce product pages with powerful and intuitive fields ( = product add-ons).
 
@@ -76,8 +76,13 @@ Coming soon…
 
 == Changelog ==
 
+=1.0.5=
+ * Update: added .pot file for translators.
+ * Update: added filter for devs to change the "product totals" HTML.
+ * Update: allow some HTML in field descriptions & labels.
+
 = 1.0.4 =
-* Fix: fixed a bug with item pricing when changing item quantity on the cart page.
+ * Fix: fixed a bug with item pricing when changing item quantity on the cart page.
 
 = 1.0.3 =
  * Update: small backend Javascript bugfix.

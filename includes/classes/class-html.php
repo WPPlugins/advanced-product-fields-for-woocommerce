@@ -10,11 +10,14 @@ namespace SW_WAPF\Includes\Classes
     {
         private static $minimal_allowed_html = array(
             'br'        => array(),
+            'hr'        => array(),
             'a'         => array('href' => array(), 'target' => array()),
             'i'         => array(),
             'em'        => array(),
             'strong'    => array(),
-            'b'         => array()
+            'b'         => array(),
+            'span'      => array('class' => array(), 'style' => array()),
+            'div'       => array('class' => array(), 'style' => array())
         );
 
         #region General views
@@ -74,7 +77,9 @@ namespace SW_WAPF\Includes\Classes
             ob_start();
             $path = trailingslashit(wapf_get_setting('path')) . 'views/frontend/product-totals.php';
             include $path;
-            echo ob_get_clean();
+            $totals_html = ob_get_clean();
+
+            echo apply_filters('wapf/html/product_totals',$totals_html, $product);
 
         }
         #endregion
@@ -139,7 +144,7 @@ namespace SW_WAPF\Includes\Classes
 
         public static function field_label(Field $field, $show_required_symbol = true) {
 
-            $label = '<span>' . esc_html($field->label) .'</span>';
+            $label = '<span>' . wp_kses($field->label, self::$minimal_allowed_html) .'</span>';
 
             if($show_required_symbol && $field->required)
                 $label .= ' <abbr class="required" title="' . esc_attr__( 'required', 'woocommerce' ) . '">*</abbr>';
