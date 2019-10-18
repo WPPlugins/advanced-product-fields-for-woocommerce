@@ -1,18 +1,20 @@
-=== Advanced Product Fields for WooCommerce ===
+=== Advanced Product Fields (Product Options) for WooCommerce ===
 Contributors: studiowombat,maartenbelmans
-Tags: woocommerce, custom fields, product, addon, acf
+Tags: woocommerce, custom fields, product, addon, options
 Requires at least: 4.5
 Tested up to: 5.2.3
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 
-Customize WooCommerce product pages with powerful and intuitive fields ( = product add-ons).
+Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
 == description ==
 
-Advaced Product Fields allows you to add custom input fields to your WooCommerce product pages. Whether you want to create a pizza configurator or simply add a few extra options, this plugin has got you covered!
+Advaced Product Fields allows you to add custom form fields to your WooCommerce product pages. Whether you want to create a pizza configurator or simply add extra options, this plugin has got you covered!
+
+The backend looks & works similar to ACF, so you are familiar with setting up the options without a hassle.
 
 = Quick Links =
 
@@ -46,11 +48,14 @@ Advaced Product Fields allows you to add custom input fields to your WooCommerce
 
 = Premium Features =
 
-* Everything from the free version, plus:
+Everything from the free version, plus:
+
 * Quantity-based fields: repeat fields if your visitors change product quantity.
 * More field types:
   * **Image swatches** - multi and single choice options with images.
   * **Color swatches** - multi and single color options.
+* The product image on the frontend can be changed when different options are selected.
+* The plugin can scroll to the correct gallery image depending on the options selected.
 * More pricing options: quantity-based pricing and percentage-based pricing.
 * Actions & filters so you can extend the plugin with additional features.
 * More options to style the fields.
@@ -75,6 +80,9 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+=1.0.6=
+ * Fix: fixed an issue with decimal price formatting on the single product page.
 
 =1.0.5=
  * Update: added .pot file for translators.
