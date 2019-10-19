@@ -65,7 +65,7 @@ namespace SW_WAPF\Includes\Controllers {
                 return $text;
 
             if( Field_Groups::product_has_field_group($product) )
-                return esc_html(get_option('wapf_add_to_cart_text',__('Select options','mabe-wapf-pro')));
+                return esc_html(get_option('wapf_add_to_cart_text', __('Select options','mabe-wapf-pro')));
 
             return $text;
 
@@ -86,13 +86,15 @@ namespace SW_WAPF\Includes\Controllers {
                 if($field->required) {
 
                     $value = Fields::get_raw_field_value_from_request($field);
+	                $valid = Fields::is_field_value_valid($field,$value);
 
-                    if(empty($value)) {
-                        wc_add_notice(__('The field "' . esc_html($field->label) . '" is required.', 'sw-wapf'), 'error');
-                        return false;
-                    }
+	                if(!$valid) {
+		                wc_add_notice(__('The field "' . esc_html($field->label) . '" is required.', 'sw-wapf'), 'error');
+		                return false;
+	                }
 
                 }
+
             }
 
             return $passed;

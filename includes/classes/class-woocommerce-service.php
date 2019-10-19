@@ -80,7 +80,7 @@ namespace SW_WAPF\Includes\Classes {
                 return array();
 
             $ds = new \WC_Product_Data_Store_CPT();
-            $product_ids = $ds->search_products($term, '', false, false, 10);
+            $product_ids = $ds->search_products($term, '', false, true, 10);
 
             $products = array();
 

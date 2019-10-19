@@ -281,6 +281,14 @@ msgstr ""
 msgid "Percentage based (Pro only)"
 msgstr ""
 
+#: dist/includes/classes/class-fields.php:289
+msgid "Amount &times; field value"
+msgstr ""
+
+#: dist/includes/classes/class-fields.php:290
+msgid "Amount &times; character count"
+msgstr ""
+
 #: dist/includes/classes/class-wapf-list-table.php:15
 msgid "Title"
 msgstr ""
@@ -477,6 +485,10 @@ msgstr ""
 msgid "Wrapper attributes"
 msgstr ""
 
+#: dist/views/admin/help-modal.php:8
+msgid "View help"
+msgstr ""
+
 #: dist/views/admin/layout.php:22
 msgid "Label position"
 msgstr ""
@@ -511,6 +523,14 @@ msgstr ""
 
 #: dist/views/admin/layout.php:49
 msgid "Add a *-symbol next to required fields."
+msgstr ""
+
+#: dist/views/admin/layout.php:56
+msgid "Change product image"
+msgstr ""
+
+#: dist/views/admin/layout.php:57
+msgid "Should the product image change when options are selected?"
 msgstr ""
 
 #: dist/views/admin/settings/attributes.php:14
@@ -555,6 +575,14 @@ msgstr ""
 
 #: dist/views/admin/settings/options.php:51
 msgid "Add option"
+msgstr ""
+
+#: dist/views/admin/settings/options.php:54
+msgid "Help with pricing"
+msgstr ""
+
+#: dist/views/admin/settings/options.php:54
+msgid "help with pricing"
 msgstr ""
 
 #: dist/views/admin/settings/pricing.php:21, dist/views/admin/settings/true-false.php:19

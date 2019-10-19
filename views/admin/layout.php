@@ -50,6 +50,15 @@ use SW_WAPF\Includes\Classes\Field_Groups;
                     'is_field_setting'  => false
                 ));
 
+                Html::setting(array(
+	            'type'              => 'true-false',
+	            'id'                => 'product_image',
+	            'label'             => __('Change product image','sw-wapf'),
+	            'description'       => __('Should the product image change when options are selected?','sw-wapf'),
+	            'is_field_setting'  => true,
+	            'pro'               => true
+            ));
+
             ?>
 
         </div>

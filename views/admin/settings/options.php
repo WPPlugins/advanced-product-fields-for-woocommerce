@@ -50,5 +50,8 @@
         <div style="padding-top:12px;text-align: right;width: 100%;">
             <a href="#" rv-on-click="field.addChoice" class="button button-small"><?php _e('Add option','sw-wapf'); ?></a>
         </div>
+        <div style="text-align: right;width: 100%">
+		    <?php \SW_WAPF\Includes\Classes\Html::help_modal("You can choose how an option should affect your product's pricing. The <b>flat fee</b> option increases the product price with a fixed fee, regardless of the quantity your customer enters. Quantity-based pricing and other options are available in <a href=\"https://studiowombat.com/plugin/advanced-product-fields-for-woocommerce/\" target=\"_blank\">the premium version</a>.", __('Help with pricing','sw-wapf'), __('help with pricing','sw-wapf')); ?>
+        </div>
     </div>
 </div>

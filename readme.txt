@@ -2,11 +2,11 @@
 Contributors: studiowombat,maartenbelmans
 Tags: woocommerce, custom fields, product, addon, options
 Requires at least: 4.5
-Tested up to: 5.2.3
+Tested up to: 5.2.4
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -80,6 +80,14 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+=1.0.7=
+ * Update: When searching for products in the backend, you can now also find products in draft.
+ * Update: added extra info dialogs to the pricing options, so you better understand all options available.
+ * Update: support variations via ajax.
+ * Fix: fixed pricing calculation when a variation is selected by a user.
+ * Fix: fixed an issue with hidden fields wrongly validating in cart.
+ * Fix: fixed an issue with product price not updating when the user select a variation.
 
 =1.0.6=
  * Fix: fixed an issue with decimal price formatting on the single product page.

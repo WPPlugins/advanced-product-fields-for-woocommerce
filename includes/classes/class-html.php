@@ -41,6 +41,18 @@ namespace SW_WAPF\Includes\Classes
         #endregion
 
         #region Admin Functions
+	    public static function help_modal($text,$title = '', $button_text = '') {
+		    $model = array(
+			    'content'   => $text,
+			    'title'     => $title,
+			    'button'    => $button_text
+		    );
+		    ob_start();
+		    $path = trailingslashit(wapf_get_setting('path')) . 'views/admin/help-modal.php';
+		    include $path;
+		    echo ob_get_clean();
+	    }
+
         public static function setting($model = array()) {
 
             if(!isset($model['type']))
@@ -71,7 +83,7 @@ namespace SW_WAPF\Includes\Classes
         public static function product_totals($product) {
 
             $product_id = $product->get_id();
-            $product_type = $product->get_type();
+	        $product_type = $product->get_type() === 'variation' ? 'variable' : $product->get_type();
             $product_price = wc_get_price_to_display($product);
 
             ob_start();

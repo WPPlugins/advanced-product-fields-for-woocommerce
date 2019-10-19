@@ -286,6 +286,8 @@ namespace SW_WAPF\Includes\Classes {
                 'fixed'     => array( 'label' => __('Flat fee', 'sw-wapf'), 'pro' => false ),
                 'qt'        => array( 'label' => __('Quantity based (Pro only)', 'sw-wapf'), 'pro' => true ),
                 'percent'   => array( 'label' => __('Percentage based (Pro only)', 'sw-wapf'), 'pro' => true ),
+                'nr'   => array( 'label' => __('Amount &times; field value', 'sw-wapf'), 'pro' => true ),
+                'char'   => array( 'label' => __('Amount &times; character count', 'sw-wapf'), 'pro' => true ),
             );
 
             return $options;
@@ -392,6 +394,21 @@ namespace SW_WAPF\Includes\Classes {
         public static function do_pricing($amount, $qty) {
             return (float) $amount/$qty;
         }
+
+	    public static function is_field_value_valid(Field $field, $value = null) {
+
+		    if($field->required) {
+
+			    if($value === null)
+				    return true;
+
+			    if(empty($value))
+				    return false;
+
+		    }
+
+		    return true;
+	    }
 
     }
 }
