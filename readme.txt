@@ -6,7 +6,7 @@ Tested up to: 5.2.4
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -38,6 +38,7 @@ The backend looks & works similar to ACF, so you are familiar with setting up th
 * Dynamic product price: Change the price depending on field value(s)
 * Optimized for speed and faster than other plugins in this genre
 * Visibility options: decide on which product(s) to show your fields
+* Word with both simple & variable products and also supports variable products over ajax.
 * Translation-ready
 
 = Requirements =
@@ -56,7 +57,7 @@ Everything from the free version, plus:
   * **Color swatches** - multi and single color options.
 * The product image on the frontend can be changed when different options are selected.
 * The plugin can scroll to the correct gallery image depending on the options selected.
-* More pricing options: quantity-based pricing and percentage-based pricing.
+* More pricing options: quantity-based pricing, percentage-based pricing, value-based pricing, and character length pricing.
 * Actions & filters so you can extend the plugin with additional features.
 * More options to style the fields.
 
@@ -80,6 +81,11 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+=1.0.8=
+ * Fix: fixed an issue with duplicating some fields in the backend.
+ * Fix: fixed an issue with hidden fields validating on the frontend.
+ * Fix: fixed an issue with decimal pricing on the frontend.
 
 =1.0.7=
  * Update: When searching for products in the backend, you can now also find products in draft.

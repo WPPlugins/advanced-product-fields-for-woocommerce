@@ -316,15 +316,15 @@ namespace SW_WAPF\Includes\Classes {
             }
         }
 
-        public static function get_raw_field_value_from_request(Field $for_field, $clone_index = 0) {
+	    public static function get_raw_field_value_from_request(Field $for_field, $clone_index = 0, $return_null = false) {
 
-            $field_name = 'field_' . $for_field->id . ($clone_index > 0 ? ('_clone_'.$clone_index):'');
+		    $field_name = 'field_' . $for_field->id . ($clone_index > 0 ? ('_clone_'.$clone_index):'');
 
-            if(!isset($_REQUEST['wapf']) || !isset($_REQUEST['wapf'][$field_name]))
-                return '';
+		    if(!isset($_REQUEST['wapf']) || !isset($_REQUEST['wapf'][$field_name]))
+			    return $return_null ? null : '';
 
-            return $_REQUEST['wapf'][$field_name];
-        }
+		    return $_REQUEST['wapf'][$field_name];
+	    }
 
         public static function pricing_value(Field $field, $raw_value) {
 

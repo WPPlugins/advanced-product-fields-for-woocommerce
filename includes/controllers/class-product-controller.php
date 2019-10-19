@@ -85,7 +85,7 @@ namespace SW_WAPF\Includes\Controllers {
             foreach($fields as $field) {
                 if($field->required) {
 
-                    $value = Fields::get_raw_field_value_from_request($field);
+                    $value = Fields::get_raw_field_value_from_request($field, 0, true);
 	                $valid = Fields::is_field_value_valid($field,$value);
 
 	                if(!$valid) {
