@@ -6,9 +6,14 @@ $unique = mt_rand(10000,99999);
     <input type="hidden" value="0" name="wapf[field_<?php echo $model['field']->id;?>]" />
     <label class="wapf-checkbox-label" for="<?php echo $unique;?>">
         <input id="<?php echo $unique;?>" type="checkbox" value="1" <?php echo $model['field_attributes']; ?> />
-        <?php if(!empty($model['field']->options['message'])){ ?>
+        <?php if(!empty($model['field']->options['message']) || $model['field']->pricing_enabled()){ ?>
             <span class="wapf-label-text">
-                <?php echo esc_html($model['field']->options['message']) . ($model['field']->pricing_enabled() ? ' <span class="wapf-pricing-hint">('. \SW_WAPF\Includes\Classes\Helper::format_pricing_hint($model['field']->pricing->type, $model['field']->pricing->amount) .')</span>' : ''); ?>
+                <?php
+                    if(!empty($model['field']->options['message']))
+                        echo esc_html($model['field']->options['message']);
+                    if($model['field']->pricing_enabled())
+                        echo ' <span class="wapf-pricing-hint">('. \SW_WAPF\Includes\Classes\Helper::format_pricing_hint($model['field']->pricing->type, $model['field']->pricing->amount) .')</span>';
+                    ?>
             </span>
         <?php } ?>
     </label>

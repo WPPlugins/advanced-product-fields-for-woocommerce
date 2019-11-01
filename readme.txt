@@ -6,7 +6,7 @@ Tested up to: 5.2.4
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -81,6 +81,11 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+=1.0.9=
+ * Update: better dependency checking on the frontend.
+ * Fix: fixed an issue with select lists and pricing.
+ * Fix: fixed an issue with true-fals field price labeling.
 
 =1.0.8=
  * Fix: fixed an issue with duplicating some fields in the backend.
