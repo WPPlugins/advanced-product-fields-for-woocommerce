@@ -9,15 +9,10 @@ use SW_WAPF\Includes\Classes\Enumerable;
 <select <?php echo $model['field_attributes']; ?>>
     <?php
         if(isset($model['field']->options['choices'])) {
-            $shouldEnableOne = Enumerable::from($model['field']->options['choices'])->any(function($x){
-                if(!isset($x['enabled']))
-                    return false;
-
-                return  $x['enabled'] === true;
-            });
-
-            if(!$shouldEnableOne)
-                echo '<option value="">' . __( 'Choose an option','sw-wapf') . '</option>';
+	        if(!$model['field']->required || ($model['field']->required && !Enumerable::from($model['field']->options['choices'])->any(function($x){
+				        return isset($x['selected']) && $x['selected'] === true;
+			        })))
+		        echo '<option value="">' . __( 'Choose an option','sw-wapf') . '</option>';
 
             foreach($model['field']->options['choices'] as $option) {
                 $attributes = array(

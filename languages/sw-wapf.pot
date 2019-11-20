@@ -601,7 +601,7 @@ msgstr ""
 msgid " (Pro only)"
 msgstr ""
 
-#: dist/views/frontend/fields/select.php:20
+#: dist/views/frontend/fields/select.php:15
 msgid "Choose an option"
 msgstr ""
 

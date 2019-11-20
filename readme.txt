@@ -6,7 +6,7 @@ Tested up to: 5.2.4
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.0.9
+Stable tag: 1.1.0
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -39,7 +39,8 @@ The backend looks & works similar to ACF, so you are familiar with setting up th
 * Optimized for speed and faster than other plugins in this genre
 * Visibility options: decide on which product(s) to show your fields
 * Word with both simple & variable products and also supports variable products over ajax.
-* Translation-ready
+* Frontend already translated in English, French, German, Spannish, Dutch.
+* Translation-ready for other languages.
 
 = Requirements =
 
@@ -56,8 +57,10 @@ Everything from the free version, plus:
   * **Image swatches** - multi and single choice options with images.
   * **Color swatches** - multi and single color options.
 * The product image on the frontend can be changed when different options are selected.
-* The plugin can scroll to the correct gallery image depending on the options selected.
 * More pricing options: quantity-based pricing, percentage-based pricing, value-based pricing, and character length pricing.
+* Support for multilingual stores through WPML or Polylang.
+* Works with your WooCommerce tax settings.
+* Support for multi-currency stores via the WOOCS plugin.
 * Actions & filters so you can extend the plugin with additional features.
 * More options to style the fields.
 
@@ -82,10 +85,15 @@ Coming soon…
 
 == Changelog ==
 
+=1.1.0=
+ * Update: the dropdown label "choose an option" now only appears when necessary.
+ * Update: added frontend translations for Dutch, French, German, and Spannish.
+ * Fix: fixed an issue with column widths.
+
 =1.0.9=
  * Update: better dependency checking on the frontend.
  * Fix: fixed an issue with select lists and pricing.
- * Fix: fixed an issue with true-fals field price labeling.
+ * Fix: fixed an issue with true-false field price labeling.
 
 =1.0.8=
  * Fix: fixed an issue with duplicating some fields in the backend.

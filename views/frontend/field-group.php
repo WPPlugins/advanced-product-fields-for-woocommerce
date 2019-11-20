@@ -34,7 +34,7 @@
 
             if($prev_width > 100) {
 
-                $prev_width = 100 - $info['width'];
+                $prev_width = 0;//100 - $info['width'];
                 $info['end_row'] = true;
 
             }
