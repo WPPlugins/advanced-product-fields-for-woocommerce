@@ -145,147 +145,151 @@ msgstr ""
 msgid "Product type"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:15
+#: dist/includes/classes/class-fields.php:16
 msgid "Text"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:20
+#: dist/includes/classes/class-fields.php:21
 msgid "Text Area"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:25
+#: dist/includes/classes/class-fields.php:26
 msgid "Number"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:30
+#: dist/includes/classes/class-fields.php:31
 msgid "E-mail"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:35
+#: dist/includes/classes/class-fields.php:36
 msgid "URL"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:40
+#: dist/includes/classes/class-fields.php:41
 msgid "Select"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:45
+#: dist/includes/classes/class-fields.php:46
 msgid "True/False"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:50
+#: dist/includes/classes/class-fields.php:51
 msgid "Checkboxes"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:55
+#: dist/includes/classes/class-fields.php:56
 msgid "Radio buttons"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:60
+#: dist/includes/classes/class-fields.php:61
 msgid "Single-select image swatches"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:65
+#: dist/includes/classes/class-fields.php:66
 msgid "Multi-select image swatches"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:70
+#: dist/includes/classes/class-fields.php:71
 msgid "Single-select color swatches"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:75
+#: dist/includes/classes/class-fields.php:76
 msgid "Multi-select color swatches"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:94
+#: dist/includes/classes/class-fields.php:95
 msgid "Message"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:95
+#: dist/includes/classes/class-fields.php:96
 msgid "Displays text alongside the checkbox."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:100
+#: dist/includes/classes/class-fields.php:101
 msgid "Checked"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:101
+#: dist/includes/classes/class-fields.php:102
 msgid "Unchecked"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:105, dist/includes/classes/class-fields.php:120, dist/includes/classes/class-fields.php:141, dist/includes/classes/class-fields.php:162, dist/includes/classes/class-fields.php:195, dist/includes/classes/class-fields.php:217
+#: dist/includes/classes/class-fields.php:106, dist/includes/classes/class-fields.php:121, dist/includes/classes/class-fields.php:142, dist/includes/classes/class-fields.php:163, dist/includes/classes/class-fields.php:196, dist/includes/classes/class-fields.php:218
 msgid "Default value"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:106, dist/includes/classes/class-fields.php:121, dist/includes/classes/class-fields.php:142, dist/includes/classes/class-fields.php:163, dist/includes/classes/class-fields.php:196, dist/includes/classes/class-fields.php:218
+#: dist/includes/classes/class-fields.php:107, dist/includes/classes/class-fields.php:122, dist/includes/classes/class-fields.php:143, dist/includes/classes/class-fields.php:164, dist/includes/classes/class-fields.php:197, dist/includes/classes/class-fields.php:219
 msgid "The pre-set value of the field when the page loads."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:111, dist/includes/classes/class-fields.php:132, dist/includes/classes/class-fields.php:153, dist/includes/classes/class-fields.php:186, dist/includes/classes/class-fields.php:208, dist/includes/classes/class-fields.php:229, dist/views/admin/settings/options.php:19
+#: dist/includes/classes/class-fields.php:112, dist/includes/classes/class-fields.php:133, dist/includes/classes/class-fields.php:154, dist/includes/classes/class-fields.php:187, dist/includes/classes/class-fields.php:209, dist/includes/classes/class-fields.php:230, dist/views/admin/settings/options.php:19
 msgid "Adjust pricing"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:112, dist/includes/classes/class-fields.php:133, dist/includes/classes/class-fields.php:154, dist/includes/classes/class-fields.php:187, dist/includes/classes/class-fields.php:209, dist/includes/classes/class-fields.php:230
+#: dist/includes/classes/class-fields.php:113, dist/includes/classes/class-fields.php:134, dist/includes/classes/class-fields.php:155, dist/includes/classes/class-fields.php:188, dist/includes/classes/class-fields.php:210, dist/includes/classes/class-fields.php:231
 msgid "Should the price of the product or cart change when the user interacts with this field?"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:126, dist/includes/classes/class-fields.php:147, dist/includes/classes/class-fields.php:168, dist/includes/classes/class-fields.php:201, dist/includes/classes/class-fields.php:223
+#: dist/includes/classes/class-fields.php:127, dist/includes/classes/class-fields.php:148, dist/includes/classes/class-fields.php:169, dist/includes/classes/class-fields.php:202, dist/includes/classes/class-fields.php:224
 msgid "Placeholder text"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:127, dist/includes/classes/class-fields.php:148, dist/includes/classes/class-fields.php:169, dist/includes/classes/class-fields.php:202, dist/includes/classes/class-fields.php:224
+#: dist/includes/classes/class-fields.php:128, dist/includes/classes/class-fields.php:149, dist/includes/classes/class-fields.php:170, dist/includes/classes/class-fields.php:203, dist/includes/classes/class-fields.php:225
 msgid "Appears within the input field"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:174
+#: dist/includes/classes/class-fields.php:175
 msgid "Minimum value"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:175
+#: dist/includes/classes/class-fields.php:176
 msgid "No minimum"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:180
+#: dist/includes/classes/class-fields.php:181
 msgid "Maximum value"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:181
+#: dist/includes/classes/class-fields.php:182
 msgid "No maximum"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:238, dist/includes/classes/class-fields.php:249, dist/includes/classes/class-fields.php:261
+#: dist/includes/classes/class-fields.php:239, dist/includes/classes/class-fields.php:250, dist/includes/classes/class-fields.php:262
 msgid "Options"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:239
+#: dist/includes/classes/class-fields.php:240
 msgid "Add the options for this select list."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:250
+#: dist/includes/classes/class-fields.php:251
 msgid "Each option is a checkbox."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:262
+#: dist/includes/classes/class-fields.php:263
 msgid "Each option is a radio button."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:286
-msgid "Flat fee"
+#: dist/includes/classes/class-fields.php:348
+msgid "Flat fee (not quantity-based)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:287
-msgid "Quantity based (Pro only)"
+#: dist/includes/classes/class-fields.php:349
+msgid "Quantity based flat fee (Pro only)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:288
+#: dist/includes/classes/class-fields.php:350
+msgid "Dynamic formula (Pro only)"
+msgstr ""
+
+#: dist/includes/classes/class-fields.php:351
 msgid "Percentage based (Pro only)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:289
+#: dist/includes/classes/class-fields.php:352
 msgid "Amount &times; field value"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:290
+#: dist/includes/classes/class-fields.php:353
 msgid "Amount &times; character count"
 msgstr ""
 
@@ -397,7 +401,7 @@ msgstr ""
 msgid "When a product has custom fields, what should the \"add to cart\" button say?."
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:236
+#: dist/includes/controllers/class-admin-controller.php:236, dist/includes/controllers/class-product-controller.php:86
 msgid "Select options"
 msgstr ""
 
@@ -425,12 +429,12 @@ msgstr ""
 msgid "Add your first rule"
 msgstr ""
 
-#: dist/views/admin/conditions.php:78, dist/views/admin/settings/conditionals.php:41
-msgid "And"
+#: dist/views/admin/conditions.php:33, dist/views/admin/conditions.php:86, dist/views/admin/settings/conditionals.php:45
+msgid "Or"
 msgstr ""
 
-#: dist/views/admin/conditions.php:86
-msgid "Or"
+#: dist/views/admin/conditions.php:78, dist/views/admin/settings/conditionals.php:41
+msgid "And"
 msgstr ""
 
 #: dist/views/admin/cpt-list-table.php:32
@@ -577,11 +581,11 @@ msgstr ""
 msgid "Add option"
 msgstr ""
 
-#: dist/views/admin/settings/options.php:54
+#: dist/views/admin/settings/options.php:54, dist/views/admin/settings/pricing.php:40
 msgid "Help with pricing"
 msgstr ""
 
-#: dist/views/admin/settings/options.php:54
+#: dist/views/admin/settings/options.php:54, dist/views/admin/settings/pricing.php:40
 msgid "help with pricing"
 msgstr ""
 

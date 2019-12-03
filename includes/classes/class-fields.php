@@ -4,8 +4,9 @@ namespace SW_WAPF\Includes\Classes {
 
 
     use SW_WAPF\Includes\Models\Field;
+	use SW_WAPF\Includes\Models\FieldGroup;
 
-    class Fields
+	class Fields
     {
 
         public static function get_field_types() {
@@ -280,11 +281,72 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
+	    public static function should_field_be_filled_out(FieldGroup $group, Field $field) {
+
+		    if(!$field->required)
+			    return false;
+
+		    if(!$field->has_conditionals())
+			    return true;
+
+		    foreach ($field->conditionals as $conditional) {
+			    if(self::validate_rules($group,$conditional->rules)) 
+				    return true;
+		    }
+
+		    return false;
+
+	    }
+
+		private static function validate_rules(FieldGroup $group, $rules) {
+
+			foreach ($rules as $rule) {
+
+				if(!self::is_valid_rule($group,$rule->field,$rule->condition,$rule->value))
+					return false;
+
+			}
+
+			return true;
+		}
+
+
+		private static function is_valid_rule(FieldGroup $group, $field_id, $condition, $rule_value) {
+
+			$field = Enumerable::from($group->fields)->firstOrDefault(function($x) use($field_id) {
+				return $x->id === $field_id;
+			});
+
+			if(!$field)
+				return false;
+
+			$value = Fields::get_raw_field_value_from_request($field, 0, true);
+
+			if($value === null)
+				return false;
+
+			$value = self::sanitize_value($field, $value);
+
+			switch($condition) {
+				case "check"     : return $value === 'true';
+				case "!check"    : return $value === 'false';
+				case '=='        : return in_array($rule_value, (array) $value);
+				case '!='        : return !in_array($rule_value, (array) $value);
+				case 'empty'     : return empty($value);
+				case '!empty'    : return !empty($value);
+				case 'lt'        : return floatval($value) < floatval($rule_value);
+				case 'gt'        : return floatval($value) > floatval($rule_value);
+			}
+
+			return false;
+		}
+
         public static function get_pricing_options() {
 
             $options = array(
-                'fixed'     => array( 'label' => __('Flat fee', 'sw-wapf'), 'pro' => false ),
-                'qt'        => array( 'label' => __('Quantity based (Pro only)', 'sw-wapf'), 'pro' => true ),
+                'fixed'     => array( 'label' => __('Flat fee (not quantity-based)', 'sw-wapf'), 'pro' => false ),
+                'qt'        => array( 'label' => __('Quantity based flat fee (Pro only)', 'sw-wapf'), 'pro' => true ),
+                'fx'     => array( 'label' => __('Dynamic formula (Pro only)', 'sw-wapf'), 'pro' => true ),
                 'percent'   => array( 'label' => __('Percentage based (Pro only)', 'sw-wapf'), 'pro' => true ),
                 'nr'   => array( 'label' => __('Amount &times; field value', 'sw-wapf'), 'pro' => true ),
                 'char'   => array( 'label' => __('Amount &times; character count', 'sw-wapf'), 'pro' => true ),

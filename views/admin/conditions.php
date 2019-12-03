@@ -30,7 +30,7 @@ use SW_WAPF\Includes\Classes\Helper;
 
                     <div style="width: 100%;" rv-each-group="rulegroups" rv-cloak rv-class="$index | prefix 'wapf-rulegroup-'">
 
-                        <div style="padding:5px;" rv-if="$index | gt 0"><b><?php _e('Or','mabl-wapf-pro');?></b></div>
+                        <div style="padding:5px;" rv-if="$index | gt 0"><b><?php _e('Or','sw-wapf');?></b></div>
 
                         <table style="width: 100%">
                             <tr rv-each-rule="group.rules" rv-class="$index | prefix 'wapf-rulegroup-rule-'">

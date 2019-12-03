@@ -2,11 +2,11 @@
 Contributors: studiowombat,maartenbelmans
 Tags: woocommerce, custom fields, product, addon, options
 Requires at least: 4.5
-Tested up to: 5.2.4
+Tested up to: 5.3
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -57,7 +57,7 @@ Everything from the free version, plus:
   * **Image swatches** - multi and single choice options with images.
   * **Color swatches** - multi and single color options.
 * The product image on the frontend can be changed when different options are selected.
-* More pricing options: quantity-based pricing, percentage-based pricing, value-based pricing, and character length pricing.
+* More pricing options: formula-based pricing, quantity-based pricing, percentage-based pricing, value-based pricing, and character length pricing.
 * Support for multilingual stores through WPML or Polylang.
 * Works with your WooCommerce tax settings.
 * Support for multi-currency stores via the WOOCS plugin.
@@ -84,6 +84,10 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+= 1.1.1=
+ * Update: support for "ajax add to cart" themes and "required" fields.
+ * Fix: "select options" was sometimes incorrectly showing.
 
 =1.1.0=
  * Update: the dropdown label "choose an option" now only appears when necessary.

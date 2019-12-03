@@ -302,6 +302,9 @@ namespace SW_WAPF\Includes\Classes {
 
             foreach ($field_groups as $group) {
 
+            	if(empty($group->fields))
+            		return false;
+
                 if(Conditions::is_field_group_valid_for_product($group,$product))
                     return true;
 

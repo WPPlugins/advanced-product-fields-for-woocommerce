@@ -46,9 +46,13 @@ namespace SW_WAPF\Includes\Models {
             return in_array($this->type, array('select','checkboxes','radio'));
         }
 
+	    public function has_conditionals() {
+		    return count($this->conditionals) > 0;
+	    }
+
         public function pricing_enabled() {
 
-            if(!empty($this->options['choices']))
+            if($this->is_choice_field() && !empty($this->options['choices']))
                 return Enumerable::from($this->options['choices'])->any(function($choice){
                     return isset($choice['pricing_type']) && $choice['pricing_type'] !== 'none';
                 });

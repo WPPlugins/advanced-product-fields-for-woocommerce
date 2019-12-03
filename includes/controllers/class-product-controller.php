@@ -65,41 +65,49 @@ namespace SW_WAPF\Includes\Controllers {
                 return $text;
 
             if( Field_Groups::product_has_field_group($product) )
-                return esc_html(get_option('wapf_add_to_cart_text', __('Select options','mabe-wapf-pro')));
+                return esc_html(get_option('wapf_add_to_cart_text', __('Select options','sw-wapf')));
 
             return $text;
 
         }
 
-        public function validate_cart_data($passed, $product_id, $qty) {
+	    public function validate_cart_data($passed, $product_id, $qty) {
 
-            if(empty($_REQUEST['wapf']) || !isset($_REQUEST['wapf_field_groups']))
-                return $passed;
+		    if(!isset($_REQUEST['wapf_field_groups']))
+			    return $passed;
 
-            if(!is_array($_REQUEST['wapf']))
-                return $passed;
+		    $field_groups = Field_Groups::get_by_ids(explode(',',sanitize_text_field($_REQUEST['wapf_field_groups'])));
 
-            $field_groups = Field_Groups::get_by_ids(explode(',',sanitize_text_field($_REQUEST['wapf_field_groups'])));
-            $fields = Enumerable::from($field_groups)->merge(function($x){return $x->fields; })->toArray();
+		    foreach($field_groups as $group) {
+			    foreach($group->fields as $field) {
 
-            foreach($fields as $field) {
-                if($field->required) {
+				    if(!Fields::should_field_be_filled_out($group,$field))
+					    continue;
 
-                    $value = Fields::get_raw_field_value_from_request($field, 0, true);
-	                $valid = Fields::is_field_value_valid($field,$value);
+				    $value = Fields::get_raw_field_value_from_request($field, 0, true);
 
-	                if(!$valid) {
-		                wc_add_notice(__('The field "' . esc_html($field->label) . '" is required.', 'sw-wapf'), 'error');
-		                return false;
-	                }
+				    if(empty($value)) {
+					    wc_add_notice(__('The field "' . esc_html($field->label) . '" is required.', 'sw-wapf'), 'error');
+					    return false;
+				    }
 
-                }
+				    if($qty > 1 && $field->qty_based) {
+					    for($i = $qty; $i >= 2; $i-- ) {
+						    $value = Fields::get_raw_field_value_from_request($field,$i,true);
 
-            }
+						    if(empty($value)) {
+							    wc_add_notice(__('The field "' . esc_html($field->label) . '" is required.', 'sw-wapf'), 'error');
+							    return false;
+						    }
+					    }
+				    }
 
-            return $passed;
+			    }
+		    }
 
-        }
+		    return $passed;
+
+	    }
 
         public function create_order_line_item($item, $cart_item_key, $values, $order) {
 

@@ -42,7 +42,7 @@
                                 </td>
                             </tr>
                         </table>
-                        <div rv-if="$index | lt field.conditionals"><b><?php _e('Or','mabl-wapf-pro');?></b></div>
+                        <div rv-if="$index | lt field.conditionals"><b><?php _e('Or','sw-wapf');?></b></div>
                     </div>
                     <div style="padding-top: 5px;">
                         <a href="#" rv-on-click="addConditional" class="button button-small"><?php _e('Add new rule group','sw-wapf'); ?></a>

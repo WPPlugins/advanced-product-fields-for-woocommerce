@@ -220,7 +220,7 @@ namespace SW_WAPF\Includes\Classes {
 
         public static function is_field_group_valid_for_product(FieldGroup $field_group, $product)
         {
-            if(empty($field_group->rules))
+            if(empty($field_group->rules_groups))
                 return true;
 
             foreach ($field_group->rules_groups as $rule_group) {
