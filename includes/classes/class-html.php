@@ -123,7 +123,7 @@ namespace SW_WAPF\Includes\Classes
 
         public static function field_description(Field $field) {
             if(!empty($field->description)) {
-                return '<div class="wapf-field-description">'.wp_kses($field->description,self::$minimal_allowed_html).'</div>';
+                return '<div class="wapf-field-description">'.wp_kses( $field->description, self::$minimal_allowed_html).'</div>';
             }
 
             return '';

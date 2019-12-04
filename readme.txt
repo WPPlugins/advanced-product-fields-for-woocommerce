@@ -6,7 +6,7 @@ Tested up to: 5.3
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -84,6 +84,9 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+= 1.1.2=
+ * Update: added WPML support.
 
 = 1.1.1=
  * Update: support for "ajax add to cart" themes and "required" fields.

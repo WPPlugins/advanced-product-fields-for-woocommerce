@@ -174,13 +174,19 @@ namespace SW_WAPF\Includes\Classes {
 
             if($cached === false) {
 
-                $posts = get_posts(array(
-                    'numberposts'               => -1,
-                    'post_type'                 => 'wapf_' . $of_type,
-                    'posts_per_page'            => -1,
-                    'post_status'               => 'publish',
-                    'update_post_meta_cache'    => false    
-                ));
+				$args = array(
+					'numberposts'               => -1,
+					'post_type'                 => 'wapf_' . $of_type,
+					'posts_per_page'            => -1,
+					'post_status'               => 'publish',
+					'update_post_meta_cache'    => false    
+				);
+
+	            if(function_exists('icl_get_languages')) {
+		            $args['suppress_filters'] = false;
+	            }
+
+                $posts = get_posts($args);
 
                 $groups = array();
 
