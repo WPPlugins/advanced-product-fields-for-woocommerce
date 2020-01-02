@@ -2,11 +2,11 @@
 Contributors: studiowombat,maartenbelmans
 Tags: woocommerce, custom fields, product, addon, options
 Requires at least: 4.5
-Tested up to: 5.3
+Tested up to: 5.3.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -84,6 +84,9 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+= 1.1.3=
+ * Fix: fixed typo in "checkbox" template.
 
 = 1.1.2=
  * Update: added WPML support.

@@ -8,7 +8,7 @@ if(!empty($model['field']->conditionals))
 
 if(!empty($model['field']->options['choices'])) {
 
-    echo '<div class="wapf-checkboxes data-is-required="'. $model['field']->required .'">';
+    echo '<div class="wapf-checkboxes" data-is-required="'. $model['field']->required .'">';
 
     foreach ($model['field']->options['choices'] as $option) {
 
