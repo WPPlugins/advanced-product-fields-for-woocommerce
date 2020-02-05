@@ -1,4 +1,4 @@
-# Copyright (C) 2019 sw-wapf
+# Copyright (C) 2020 sw-wapf
 # This file is distributed under the same license as the sw-wapf package.
 msgid ""
 msgstr ""
@@ -13,7 +13,7 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: dist/class-wapf.php:80, dist/includes/controllers/class-admin-controller.php:558
+#: dist/class-wapf.php:80, dist/includes/controllers/class-admin-controller.php:561
 msgid "Product Field Groups"
 msgstr ""
 
@@ -301,7 +301,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: dist/includes/classes/class-wapf-list-table.php:17, dist/includes/controllers/class-admin-controller.php:166, dist/includes/controllers/class-admin-controller.php:419
+#: dist/includes/classes/class-wapf-list-table.php:17, dist/includes/controllers/class-admin-controller.php:170, dist/includes/controllers/class-admin-controller.php:422
 msgid "Fields"
 msgstr ""
 
@@ -345,75 +345,75 @@ msgstr ""
 msgid "Global fields"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:139
+#: dist/includes/controllers/class-admin-controller.php:143
 msgid "Copy"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:155
+#: dist/includes/controllers/class-admin-controller.php:159
 msgid "Custom fields"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:166, dist/includes/controllers/class-admin-controller.php:419
+#: dist/includes/controllers/class-admin-controller.php:170, dist/includes/controllers/class-admin-controller.php:422
 msgid "Add some custom fields to this group."
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:175, dist/includes/controllers/class-admin-controller.php:437
+#: dist/includes/controllers/class-admin-controller.php:179, dist/includes/controllers/class-admin-controller.php:440
 msgid "Layout"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:175, dist/includes/controllers/class-admin-controller.php:437
+#: dist/includes/controllers/class-admin-controller.php:179, dist/includes/controllers/class-admin-controller.php:440
 msgid "Field group layout settings"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:209
+#: dist/includes/controllers/class-admin-controller.php:213
 msgid "Product field settings"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:214
+#: dist/includes/controllers/class-admin-controller.php:218
 msgid "Show in cart"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:218
+#: dist/includes/controllers/class-admin-controller.php:222
 msgid "Show on customer's cart page."
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:219
+#: dist/includes/controllers/class-admin-controller.php:223
 msgid "When a user has filled out your fields, should they be summarized on their cart page after adding the product to their cart?"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:223
+#: dist/includes/controllers/class-admin-controller.php:227
 msgid "Show on checkout"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:227
+#: dist/includes/controllers/class-admin-controller.php:231
 msgid "Show on the checkout page."
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:228
+#: dist/includes/controllers/class-admin-controller.php:232
 msgid "When a user has filled out your fields, should they be summarized on their checkout page?"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:232
+#: dist/includes/controllers/class-admin-controller.php:236
 msgid "\"Add to cart\" button text"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:235
+#: dist/includes/controllers/class-admin-controller.php:239
 msgid "When a product has custom fields, what should the \"add to cart\" button say?."
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:236, dist/includes/controllers/class-product-controller.php:86
+#: dist/includes/controllers/class-admin-controller.php:240, dist/includes/controllers/class-product-controller.php:86
 msgid "Select options"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:247
+#: dist/includes/controllers/class-admin-controller.php:251
 msgid "Product fields"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:428
+#: dist/includes/controllers/class-admin-controller.php:431
 msgid "Conditions"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:428
+#: dist/includes/controllers/class-admin-controller.php:431
 msgid "When should this field group be displayed?"
 msgstr ""
 

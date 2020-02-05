@@ -118,10 +118,14 @@ namespace SW_WAPF\Includes\Controllers {
             if(!$post)
                 return false;
 
+	        if(wp_count_posts('wapf_product')->publish >= $this->clamp)
+	        	return false;
+
             $fg = Field_Groups::get_by_id($post_id);
+	        if(empty($fg))
+		        return false;
+
             $fg->id = null;
-            if($fg === null)
-                return false;
 
             foreach(wapf_get_setting('cpts') as $cpt) {
                 remove_action('save_post_' . $cpt, array($this, 'save_post'), 10);
@@ -298,7 +302,7 @@ namespace SW_WAPF\Includes\Controllers {
 
         #region Save to Backend
 
-        public function save_post($post_id, $post) {
+        public function save_post($post_id, $post, $update) {
 
             if (defined('DOING_AUTOSAVE') || is_int(wp_is_post_autosave($post)) || is_int(wp_is_post_revision($post))) {
                 return;
@@ -318,14 +322,14 @@ namespace SW_WAPF\Includes\Controllers {
             if(wp_verify_nonce($_POST['_wpnonce'],'update-post_' . $post_id) === false)
                 return;
 
-            $type = $_REQUEST['wapf-fieldgroup-type'];
-            if(array_sum((array)wp_count_posts($type)) < $this->clamp)
-                $this->save($post_id, true);
+	        if(!$update && array_sum((array)wp_count_posts('wapf_product'))>= $this->clamp)
+	        	return;
+
+            $this->save($post_id, true);
 
         }
 
         private function save($post_id, $saving_cpt = true) {
-
             Cache::clear();
 
             $raw = array(

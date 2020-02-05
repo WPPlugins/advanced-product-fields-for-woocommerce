@@ -91,17 +91,6 @@ namespace SW_WAPF\Includes\Controllers {
 					    return false;
 				    }
 
-				    if($qty > 1 && $field->qty_based) {
-					    for($i = $qty; $i >= 2; $i-- ) {
-						    $value = Fields::get_raw_field_value_from_request($field,$i,true);
-
-						    if(empty($value)) {
-							    wc_add_notice(__('The field "' . esc_html($field->label) . '" is required.', 'sw-wapf'), 'error');
-							    return false;
-						    }
-					    }
-				    }
-
 			    }
 		    }
 
@@ -310,7 +299,7 @@ namespace SW_WAPF\Includes\Controllers {
                 'value'     => Fields::value_to_string($field, $raw_value, $price_addition > 0),
                 'price'     => $price_addition,
                 'qty'       => $quantity,
-                'qty_based' => $field->qty_based,
+                'qty_based' => false,
                 'label'     => esc_html($field->label)
             );
         }

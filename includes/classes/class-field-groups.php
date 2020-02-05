@@ -242,6 +242,7 @@ namespace SW_WAPF\Includes\Classes {
             }
 
             $post = get_post(intval($id));
+
             if(!$post || !in_array($post->post_type,wapf_get_setting('cpts')))
                 return null;
 

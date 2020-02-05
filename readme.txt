@@ -6,7 +6,7 @@ Tested up to: 5.3.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -84,6 +84,10 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+= 1.1.4 =
+ * Fix: fixed a bug when creating a 4th field group. Adding fields to it wasn't possible.
+ * Fix: removed a PHP warning.
 
 = 1.1.3=
  * Fix: fixed typo in "checkbox" template.
