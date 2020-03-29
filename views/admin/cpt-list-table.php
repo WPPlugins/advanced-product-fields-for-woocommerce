@@ -3,14 +3,14 @@
     /** @var $list \SW_WAPF\Includes\Classes\wapf_List_Table */
 ?>
 <script>
-    var m = 'defg';
+    var m = 'defga';
 </script>
 <div class="wrap">
-    <h2 style="display: inline-block;">
+    <h2 style="display: block;">
         <?php echo $model['title']; ?>
 
         <?php if($model['can_create']){ ?>
-            <a href="javascript:anpf('<?php echo admin_url('post-new.php?post_type=wapf_product'); ?>')" class="page-title-action">
+            <a href="#" onclick="javascript:anpf('<?php echo admin_url('post-new.php?post_type=wapf_product'); ?>')" class="page-title-action">
                 <?php _e('Add New', 'sw-wapf'); ?>
             </a>
         <?php } ?>
@@ -29,7 +29,7 @@
 <script>
     function anpf(link) {
         if(<?php echo $model['count']; ?> >= m.length)
-            alert('<?php _e('You can only add 4 groups in the free version. Please consider upgrading to premium to support our product.','sw-wapf'); ?>');
+            alert("<?php _e("Sorry :( We can't add a new field group. You've reached the amount of field groups allowed in the free version. Consider removing an old field group or upgrading to premium for unlimited field groups.",'sw-wapf'); ?>");
         else window.location.href = link;
     }
 </script>

@@ -5,7 +5,8 @@ namespace SW_WAPF\Includes\Controllers {
     use SW_WAPF\Includes\Classes\Cache;
     use SW_WAPF\Includes\Classes\Conditions;
     use SW_WAPF\Includes\Classes\Field_Groups;
-    use SW_WAPF\Includes\Classes\Html;
+	use SW_WAPF\Includes\Classes\Helper;
+	use SW_WAPF\Includes\Classes\Html;
     use SW_WAPF\Includes\Classes\wapf_List_Table;
     use SW_WAPF\Includes\Classes\Woocommerce_Service;
     use SW_WAPF\Includes\Models\ConditionRule;
@@ -18,7 +19,7 @@ namespace SW_WAPF\Includes\Controllers {
 
     class Admin_Controller{
 
-        private $clamp = 4;
+        private $clamp = 5;
 
         public function __construct()
         {
@@ -69,16 +70,26 @@ namespace SW_WAPF\Includes\Controllers {
                 wp_localize_script( 'wapf-admin-js', 'wapf_language',array(
                     'title_required'        => __("Please add a field group title first.", 'sw-wapf'),
                     'fields_required'       => __("Please add some fields first.", 'sw-wapf'),
-                    'field_limit'           => __('You can only add 5 fields in the free version. Please consider upgrading to premium to support our product. Thank you!')
+                    'field_limit'           => __('You can only add 5 fields in the free version. Please consider upgrading to premium to support our product. Thank you!'),
+                    'fieldgroup_limit'      => __("You've reached the amount of field groups you can create in the free version. Please consider upgrading to premium to add unlimited field groups. Thank you!")
                 ));
 
-                wp_localize_script('wapf-admin-js', 'wapf_config', array(
-                    'ajaxUrl'               => admin_url( 'admin-ajax.php' ),
-                    'isWooProductScreen'    => $this->is_screen('product')
-                ));
+                $localize_array = array(
+	                'ajaxUrl'               => admin_url( 'admin-ajax.php' ),
+	                'isWooProductScreen'    => $this->is_screen('product')
+                );
+
+	            if($this->is_screen(wapf_get_setting('cpts'))) {
+	                $localize_array['clamp'] = $this->clamp;
+	                $localize_array['fieldgroupCount'] = Helper::get_fieldgroup_counts()['publish'];
+	            }
+
+                wp_localize_script('wapf-admin-js', 'wapf_config', $localize_array);
 
                 wp_dequeue_script('autosave');
             }
+
+
 
         }
 
@@ -118,8 +129,10 @@ namespace SW_WAPF\Includes\Controllers {
             if(!$post)
                 return false;
 
-	        if(wp_count_posts('wapf_product')->publish >= $this->clamp)
-	        	return false;
+	        if(wp_count_posts('wapf_product')->publish >= $this->clamp) {
+		        add_action( 'admin_notices', array($this,'show_duplicate_clamped_notice') );
+		        return false;
+	        }
 
             $fg = Field_Groups::get_by_id($post_id);
 	        if(empty($fg))
@@ -138,6 +151,14 @@ namespace SW_WAPF\Includes\Controllers {
             }
 
             return true;
+        }
+
+        public function show_duplicate_clamped_notice() {
+	        ?>
+	        <div class="notice error my-acf-notice is-dismissible">
+		        <p><?php _e( "Sorry :( We can't duplicate this field group. You've reached the amount of field groups allowed in the free version. Consider removing an old field group or upgrading to premium for unlimited field groups.", 'sw-wapf' ); ?></p>
+	        </div>
+	        <?php
         }
 
         #endregion
@@ -385,7 +406,6 @@ namespace SW_WAPF\Includes\Controllers {
 
         public function setup_screen() {
 
-
             if($this->is_screen('woocommerce_page_wapf-field-groups')) {
                $this->maybe_duplicate();
             }
@@ -531,7 +551,7 @@ namespace SW_WAPF\Includes\Controllers {
             $model = array(
                 'title'         => __('Product Field Groups', 'sw-wapf'),
                 'can_create'    => current_user_can($cap),
-                'count'         => array_sum((array) wp_count_posts('wapf_product'))
+                'count'         =>  Helper::get_fieldgroup_counts()['publish']
             );
 
             Html::wp_list_table('cpt-list-table',$model,$list);

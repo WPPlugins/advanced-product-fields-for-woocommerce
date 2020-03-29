@@ -6,7 +6,7 @@ Tested up to: 5.3.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -56,6 +56,7 @@ Everything from the free version, plus:
 * More field types:
   * **Image swatches** - multi and single choice options with images.
   * **Color swatches** - multi and single color options.
+  * **Text swatches** - text options.
 * The product image on the frontend can be changed when different options are selected.
 * More pricing options: formula-based pricing, quantity-based pricing, percentage-based pricing, value-based pricing, and character length pricing.
 * Support for multilingual stores through WPML or Polylang.
@@ -84,6 +85,12 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+= 1.1.5=
+ * Update: UX improvement: admin won't save if choice field labels are not set and display the error.
+ * Update: UX improvement: show error message when duplicating field groups doesn't work.
+ * Update: allow 5 field groups in free version instead of just 4.
+ * Update: tested compatibility with latest Woo version and updated tags.
 
 = 1.1.4 =
  * Fix: fixed a bug when creating a 4th field group. Adding fields to it wasn't possible.

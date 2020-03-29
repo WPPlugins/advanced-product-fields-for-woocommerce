@@ -25,7 +25,7 @@
             <div rv-sortable-options="field.choices" class="wapf-options__body">
                 <div class="wapf-option" rv-each-choice="field.choices" rv-data-option-slug="choice.slug">
                     <div class="wapf-option__sort"><span rv-sortable-option class="wapf-option-sort">☰</span></div>
-                    <div class="wapf-option__flex"><input rv-on-keyup="onChange" type="text" rv-value="choice.label"/></div>
+                    <div class="wapf-option__flex"><input class="choice-label" rv-on-keyup="onChange" type="text" rv-value="choice.label"/></div>
                     <?php if(isset($model['show_pricing_options']) && $model['show_pricing_options']) { ?>
                         <div class="wapf-option__flex">
                             <select rv-on-change="onChange" rv-value="choice.pricing_type">

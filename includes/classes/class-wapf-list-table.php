@@ -279,16 +279,7 @@ namespace SW_WAPF\Includes\Classes {
             if(!empty($this->count_cache))
                 return $this->count_cache;
 
-            $this->count_cache = array('publish' => 0, 'draft' => 0, 'trash' => 0, 'all' => 0);
-
-            foreach(wapf_get_setting('cpts') as $cpt) {
-                $count = wp_count_posts($cpt);
-                $this->count_cache['publish'] += $count->publish;
-                $this->count_cache['trash'] += $count->trash;
-                $this->count_cache['draft'] += $count->draft;
-            }
-
-            $this->count_cache['all'] = $this->count_cache['publish'] + $this->count_cache['draft'];
+            $this->count_cache = Helper::get_fieldgroup_counts();
 
             return $this->count_cache;
 

@@ -58,24 +58,19 @@ namespace SW_WAPF\Includes\Classes {
                 ),
                 array(
                     'id'    => 'image-swatch',
-                    'title' => __('Single-select image swatches','sw-wapf'),
-                    'pro'   => true,
-                ),
-                array(
-                    'id'    => 'multiimage-swatch',
-                    'title' => __('Multi-select image swatches','sw-wapf'),
+                    'title' => __('Image swatches','sw-wapf'),
                     'pro'   => true,
                 ),
                 array(
                     'id'    => 'color-swatch',
-                    'title' => __('Single-select color swatches','sw-wapf'),
+                    'title' => __('Color swatches','sw-wapf'),
                     'pro'   => true,
                 ),
-                array(
-                    'id'    => 'multi-color-swatch',
-                    'title' => __('Multi-select color swatches','sw-wapf'),
-                    'pro'   => true,
-                ),
+	            array(
+		            'id'    => 'text-swatch',
+		            'title' => __('Text swatches','sw-wapf'),
+		            'pro'   => true,
+	            ),
             );
 
             $types = apply_filters('wapf/field_types', $types);

@@ -20,6 +20,22 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
+        public static function get_fieldgroup_counts(){
+
+	        $count_cache = array('publish' => 0, 'draft' => 0, 'trash' => 0, 'all' => 0);
+
+	        foreach(wapf_get_setting('cpts') as $cpt) {
+		        $count = wp_count_posts($cpt);
+		        $count_cache['publish'] += $count->publish;
+		        $count_cache['trash'] += $count->trash;
+		        $count_cache['draft'] += $count->draft;
+	        }
+
+	        $count_cache['all'] = $count_cache['publish'] + $count_cache['draft'];
+
+	        return $count_cache;
+        }
+
         public static function thing_to_html_attribute_string($thing){
 
             $encoded = wp_json_encode($thing);
