@@ -265,27 +265,27 @@ msgstr ""
 msgid "Each option is a radio button."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:343
+#: dist/includes/classes/class-fields.php:341
 msgid "Flat fee (not quantity-based)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:344
+#: dist/includes/classes/class-fields.php:342
 msgid "Quantity based flat fee (Pro only)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:345
+#: dist/includes/classes/class-fields.php:343
 msgid "Dynamic formula (Pro only)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:346
+#: dist/includes/classes/class-fields.php:344
 msgid "Percentage based (Pro only)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:347
+#: dist/includes/classes/class-fields.php:345
 msgid "Amount &times; field value"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:348
+#: dist/includes/classes/class-fields.php:346
 msgid "Amount &times; character count"
 msgstr ""
 

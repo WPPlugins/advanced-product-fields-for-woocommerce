@@ -6,7 +6,7 @@ Tested up to: 5.3.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -85,6 +85,11 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 Coming soon…
 
 == Changelog ==
+
+= 1.1.6=
+ * Update: changed frontend JS a bit to support more themes.
+ * Update: verify Woo 4.0 & 4.0.1 compatibility.
+ * Fix: fixed an issue with cart validation of radio buttons, select lists or checkboxes.
 
 = 1.1.5=
  * Update: UX improvement: admin won't save if choice field labels are not set and display the error.

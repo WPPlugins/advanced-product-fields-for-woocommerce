@@ -296,10 +296,8 @@ namespace SW_WAPF\Includes\Classes {
 		private static function validate_rules(FieldGroup $group, $rules) {
 
 			foreach ($rules as $rule) {
-
 				if(!self::is_valid_rule($group,$rule->field,$rule->condition,$rule->value))
 					return false;
-
 			}
 
 			return true;
@@ -320,7 +318,7 @@ namespace SW_WAPF\Includes\Classes {
 			if($value === null)
 				return false;
 
-			$value = self::sanitize_value($field, $value);
+			$value = self::sanitize_raw_value($field, $value);
 
 			switch($condition) {
 				case "check"     : return $value === 'true';
@@ -350,25 +348,41 @@ namespace SW_WAPF\Includes\Classes {
             return $options;
         }
 
+        public static function sanitize_raw_value(Field $field,$value) {
+	        switch($field->type) {
+		        case 'checkboxes'   :
+		        case 'radio'        :
+		        case 'select'       :
+		        	return Enumerable::from((array)$value)->select(function($x){
+		        		return sanitize_text_field($x);
+			        })->toArray();
+		        case 'textarea'     : return sanitize_textarea_field(trim($value));
+		        case 'number'       : return filter_var(Helper::normalize_string_decimal($value),FILTER_SANITIZE_NUMBER_FLOAT,FILTER_FLAG_ALLOW_FRACTION);
+		        case 'true-false'   : return $value == '1' ? 'true' : 'false';
+		        case 'email'        : return sanitize_email(trim($value));
+		        default             : return self::sanitize_value($field,$value);
+	        }
+        }
+
         public static function sanitize_value(Field $field,$value) {
 
             switch($field->type) {
-                case 'checkboxes'   :
-                case 'radio'        :
-                case 'select'       :
-                    return join(', ', Enumerable::from((array) $value)->select(function($v) use ($field) {
-                        $choice = Enumerable::from($field->options['choices'])->firstOrDefault(function($choice) use($v) {
-                            return $choice['slug'] === $v;
-                        });
-                        if($choice)
-                            return esc_html($choice['label']);
-
-                            return '';
-                    })->toArray());
                 case 'textarea'     : return sanitize_textarea_field(trim($value));
                 case 'number'       : return filter_var(Helper::normalize_string_decimal($value),FILTER_SANITIZE_NUMBER_FLOAT,FILTER_FLAG_ALLOW_FRACTION);
                 case 'true-false'   : return $value == '1' ? 'true' : 'false';
                 case 'email'        : return sanitize_email(trim($value));
+	            case 'checkboxes'   :
+	            case 'radio'        :
+	            case 'select'       :
+		            return join(', ', Enumerable::from((array) $value)->select(function($v) use ($field) {
+			            $choice = Enumerable::from($field->options['choices'])->firstOrDefault(function($choice) use($v) {
+				            return $choice['slug'] === $v;
+			            });
+			            if($choice)
+				            return esc_html($choice['label']);
+
+			            return '';
+		            })->toArray());
                 default             : return sanitize_text_field(trim($value));
             }
         }
