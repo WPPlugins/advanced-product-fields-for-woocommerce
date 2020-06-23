@@ -140,6 +140,10 @@ namespace SW_WAPF\Includes\Controllers {
 
             $fg->id = null;
 
+	        foreach($fg->fields as $f){
+		        $f->id = uniqid();
+	        }
+
             foreach(wapf_get_setting('cpts') as $cpt) {
                 remove_action('save_post_' . $cpt, array($this, 'save_post'), 10);
             }

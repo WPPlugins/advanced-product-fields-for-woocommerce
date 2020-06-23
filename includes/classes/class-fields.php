@@ -56,6 +56,11 @@ namespace SW_WAPF\Includes\Classes {
                     'title' => __('Radio buttons','sw-wapf'),
                     'pro'   => false,
                 ),
+	            array(
+		            'id'    => 'file',
+		            'title' => __('File upload','sw-wapf'),
+		            'pro'   => true,
+	            ),
                 array(
                     'id'    => 'image-swatch',
                     'title' => __('Image swatches','sw-wapf'),
@@ -339,10 +344,10 @@ namespace SW_WAPF\Includes\Classes {
             $options = array(
                 'fixed'     => array( 'label' => __('Flat fee (not quantity-based)', 'sw-wapf'), 'pro' => false ),
                 'qt'        => array( 'label' => __('Quantity based flat fee (Pro only)', 'sw-wapf'), 'pro' => true ),
-                'fx'     => array( 'label' => __('Dynamic formula (Pro only)', 'sw-wapf'), 'pro' => true ),
+                'fx'     => array( 'label' => __('Formula (Pro only)', 'sw-wapf'), 'pro' => true ),
                 'percent'   => array( 'label' => __('Percentage based (Pro only)', 'sw-wapf'), 'pro' => true ),
-                'nr'   => array( 'label' => __('Amount &times; field value', 'sw-wapf'), 'pro' => true ),
-                'char'   => array( 'label' => __('Amount &times; character count', 'sw-wapf'), 'pro' => true ),
+                'nr'   => array( 'label' => __('Amount &times; field value (Pro only)', 'sw-wapf'), 'pro' => true ),
+                'char'   => array( 'label' => __('Amount &times; character count (Pro only)', 'sw-wapf'), 'pro' => true ),
             );
 
             return $options;
@@ -430,7 +435,7 @@ namespace SW_WAPF\Includes\Classes {
             return $pricing;
         }
 
-        public static function value_to_string(Field $field, $raw_value, $include_price_label = true) {
+        public static function value_to_string(Field $field, $raw_value, $include_price_label = true, $product = null, $for_page = 'shop') {
 
             if($include_price_label) {
 
@@ -448,14 +453,14 @@ namespace SW_WAPF\Includes\Classes {
 
                         if($choice['pricing_type'] === 'none')
                             $labels[] = $choice['label'];
-                        else $labels[] = sprintf('%s (%s)', esc_html($choice['label']), Helper::format_pricing_hint($choice['pricing_type'],$choice['pricing_amount']));
+                        else $labels[] = sprintf('%s (%s)', esc_html($choice['label']), Helper::format_pricing_hint($choice['pricing_type'],$choice['pricing_amount'],$product,$for_page));
 
                     }
 
                     return join(', ', $labels);
                 }
 
-                return sprintf('%s (%s)', self::sanitize_value($field,$raw_value), Helper::format_pricing_hint($field->pricing->type,$field->pricing->amount));
+                return sprintf('%s (%s)', self::sanitize_value($field,$raw_value), Helper::format_pricing_hint($field->pricing->type,$field->pricing->amount,$product,$for_page));
             }
 
             return self::sanitize_value($field,$raw_value);

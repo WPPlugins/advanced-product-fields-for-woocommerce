@@ -13,7 +13,7 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: dist/class-wapf.php:80, dist/includes/controllers/class-admin-controller.php:581
+#: dist/class-wapf.php:80, dist/includes/controllers/class-admin-controller.php:586
 msgid "Product Field Groups"
 msgstr ""
 
@@ -182,111 +182,115 @@ msgid "Radio buttons"
 msgstr ""
 
 #: dist/includes/classes/class-fields.php:61
-msgid "Image swatches"
+msgid "File upload"
 msgstr ""
 
 #: dist/includes/classes/class-fields.php:66
-msgid "Color swatches"
+msgid "Image swatches"
 msgstr ""
 
 #: dist/includes/classes/class-fields.php:71
+msgid "Color swatches"
+msgstr ""
+
+#: dist/includes/classes/class-fields.php:76
 msgid "Text swatches"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:90
+#: dist/includes/classes/class-fields.php:95
 msgid "Message"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:91
+#: dist/includes/classes/class-fields.php:96
 msgid "Displays text alongside the checkbox."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:96
+#: dist/includes/classes/class-fields.php:101
 msgid "Checked"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:97
+#: dist/includes/classes/class-fields.php:102
 msgid "Unchecked"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:101, dist/includes/classes/class-fields.php:116, dist/includes/classes/class-fields.php:137, dist/includes/classes/class-fields.php:158, dist/includes/classes/class-fields.php:191, dist/includes/classes/class-fields.php:213
+#: dist/includes/classes/class-fields.php:106, dist/includes/classes/class-fields.php:121, dist/includes/classes/class-fields.php:142, dist/includes/classes/class-fields.php:163, dist/includes/classes/class-fields.php:196, dist/includes/classes/class-fields.php:218
 msgid "Default value"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:102, dist/includes/classes/class-fields.php:117, dist/includes/classes/class-fields.php:138, dist/includes/classes/class-fields.php:159, dist/includes/classes/class-fields.php:192, dist/includes/classes/class-fields.php:214
+#: dist/includes/classes/class-fields.php:107, dist/includes/classes/class-fields.php:122, dist/includes/classes/class-fields.php:143, dist/includes/classes/class-fields.php:164, dist/includes/classes/class-fields.php:197, dist/includes/classes/class-fields.php:219
 msgid "The pre-set value of the field when the page loads."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:107, dist/includes/classes/class-fields.php:128, dist/includes/classes/class-fields.php:149, dist/includes/classes/class-fields.php:182, dist/includes/classes/class-fields.php:204, dist/includes/classes/class-fields.php:225, dist/views/admin/settings/options.php:19
+#: dist/includes/classes/class-fields.php:112, dist/includes/classes/class-fields.php:133, dist/includes/classes/class-fields.php:154, dist/includes/classes/class-fields.php:187, dist/includes/classes/class-fields.php:209, dist/includes/classes/class-fields.php:230, dist/views/admin/settings/options.php:19
 msgid "Adjust pricing"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:108, dist/includes/classes/class-fields.php:129, dist/includes/classes/class-fields.php:150, dist/includes/classes/class-fields.php:183, dist/includes/classes/class-fields.php:205, dist/includes/classes/class-fields.php:226
+#: dist/includes/classes/class-fields.php:113, dist/includes/classes/class-fields.php:134, dist/includes/classes/class-fields.php:155, dist/includes/classes/class-fields.php:188, dist/includes/classes/class-fields.php:210, dist/includes/classes/class-fields.php:231
 msgid "Should the price of the product or cart change when the user interacts with this field?"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:122, dist/includes/classes/class-fields.php:143, dist/includes/classes/class-fields.php:164, dist/includes/classes/class-fields.php:197, dist/includes/classes/class-fields.php:219
+#: dist/includes/classes/class-fields.php:127, dist/includes/classes/class-fields.php:148, dist/includes/classes/class-fields.php:169, dist/includes/classes/class-fields.php:202, dist/includes/classes/class-fields.php:224
 msgid "Placeholder text"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:123, dist/includes/classes/class-fields.php:144, dist/includes/classes/class-fields.php:165, dist/includes/classes/class-fields.php:198, dist/includes/classes/class-fields.php:220
+#: dist/includes/classes/class-fields.php:128, dist/includes/classes/class-fields.php:149, dist/includes/classes/class-fields.php:170, dist/includes/classes/class-fields.php:203, dist/includes/classes/class-fields.php:225
 msgid "Appears within the input field"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:170
+#: dist/includes/classes/class-fields.php:175
 msgid "Minimum value"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:171
+#: dist/includes/classes/class-fields.php:176
 msgid "No minimum"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:176
+#: dist/includes/classes/class-fields.php:181
 msgid "Maximum value"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:177
+#: dist/includes/classes/class-fields.php:182
 msgid "No maximum"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:234, dist/includes/classes/class-fields.php:245, dist/includes/classes/class-fields.php:257
+#: dist/includes/classes/class-fields.php:239, dist/includes/classes/class-fields.php:250, dist/includes/classes/class-fields.php:262
 msgid "Options"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:235
+#: dist/includes/classes/class-fields.php:240
 msgid "Add the options for this select list."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:246
+#: dist/includes/classes/class-fields.php:251
 msgid "Each option is a checkbox."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:258
+#: dist/includes/classes/class-fields.php:263
 msgid "Each option is a radio button."
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:341
+#: dist/includes/classes/class-fields.php:346
 msgid "Flat fee (not quantity-based)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:342
+#: dist/includes/classes/class-fields.php:347
 msgid "Quantity based flat fee (Pro only)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:343
-msgid "Dynamic formula (Pro only)"
+#: dist/includes/classes/class-fields.php:348
+msgid "Formula (Pro only)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:344
+#: dist/includes/classes/class-fields.php:349
 msgid "Percentage based (Pro only)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:345
-msgid "Amount &times; field value"
+#: dist/includes/classes/class-fields.php:350
+msgid "Amount &times; field value (Pro only)"
 msgstr ""
 
-#: dist/includes/classes/class-fields.php:346
-msgid "Amount &times; character count"
+#: dist/includes/classes/class-fields.php:351
+msgid "Amount &times; character count (Pro only)"
 msgstr ""
 
 #: dist/includes/classes/class-wapf-list-table.php:15
@@ -297,7 +301,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: dist/includes/classes/class-wapf-list-table.php:17, dist/includes/controllers/class-admin-controller.php:191, dist/includes/controllers/class-admin-controller.php:442
+#: dist/includes/classes/class-wapf-list-table.php:17, dist/includes/controllers/class-admin-controller.php:196, dist/includes/controllers/class-admin-controller.php:447
 msgid "Fields"
 msgstr ""
 
@@ -341,79 +345,79 @@ msgstr ""
 msgid "Global fields"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:156
+#: dist/includes/controllers/class-admin-controller.php:161
 msgid "Copy"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:169
+#: dist/includes/controllers/class-admin-controller.php:174
 msgid "Sorry :( We can't duplicate this field group. You've reached the amount of field groups allowed in the free version. Consider removing an old field group or upgrading to premium for unlimited field groups."
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:180
+#: dist/includes/controllers/class-admin-controller.php:185
 msgid "Custom fields"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:191, dist/includes/controllers/class-admin-controller.php:442
+#: dist/includes/controllers/class-admin-controller.php:196, dist/includes/controllers/class-admin-controller.php:447
 msgid "Add some custom fields to this group."
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:200, dist/includes/controllers/class-admin-controller.php:460
+#: dist/includes/controllers/class-admin-controller.php:205, dist/includes/controllers/class-admin-controller.php:465
 msgid "Layout"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:200, dist/includes/controllers/class-admin-controller.php:460
+#: dist/includes/controllers/class-admin-controller.php:205, dist/includes/controllers/class-admin-controller.php:465
 msgid "Field group layout settings"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:234
+#: dist/includes/controllers/class-admin-controller.php:239
 msgid "Product field settings"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:239
+#: dist/includes/controllers/class-admin-controller.php:244
 msgid "Show in cart"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:243
+#: dist/includes/controllers/class-admin-controller.php:248
 msgid "Show on customer's cart page."
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:244
+#: dist/includes/controllers/class-admin-controller.php:249
 msgid "When a user has filled out your fields, should they be summarized on their cart page after adding the product to their cart?"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:248
+#: dist/includes/controllers/class-admin-controller.php:253
 msgid "Show on checkout"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:252
+#: dist/includes/controllers/class-admin-controller.php:257
 msgid "Show on the checkout page."
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:253
+#: dist/includes/controllers/class-admin-controller.php:258
 msgid "When a user has filled out your fields, should they be summarized on their checkout page?"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:257
+#: dist/includes/controllers/class-admin-controller.php:262
 msgid "\"Add to cart\" button text"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:260
+#: dist/includes/controllers/class-admin-controller.php:265
 msgid "When a product has custom fields, what should the \"add to cart\" button say?."
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:261, dist/includes/controllers/class-product-controller.php:86
+#: dist/includes/controllers/class-admin-controller.php:266, dist/includes/controllers/class-product-controller.php:87
 msgid "Select options"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:272
+#: dist/includes/controllers/class-admin-controller.php:277
 msgid "Product fields"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:451
+#: dist/includes/controllers/class-admin-controller.php:456
 msgid "Conditions"
 msgstr ""
 
-#: dist/includes/controllers/class-admin-controller.php:451
+#: dist/includes/controllers/class-admin-controller.php:456
 msgid "When should this field group be displayed?"
 msgstr ""
 
@@ -581,12 +585,12 @@ msgstr ""
 msgid "Add option"
 msgstr ""
 
-#: dist/views/admin/settings/options.php:54, dist/views/admin/settings/pricing.php:40
-msgid "Help with pricing"
+#: dist/views/admin/settings/options.php:54, dist/views/admin/settings/pricing.php:42
+msgid "<p>please note the pricing option in the free version has some limitations:</p><ul style='list-style: disc;margin-left:30px;'><li>Add-on pricing is not quantity-based. This means if the user changes the product quantity, the price does not multiply, but stays the same.</li><li>You can only use the \"flat fee\" option.</li></ul><p><a target=\"_blank\" href=\"https://www.studiowombat.com/kb-article/all-pricing-options-explained/?ref=wapf_lite\">See which other pricing options</a> are available in the premium verion.</p>"
 msgstr ""
 
-#: dist/views/admin/settings/options.php:54, dist/views/admin/settings/pricing.php:40
-msgid "help with pricing"
+#: dist/views/admin/settings/options.php:54, dist/views/admin/settings/options.php:54, dist/views/admin/settings/pricing.php:42, dist/views/admin/settings/pricing.php:42
+msgid "Important note about pricing"
 msgstr ""
 
 #: dist/views/admin/settings/pricing.php:21, dist/views/admin/settings/true-false.php:19

@@ -24,20 +24,22 @@
         </div>
 
         <div class="wapf-setting__pricing" rv-show="<?php echo $model['is_field_setting'] ? 'field' : 'settings'; ?>.pricing.enabled">
-            <div>
-                <select rv-on-change="onChange" rv-value="<?php echo $model['is_field_setting'] ? 'field' : 'settings'; ?>.pricing.type">
-                    <?php
-                    foreach(\SW_WAPF\Includes\Classes\Fields::get_pricing_options() as $k => $v) {
-                        echo '<option ' . ($v['pro'] === true ? 'disabled' : '') . ' value="'.$k.'">'.$v['label'].'</option>';
-                    }
-                    ?>
-                </select>
+            <div class="wapf-pricing__inner">
+                <div>
+                    <select rv-on-change="onChange" rv-value="<?php echo $model['is_field_setting'] ? 'field' : 'settings'; ?>.pricing.type">
+                        <?php
+                        foreach(\SW_WAPF\Includes\Classes\Fields::get_pricing_options() as $k => $v) {
+                            echo '<option ' . ($v['pro'] === true ? 'disabled' : '') . ' value="'.$k.'">'.$v['label'].'</option>';
+                        }
+                        ?>
+                    </select>
+                </div>
+                <div>
+                    <input rv-on-change="onChange" type="number" min="0" step="any" rv-value="<?php echo $model['is_field_setting'] ? 'field' : 'settings'; ?>.pricing.amount" />
+                </div>
             </div>
             <div>
-                <input rv-on-change="onChange" type="number" min="0" step="any" rv-value="<?php echo $model['is_field_setting'] ? 'field' : 'settings'; ?>.pricing.amount" />
-            </div>
-            <div style="text-align: right;width: 100%">
-		        <?php \SW_WAPF\Includes\Classes\Html::help_modal("You can choose how an option should affect your product's pricing. The <b>flat fee</b> option increases the product price with a fixed fee, regardless of the quantity your customer enters. Quantity-based pricing and other options are available in <a href=\"https://studiowombat.com/plugin/advanced-product-fields-for-woocommerce/\" target=\"_blank\">the premium version</a>.", __('Help with pricing','sw-wapf'), __('help with pricing','sw-wapf')); ?>
+		        <?php \SW_WAPF\Includes\Classes\Html::help_modal(__("<p>please note the pricing option in the free version has some limitations:</p><ul style='list-style: disc;margin-left:30px;'><li>Add-on pricing is not quantity-based. This means if the user changes the product quantity, the price does not multiply, but stays the same.</li><li>You can only use the \"flat fee\" option.</li></ul><p><a target=\"_blank\" href=\"https://www.studiowombat.com/kb-article/all-pricing-options-explained/?ref=wapf_lite\">See which other pricing options</a> are available in the premium verion.</p>",'sw-wapf'), __('Important note about pricing','sw-wapf'), __('Important note about pricing','sw-wapf')); ?>
             </div>
         </div>
 
