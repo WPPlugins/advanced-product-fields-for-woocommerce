@@ -126,7 +126,7 @@ namespace SW_WAPF\Includes\Controllers {
             $product_field_group = get_post_meta($product->get_id(),'_wapf_fieldgroup', true);
 
             if($product_field_group)
-                array_unshift($field_groups, maybe_unserialize($product_field_group));
+                array_unshift($field_groups, Field_Groups::process_data($product_field_group));
 
             if(empty($field_groups))
                 return;

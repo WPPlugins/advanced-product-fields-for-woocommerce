@@ -2,11 +2,11 @@
 Contributors: studiowombat,maartenbelmans
 Tags: woocommerce, custom fields, product, addon, options
 Requires at least: 4.5
-Tested up to: 5.4
+Tested up to: 5.4.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.1.7
+Stable tag: 1.2.0
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -59,6 +59,8 @@ Everything from the free version, plus:
   * **Image swatches** - multi and single choice options with images.
   * **Color swatches** - multi and single color options.
   * **Text swatches** - text options.
+  * **Paragraph** $ so you can add content and shortcodes to your product page
+  * **Image** - to add images
 * The product image on the frontend can be changed when different options are selected.
 * More pricing options: formula-based pricing, quantity-based pricing, percentage-based pricing, value-based pricing, and character length pricing.
 * Variable builder for more complex pricing possibilities.
@@ -66,9 +68,10 @@ Everything from the free version, plus:
 * Support for multilingual stores through WPML or Polylang.
 * Works with your WooCommerce tax settings.
 * Support for multi-currency stores via the WOOCS plugin.
+* More integrations with other plugins & themes.
 * More options for text fields: min. and max. length, or HTML regex pattern.
 * Actions & filters so you can extend the plugin with additional features.
-* More options to style certain fields.
+* Better HTML output allowing you to easily style certain fields with CSS.
 * And more..!
 
 Find out more about the [pro version here](https://studiowombat.com/plugin/advanced-product-fields-for-woocommerce/)
@@ -93,6 +96,11 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
  You'll need WooCommerce 3.2.0 or higher, WordPress 4.7 or higher, and PHP 5.6 or higher to make this plugin work.
 
 == Changelog ==
+
+= 1.2.0 =
+* Update: enhanced how field data is stored in the database: as array instead of objects. This ads more compatibility with migration/export plugins.
+* Update: disable stripe "pay now" buttons on the product page as they can't pick up custom pricing.
+* Fix: fixed an issue when a user entered text with a quote symbol, a slash would appear before it in cart/checkout.
 
 = 1.1.7 =
  * Added: the plugin now fully supports your WooCommerce tax settings.

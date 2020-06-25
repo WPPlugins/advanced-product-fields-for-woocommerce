@@ -399,7 +399,7 @@ namespace SW_WAPF\Includes\Classes {
 		    if(!isset($_REQUEST['wapf']) || !isset($_REQUEST['wapf'][$field_name]))
 			    return $return_null ? null : '';
 
-		    return $_REQUEST['wapf'][$field_name];
+		    return stripslashes($_REQUEST['wapf'][$field_name]);
 	    }
 
         public static function pricing_value(Field $field, $raw_value) {

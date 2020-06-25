@@ -83,7 +83,7 @@ namespace SW_WAPF\Includes\Classes {
             if(empty($post->post_content))
                 return 0;
 
-            $field_group = maybe_unserialize($post->post_content);
+            $field_group = Field_Groups::process_data($post->post_content);
 
             return count($field_group->fields);
         }

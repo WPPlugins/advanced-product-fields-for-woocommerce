@@ -387,7 +387,7 @@ namespace SW_WAPF\Includes\Controllers {
                 }
             } else {
                 $fg->id = 'p_' . $fg->id; 
-                update_post_meta( $post_id, '_wapf_fieldgroup', wp_slash(serialize($fg)));
+                update_post_meta( $post_id, '_wapf_fieldgroup', wp_slash(serialize($fg->to_array())));
             }
 
 
@@ -478,7 +478,7 @@ namespace SW_WAPF\Includes\Controllers {
 
             global $post;
             if(is_bool($for_product_admin) && $for_product_admin)
-                $field_group = maybe_unserialize(get_post_meta($post->ID, '_wapf_fieldgroup', true));
+                $field_group = Field_Groups::process_data(get_post_meta($post->ID, '_wapf_fieldgroup', true));
             else $field_group = Field_Groups::get_by_id($post->ID);
 
             if(isset($field_group->layout)) {
@@ -507,7 +507,7 @@ namespace SW_WAPF\Includes\Controllers {
                     $model['post_type'] = 'wapf_product';
                     $field_group = $this->prepare_fieldgroup_for_product($post->ID);
                 } else {
-                    $field_group = maybe_unserialize($field_group_raw);
+                    $field_group = Field_Groups::process_data($field_group_raw);
                 }
             } else
                 $field_group = Field_Groups::get_by_id($post->ID);
@@ -533,12 +533,12 @@ namespace SW_WAPF\Includes\Controllers {
             global $post;
 
             if(is_bool($for_product_admin) && $for_product_admin)
-                $field_group = maybe_unserialize(get_post_meta($post->ID, '_wapf_fieldgroup', true));
+                $field_group = Field_Groups::process_data(get_post_meta($post->ID, '_wapf_fieldgroup', true));
             else $field_group = Field_Groups::get_by_id($post->ID);
 
-            if(!empty($field_group)) {
-                $model['fields']    = Field_Groups::field_group_to_raw_fields_json($field_group);
-                $model['type']      = $field_group->type;
+	        if(!empty($field_group)) {
+		        $model['fields']    = Field_Groups::field_group_to_raw_fields_json($field_group);
+		        $model['type']      = $field_group->type;
             }
 
             return $model;
