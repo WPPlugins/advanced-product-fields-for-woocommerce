@@ -6,7 +6,7 @@ Tested up to: 5.4.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -96,6 +96,9 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
  You'll need WooCommerce 3.2.0 or higher, WordPress 4.7 or higher, and PHP 5.6 or higher to make this plugin work.
 
 == Changelog ==
+
+= 1.2.1 =
+ * Fix: fixed a PHP warning with stripslashes().
 
 = 1.2.0 =
 * Update: enhanced how field data is stored in the database: as array instead of objects. This ads more compatibility with migration/export plugins.
