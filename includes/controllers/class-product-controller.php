@@ -114,9 +114,9 @@ namespace SW_WAPF\Includes\Controllers {
 
         public function display_field_groups() {
 
-            global $product;
-            if(!$product)
-                return;
+	            global $product;
+	            if(!$product)
+	                return;
 
             if(in_array($product->get_type(),array('grouped','external')))
                 return;

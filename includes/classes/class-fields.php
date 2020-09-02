@@ -76,6 +76,21 @@ namespace SW_WAPF\Includes\Classes {
 		            'title' => __('Text swatches','advanced-product-fields-for-woocommerce'),
 		            'pro'   => true,
 	            ),
+	            array(
+		            'id'    => 'paragraph',
+		            'title' => __('Content: paragraph','advanced-product-fields-for-woocommerce'),
+		            'pro'   => true,
+	            ),
+	            array(
+		            'id'    => 'img',
+		            'title' => __('Content: image','advanced-product-fields-for-woocommerce'),
+		            'pro'   => true,
+	            ),
+	            array(
+		            'id'    => 'section',
+		            'title' => __('Layout: section','advanced-product-fields-for-woocommerce'),
+		            'pro'   => true,
+	            ),
             );
 
             $types = apply_filters('wapf/field_types', $types);
@@ -460,7 +475,9 @@ namespace SW_WAPF\Includes\Classes {
                     return join(', ', $labels);
                 }
 
-                return sprintf('%s (%s)', self::sanitize_value($field,$raw_value), Helper::format_pricing_hint($field->pricing->type,$field->pricing->amount,$product,$for_page));
+                return $field->pricing_enabled() ?
+	                sprintf('%s (%s)', self::sanitize_value($field,$raw_value), Helper::format_pricing_hint($field->pricing->type,$field->pricing->amount,$product,$for_page))
+	                : self::sanitize_value($field,$raw_value) ;
             }
 
             return self::sanitize_value($field,$raw_value);

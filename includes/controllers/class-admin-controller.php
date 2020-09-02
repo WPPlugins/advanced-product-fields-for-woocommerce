@@ -47,6 +47,7 @@ namespace SW_WAPF\Includes\Controllers {
             add_action('wp_ajax_wapf_search_tags',                              array($this, 'search_woo_tags'));
             add_action('wp_ajax_wapf_search_cat',                               array($this, 'search_woo_categories'));
             add_action('wp_ajax_wapf_search_variations',                        array($this, 'search_woo_variations'));
+
         }
 
         #region Basics

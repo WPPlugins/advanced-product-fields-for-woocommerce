@@ -2,11 +2,11 @@
 Contributors: studiowombat,maartenbelmans
 Tags: woocommerce, custom fields, product, addon, options
 Requires at least: 4.5
-Tested up to: 5.4.2
+Tested up to: 5.5
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -34,10 +34,6 @@ The backend looks & works similar to ACF, so you are familiar with setting up th
   * **Checkboxes** - To choose one or more options
   * **Radio buttons** - To select one option from multiple options
   * **True/false** - A "yes/no" checkbox
-* Content fields like:
-  * **Section** - to group everything together
-  * **Image** - to add images
-  * **Paragraph** - to add text/shortcodes.
 * Conditional logic (show/hide fields based on other fields)
 * Dynamic product price: Change the price depending on field value(s)
 * Works with your WooCommerce tax settings
@@ -63,10 +59,12 @@ Everything from the free version, plus:
   * **Image swatches** - multi and single choice options with images.
   * **Color swatches** - multi and single color options.
   * **Text swatches** - text options.
-  * **Paragraph** $ so you can add content and shortcodes to your product page
-  * **Image** - to add images
+  * **Paragraph** $ so you can add content and shortcodes to your product page.
+  * **Image** - to add images.
+  * **Section** - to group fields in a section.
 * The product image on the frontend can be changed when different options are selected.
 * More pricing options: formula-based pricing, quantity-based pricing, percentage-based pricing, value-based pricing, and character length pricing.
+* You can also give discounts (negative pricing) on options.
 * Variable builder for more complex pricing possibilities.
 * More options to attach one field group to multiple products at once (via product name, variation or category).
 * Support for multilingual stores through WPML or Polylang.
@@ -101,8 +99,12 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
 
 == Changelog ==
 
+= 1.3.1 =
+ * Added: support for Polylang.
+ * Fix: fixeded cart showing options with "(+$ 0.00)" when no pricing method was selected for this option.
+
 = 1.3.0 =
- * **Warning:** changed translations text-domain to match the plugin slug so transating via translate.wordpress.org is possible. **If you've generated your own .po/.mo files, you'll need to rename those to match the new slug "advanced-product-fields-for-woocommerce"**.
+ * Fix: changed translations text-domain to match the plugin slug so transating via translate.wordpress.org is possible.
 
 = 1.2.1 =
  * Fix: fixed a PHP warning with stripslashes().
@@ -194,4 +196,4 @@ Initial release
 == Upgrade Notice ==
 
 = 1.3.0 =
-Warning for translators: if you've generated your own .po/.mo files, you'll need to rename those to match the new slug "advanced-product-fields-for-woocommerce".
+If you've generated your own .po/.mo files, you'll need to rename those to match the new slug "advanced-product-fields-for-woocommerce".
