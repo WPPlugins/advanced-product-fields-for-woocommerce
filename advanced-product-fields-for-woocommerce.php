@@ -3,7 +3,7 @@
  * Plugin Name: Advanced Product Fields for WooCommerce
  * Plugin URI: https://studiowombat.com/plugin/advanced-product-fields-for-woocommerce
  * Description: Customize WooCommerce product pages with powerful and intuitive fields ( = product add-ons).
- * Version: 1.3.1
+ * Version: 1.3.2
  * Author: StudioWombat
  * Author URI: https://studiowombat.com/
  * Text Domain: advanced-product-fields-for-woocommerce
@@ -39,7 +39,7 @@ spl_autoload_register('SW_WAPF_auto_loader');
 function wapf() {
 
     // version
-    $version = '1.3.1';
+    $version = '1.3.2';
 
     // globals
     global $wapf;

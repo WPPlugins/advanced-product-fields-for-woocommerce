@@ -6,7 +6,7 @@ Tested up to: 5.5
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -53,27 +53,28 @@ The backend looks & works similar to ACF, so you are familiar with setting up th
 
 Everything from the free version, plus:
 
-* Quantity-based fields: repeat fields if your visitors change product quantity.
 * More field types:
   * **File upload** - allowing your customers to upload (multiple) files.
   * **Image swatches** - multi and single choice options with images.
   * **Color swatches** - multi and single color options.
   * **Text swatches** - text options.
-  * **Paragraph** $ so you can add content and shortcodes to your product page.
+  * **Paragraph** - so you can add content and shortcodes to your product page.
   * **Image** - to add images.
   * **Section** - to group fields in a section.
 * The product image on the frontend can be changed when different options are selected.
 * More pricing options: formula-based pricing, quantity-based pricing, percentage-based pricing, value-based pricing, and character length pricing.
 * You can also give discounts (negative pricing) on options.
+* Quantity-based fields: repeat fields if your visitors change product quantity.
+* Works with page/product builders like Elementor, Oxygen, and Divi.
 * Variable builder for more complex pricing possibilities.
 * More options to attach one field group to multiple products at once (via product name, variation or category).
 * Support for multilingual stores through WPML or Polylang.
 * Works with your WooCommerce tax settings.
 * Support for multi-currency stores via the WOOCS plugin.
-* More integrations with other plugins & themes.
+* More integrations with other plugins & popular themes.
 * More options for text fields: min. and max. length, or HTML regex pattern.
 * Actions & filters so you can extend the plugin with additional features.
-* Better HTML output allowing you to easily style certain fields with CSS.
+* HTML output allowing you to more easily style certain aspects with CSS.
 * And more..!
 
 Find out more about the [pro version here](https://studiowombat.com/plugin/advanced-product-fields-for-woocommerce/)
@@ -98,6 +99,10 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
  You'll need WooCommerce 3.2.0 or higher, WordPress 4.7 or higher, and PHP 5.6 or higher to make this plugin work.
 
 == Changelog ==
+
+= 1.3.2 =
+ * Fix: minor styling issues in WP 5.5+.
+ * Fix: fixed "advanced" tab of Yoast SEO plugin not showing.
 
 = 1.3.1 =
  * Added: support for Polylang.
