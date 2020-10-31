@@ -74,11 +74,14 @@ namespace SW_WAPF\Includes\Classes {
 
                 $field = new Field();
                 $field->id = sanitize_text_field($raw_field['id']);
-                $field->key = sanitize_text_field($raw_field['key']);
-                $field->label = wp_kses($raw_field['label'], self::$allowed_html_minimal);
-                $field->description = wp_kses($raw_field['description'], self::$allowed_html_minimal);
+                if(isset($raw_field['key']))
+                    $field->key = sanitize_text_field($raw_field['key']);
+                if(isset($raw_field['label']))
+                    $field->label = wp_kses($raw_field['label'], self::$allowed_html_minimal);
+	            if(isset($raw_field['description']))
+                    $field->description = wp_kses($raw_field['description'], self::$allowed_html_minimal);
                 $field->type = sanitize_text_field($raw_field['type']);
-                $field->required = $raw_field['required'] == 'true' ? true : false;
+                $field->required = isset($raw_field['required']) && $raw_field['required'] == 'true' ? true : false;
                 if(isset($raw_field['class']))
                     $field->class = sanitize_html_class($raw_field['class']);
                 if(isset($raw_field['width']))
@@ -140,26 +143,29 @@ namespace SW_WAPF\Includes\Classes {
 
             }
 
-            foreach($raw['conditions'] as $raw_condition) {
-                $condition = new ConditionRuleGroup();
+            if(!empty($raw['conditions'])) {
+	            foreach ( $raw['conditions'] as $raw_condition ) {
+		            $condition = new ConditionRuleGroup();
 
-                foreach($raw_condition['rules'] as $raw_rule) {
-                    $rule = new ConditionRule();
+		            foreach ( $raw_condition['rules'] as $raw_rule ) {
+			            $rule = new ConditionRule();
 
-                    $rule->condition = sanitize_text_field($raw_rule['condition']);
-                    $rule->value = is_string($raw_rule['value']) ? sanitize_text_field($raw_rule['value']) : Enumerable::from($raw_rule['value'])->select(function($value){
-                        return array(
-                            'id'    => sanitize_text_field($value['id']),
-                            'text'  => sanitize_text_field($value['text'])
-                        );
-                    })->toArray();
-                    $rule->subject = sanitize_text_field($raw_rule['subject']);
+			            $rule->condition = sanitize_text_field( $raw_rule['condition'] );
+			            if(isset($raw_rule['value']))
+				            $rule->value     = is_string( $raw_rule['value'] ) ? sanitize_text_field( $raw_rule['value'] ) : Enumerable::from( $raw_rule['value'] )->select( function ( $value ) {
+					            return array(
+						            'id'   => sanitize_text_field( $value['id'] ),
+						            'text' => sanitize_text_field( $value['text'] )
+					            );
+				            } )->toArray();
+			            $rule->subject   = sanitize_text_field( $raw_rule['subject'] );
 
-                    $condition->rules[] = $rule;
-                }
+			            $condition->rules[] = $rule;
+		            }
 
-                $fg->rules_groups[] = $condition;
+		            $fg->rules_groups[] = $condition;
 
+	            }
             }
 
             return $fg;
