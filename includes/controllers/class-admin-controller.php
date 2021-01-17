@@ -388,7 +388,7 @@ namespace SW_WAPF\Includes\Controllers {
                 }
             } else {
                 $fg->id = 'p_' . $fg->id; 
-                update_post_meta( $post_id, '_wapf_fieldgroup', wp_slash(serialize($fg->to_array())));
+                update_post_meta( $post_id, '_wapf_fieldgroup', wp_slash($fg->to_array()));
             }
 
 

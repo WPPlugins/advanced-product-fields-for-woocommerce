@@ -9,15 +9,21 @@ namespace SW_WAPF\Includes\Classes
     class Html
     {
         private static $minimal_allowed_html = array(
-            'br'        => array(),
-            'hr'        => array(),
-            'a'         => array('href' => array(), 'target' => array()),
-            'i'         => array(),
-            'em'        => array(),
-            'strong'    => array(),
-            'b'         => array(),
-            'span'      => array('class' => array(), 'style' => array()),
-            'div'       => array('class' => array(), 'style' => array())
+	        'br'        => array(),
+	        'hr'        => array('class' => array(), 'style' => array()),
+	        'a'         => array('href' => array(), 'target' => array(), 'class' => array(), 'style' => array()),
+	        'i'         => array('class' => array(), 'style' => array()),
+	        'em'        => array('class' => array(), 'style' => array()),
+	        'strong'    => array('class' => array(), 'style' => array()),
+	        'b'         => array('class' => array(), 'style' => array()),
+	        'span'      => array('class' => array(), 'style' => array()),
+	        'div'       => array('class' => array(), 'style' => array()),
+	        'h1'      => array('class' => array(), 'style' => array()),
+	        'h2'      => array('class' => array(), 'style' => array()),
+	        'h3'      => array('class' => array(), 'style' => array()),
+	        'h4'      => array('class' => array(), 'style' => array()),
+	        'h5'      => array('class' => array(), 'style' => array()),
+	        'h6'      => array('class' => array(), 'style' => array()),
         );
 
         #region General views

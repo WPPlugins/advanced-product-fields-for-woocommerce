@@ -1,12 +1,12 @@
-=== Advanced Product Fields (Product Options) for WooCommerce ===
+=== Advanced Product Fields (Product Addons) for WooCommerce ===
 Contributors: studiowombat,maartenbelmans
-Tags: woocommerce, custom fields, product, addon, options
+Tags: woocommerce, product addons, product, addon, product options
 Requires at least: 4.5
-Tested up to: 5.5.1
+Tested up to: 5.5.3
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 
 Customize WooCommerce product pages with powerful and intuitive options ( = product add-ons).
 
@@ -99,6 +99,10 @@ Find out more about the [pro version here](https://studiowombat.com/plugin/advan
  You'll need WooCommerce 3.2.0 or higher, WordPress 4.7 or higher, and PHP 5.6 or higher to make this plugin work.
 
 == Changelog ==
+
+= 1.3.4 =
+ * Update: allow more HTML tags in field labels & descriptions (while still being secure).
+ * Fix: fixed an issue where saved product fields were serialized twice.
 
 = 1.3.3 =
  * Fix: fixed PHP some notices when saving fields in the backend.
