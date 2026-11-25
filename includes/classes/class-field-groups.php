@@ -14,39 +14,45 @@ namespace SW_WAPF\Includes\Classes {
 
         private static $all_groups_cache_key = 'field-groups-';
         private static $field_group_cache_key = 'field-group-';
-        public static $allowed_html_minimal = array(
-            'a' => array(
-                'href' => array(),
-                'title' => array(),
-                'target' => array(),
-                'class' => array()
-            ),
-            'b' => array('class' => array()),
-            'em' => array('class' => array()),
-            'strong' => array('class' => array()),
-            'i' => array('class' => array()),
-            'span' => array('style' => array(),'class' => array()),
-            'ul' => array('class' => array()),
-            'ol' => array('class' => array()),
-            'li' => array('class' => array()),
-            'br' => array()
-        );
+        public static $allowed_html_minimal = [
+            'a'         => [ 'href'  => ['protocols' => ['http', 'https', 'mailto']], 'title' => [], 'target'=> [], 'class' => [] ],
+            'b'         => ['class' => []],
+            'em'        => ['class' => [] ],
+            'strong'    => ['class' => [] ],
+            'i'         => ['class' => [] ],
+            'span'      => ['style' => [],'class' => [] ],
+            'ul'        => ['class' => [] ],
+            'ol'        => ['class' => [] ],
+            'li'        => ['class' => [] ],
+            'br'        => []
+        ];
 
         public static function field_group_to_raw_fields_json(FieldGroup $fg) {
             $json_array = json_decode(json_encode($fg->fields),true);
 
             foreach($json_array as &$field) {
+                // Everything in "options" has to be a property:
                 if (!empty($field["options"])) {
                     foreach ($field["options"] as $k => $v) {
                         $field[$k] = $v;
                     }
                     unset($field['options']);
                 }
+
+                // We renamed "paragraph" to "content" in 1.5.8 to be in line with pro version.
+                if( $field['type'] === 'paragraph') $field['type'] = 'content';
             }
+
+
 
             return $json_array;
         }
 
+        /**
+         * Will convert the JSON coming from to admin backend into a FieldGroup object.
+         * @param $raw
+         * @return FieldGroup
+         */
         public static function raw_json_to_field_group($raw) {
 
             $fg = new FieldGroup();
@@ -88,18 +94,18 @@ namespace SW_WAPF\Includes\Classes {
                     $field->width = intval($raw_field['width']);
 
                 if(isset($raw_field['choices'])) {
-                    $field->options['choices'] = array();
+                    $field->options['choices'] = [];
                     foreach ($raw_field['choices'] as $raw_choice) {
-                        $choice = array(
+                        $choice = [
                             'slug'      => sanitize_text_field($raw_choice['slug']),
                             'label'     => wp_kses($raw_choice['label'], self::$allowed_html_minimal),
                             'selected'  =>  $raw_choice['selected'] == 'true' ? true : false
-                        );
+                        ];
 
                         if(isset($raw_choice['pricing_type']))
                             $choice['pricing_type'] = sanitize_text_field($raw_choice['pricing_type']);
                         if(isset($raw_choice['pricing_amount']))
-                            $choice['pricing_amount'] = floatval($raw_choice['pricing_amount']);
+                            $choice['pricing_amount'] = floatval(Helper::normalize_string_decimal($raw_choice['pricing_amount']));
 
                         $field->options['choices'][] = $choice;
                     }
@@ -109,9 +115,15 @@ namespace SW_WAPF\Includes\Classes {
                     $field->options['placeholder'] = sanitize_text_field($raw_field['placeholder']);
                 if(isset($raw_field['default']))
                     $field->options['default'] = sanitize_text_field($raw_field['default']);
-
+	            if(isset($raw_field['p_content']))
+		            $field->options['p_content'] = sanitize_textarea_field($raw_field['p_content'] );
+                
+                if( isset( $raw_field['minimum'] ) &&  $raw_field['minimum'] !== '' ) $field->options['minimum'] = intval( $raw_field['minimum'] );
+                if( isset( $raw_field['maximum'] ) &&  $raw_field['maximum'] !== '' ) $field->options['maximum'] = intval( $raw_field['maximum'] );
+                
+                // Set other attributes as options.
                 foreach($raw_field as $k => $v) {
-                    if( in_array($k, ['id','key','label','description','default','placeholder','choices','conditionals','type','required','options','class','width','pricing','qty_based']) )
+                    if( in_array($k, [ 'maximum', 'minimum', 'id','key','label','description','default','placeholder','p_content','choices','conditionals','type','required','options','class','width','pricing','qty_based']) )
                         continue;
                     $field->options[sanitize_text_field($k)] = sanitize_textarea_field($v);
                 }
@@ -130,7 +142,7 @@ namespace SW_WAPF\Includes\Classes {
                         $rule = new ConditionalRule();
                         $rule->field = sanitize_text_field($raw_rule['field']);
                         $rule->value = sanitize_text_field($raw_rule['value']);
-                        $rule->condition = sanitize_text_field($raw_rule['condition']); 
+                        $rule->condition = sanitize_text_field($raw_rule['condition']); // make sure condition doesn't contain "<" or ">" as that is part of html entities.
 
                         $conditional->rules[] = $rule;
                     }
@@ -153,10 +165,10 @@ namespace SW_WAPF\Includes\Classes {
 			            $rule->condition = sanitize_text_field( $raw_rule['condition'] );
 			            if(isset($raw_rule['value']))
 				            $rule->value     = is_string( $raw_rule['value'] ) ? sanitize_text_field( $raw_rule['value'] ) : Enumerable::from( $raw_rule['value'] )->select( function ( $value ) {
-					            return array(
+					            return [
 						            'id'   => sanitize_text_field( $value['id'] ),
-						            'text' => sanitize_text_field( $value['text'] )
-					            );
+						            'text' => sanitize_text_field( $value['text'] ?? '' )
+					            ];
 				            } )->toArray();
 			            $rule->subject   = sanitize_text_field( $raw_rule['subject'] );
 
@@ -172,7 +184,12 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
-        public static function get_all($of_type) {
+        /**
+         * Get all field groups
+         * @param $of_type string
+         * @return FieldGroup[]
+         */
+        public static function get_all($of_type = 'product') {
 
             $cache_key = self::$all_groups_cache_key . $of_type;
 
@@ -180,21 +197,22 @@ namespace SW_WAPF\Includes\Classes {
 
             if($cached === false) {
 
-				$args = array(
+				$args = [
 					'numberposts'               => -1,
 					'post_type'                 => 'wapf_' . $of_type,
 					'posts_per_page'            => -1,
 					'post_status'               => 'publish',
-					'update_post_meta_cache'    => false    
-				);
+					'update_post_meta_cache'    => false    // We don't have meta keys so don't allow an extra DB query to cache them.
+				];
 
+	            // WPML support (this makes sure the CPT is filtered per language)
 	            if(function_exists('icl_get_languages')) {
 		            $args['suppress_filters'] = false;
 	            }
 
                 $posts = get_posts($args);
 
-                $groups = array();
+                $groups = [];
 
                 foreach ($posts as $post) {
                     $groups[] = self::process_data($post->post_content);
@@ -209,27 +227,37 @@ namespace SW_WAPF\Includes\Classes {
             return $cached;
         }
 
+        /**
+         * Get by the field group's ID.
+         * @param $id
+         * @throws
+         * @return FieldGroup | null
+         */
         public static function get_by_id($id) {
 
             global $post;
 
+            // Post ID is the current post we're viewing (handy for in backend)
             if($post && $post->ID == $id && in_array($post->post_type, wapf_get_setting('cpts')))
                 return self::process_data($post->post_content);
 
             $cache_key = self::$field_group_cache_key . $id;
 
+            // Is this single group already in cache?
             $cached = Cache::get($cache_key );
             if($cached !== false) {
                 return $cached;
             }
 
+            // The ID is not from the CPT but from the product meta directly.
             if(strpos($id, 'p_') !== false) {
                 $the_group = self::process_data(get_post_meta(intval(str_replace('p_','',$id)),'_wapf_fieldgroup', true));
                 Cache::set($cache_key,$the_group);
                 return $the_group;
             }
 
-            $types = array('product');
+            // If all groups are already in cache, loop them to get the correct group.
+            $types = ['product'];
 
             foreach($types as $type) {
                 $all_groups_cached = Cache::get(self::$all_groups_cache_key . $type);
@@ -247,11 +275,13 @@ namespace SW_WAPF\Includes\Classes {
                 }
             }
 
+            // Not in cache, fetch from DB
             $post = get_post(intval($id));
 
             if(!$post || !in_array($post->post_type,wapf_get_setting('cpts')))
                 return null;
 
+            // Add to cache and return
             $cached = self::process_data($post->post_content);
             Cache::set($cache_key,$cached);
 
@@ -261,7 +291,7 @@ namespace SW_WAPF\Includes\Classes {
 
         public static function get_by_ids(array $ids) {
 
-            $field_groups = array();
+            $field_groups = [];
 
             foreach($ids as $id) {
 
@@ -274,10 +304,15 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
+        /**
+         * Get all field groups that pass conditions (and thus should be displayed)
+         * @return FieldGroup[]
+         */
         public static function get_valid_field_groups($of_type) {
 
+            // Query for global field groups
             $field_groups = Field_Groups::get_all($of_type);
-            $valid_field_groups = array();
+            $valid_field_groups = [];
 
             foreach ($field_groups as $field_group) {
                 if(Conditions::is_field_group_valid($field_group))
@@ -301,8 +336,36 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
+	    public static function get_field_groups_of_product( $product ) {
+
+		    // Allow an ID to be passed in
+		    if( ! is_object( $product ) )
+			    $product = wc_get_product( $product );
+
+            if( empty( $product ) ) {
+                return [];
+            }
+
+		    $field_groups_of_product = [];
+		    $field_group_on_product = self::process_data(get_post_meta($product->get_id(),'_wapf_fieldgroup', true));
+
+		    if($field_group_on_product)
+			    array_push($field_groups_of_product, $field_group_on_product);
+
+		    $all_field_groups = self::get_all();
+
+		    foreach ($all_field_groups as $fg) {
+			    if(Conditions::is_field_group_valid_for_product($fg, $product))
+				    $field_groups_of_product[] = $fg;
+		    }
+
+		    return $field_groups_of_product;
+
+	    }
+
         public static function product_has_field_group($product) {
 
+            // Allow an ID to be passed in
             if(is_int($product))
                 $product = wc_get_product($product);
 
@@ -327,14 +390,23 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
+        /**
+         * save or update a post with a field group. If post_id is give, we update. Otherwise, insert.
+         * @param FieldGroup $fg
+         * @param $post_type
+         * @param null $post_id
+         * @param null $post_title
+         * @param null $status
+         * @return int
+         */
         public static function save(FieldGroup $fg, $post_type = 'wapf_product', $post_id = null, $post_title = null, $status = null) {
 
             $post_type = strtolower($post_type);
             $fg->type = $post_type;
 
-            $save = array(
+            $save = [
                 'post_type' => $post_type
-            );
+            ];
 
             if($post_id != null) {
                 $save['ID'] = $post_id;
@@ -347,18 +419,22 @@ namespace SW_WAPF\Includes\Classes {
             if($post_title != null)
                 $save['post_title'] = sanitize_text_field($post_title);
 
-            $save['post_content'] = wp_slash(serialize($fg->to_array()));
+            $save['post_content'] = Helper::wp_slash(serialize($fg->to_array()));
 
+            // Update or insert the post.
             if($post_id)
                 $id = wp_update_post($save);
             else {
+                // First insert
                 $id = wp_insert_post($save);
 
+                // Then update the returned ID on the Field Group.
                 $fg->id = $id;
-                $update_data = array(
+                $update_data = [
                     'ID'            => $id,
-                    'post_content'  => wp_slash(serialize($fg->to_array()))
-                );
+                    'post_content'  => Helper::wp_slash(serialize($fg->to_array()))
+                ];
+                // And update DB
                 wp_update_post($update_data);
             }
 
@@ -375,9 +451,9 @@ namespace SW_WAPF\Includes\Classes {
 
 	    public static function process_data($data) {
 
-			$unserialized = maybe_unserialize($data);
+			$unserialized = is_serialized( $data ) ? unserialize( $data, [ 'allowed_classes' => [ FieldGroup::class ] ] ) : $data;
 
-			if(is_array($unserialized)) {
+			if( is_array( $unserialized ) ) {
 				$fg = new FieldGroup();
 				return $fg->from_array($unserialized);
 			}

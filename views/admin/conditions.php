@@ -6,34 +6,44 @@ use SW_WAPF\Includes\Classes\Helper;
 <div rv-controller="ConditionsCtrl"
      data-raw-conditions="<?php echo Helper::thing_to_html_attribute_string($model['conditions']); ?>"
      data-fieldgroup-conditions="<?php echo Helper::thing_to_html_attribute_string($model['condition_options']); ?>"
-     data-wapf-type="<?php echo $model['post_type']; ?>"
+     data-wapf-type="<?php echo esc_attr( $model['post_type'] ); ?>"
 >
 
     <input type="hidden" name="wapf-conditions" rv-value="conditionsJson" />
-    <input type="hidden" name="wapf-fieldgroup-type" value="<?php echo $model['post_type'];?>" />
+    <input type="hidden" name="wapf-fieldgroup-type" value="<?php echo esc_attr( $model['post_type'] );?>" />
 
-    <div class="wapf-conditions-list">
+    <div class="apf-conditions-list">
 
-        <div class="wapf-conditions-list__body">
+        <div class="apf-conditions-list__body">
 
             <div class="wapf-field__setting">
                 <div class="wapf-setting__label">
-                    <label><?php _e('Rules','advanced-product-fields-for-woocommerce');?></label>
+                    <label><?php esc_html_e( 'Rules', 'advanced-product-fields-for-woocommerce' ) ?></label>
                     <p class="wapf-description">
-                        <?php _e("Add a set of rules to determine when this field group should appear.",'advanced-product-fields-for-woocommerce');?>
+                        <?php esc_html_e( 'Add a set of rules to determine when this field group should appear.', 'advanced-product-fields-for-woocommerce' ) ?>
                     </p>
                 </div>
                 <div class="wapf-setting__input">
                     <div rv-show="rulegroups | isEmpty" class="wapf-list--empty" style="display: <?php echo empty($model['conditions']) ? 'block' : 'none';?>;">
-                        <a href="#" class="button button-primary button-large" rv-on-click="addRuleGroup"><?php _e('Add your first rule','advanced-product-fields-for-woocommerce'); ?></a>
+                        <a href="#" class="button button-primary button-large" rv-on-click="addRuleGroup">
+                            <?php esc_html_e( 'Add your first rule', 'advanced-product-fields-for-woocommerce' ) ?>
+                        </a>
+                        <div style="text-align: center;padding-top:10px">
+                            <i><?php esc_html_e( 'If you don\'t add any rules, this field group will display on all products.', 'advanced-product-fields-for-woocommerce' ) ?></i>
+                        </div>
                     </div>
 
-                    <div style="width: 100%;" rv-each-group="rulegroups" rv-cloak rv-class="$index | prefix 'wapf-rulegroup-'">
+                    <div rv-show="rulegroups | isNotEmpty" style="width: 100%" >
+                        <div class="apf-conditions-wrapper" style="width: 100%">
+                        
+                        <div rv-each-group="rulegroups" rv-cloak rv-class="$index | prefix 'wapf-rulegroup-'">
 
-                        <div style="padding:5px;" rv-if="$index | gt 0"><b><?php _e('Or','advanced-product-fields-for-woocommerce');?></b></div>
+                        <div class="apf-conditions-divider" rv-if="$index | gt 0">
+                            <span><?php esc_html_e( 'or', 'advanced-product-fields-for-woocommerce' ) ?></span>
+                        </div>
 
                         <table style="width: 100%">
-                            <tr rv-each-rule="group.rules" rv-class="$index | prefix 'wapf-rulegroup-rule-'">
+                            <tr rv-each-rule="group.rules" rv-class="$index | prefix 'hide_del wapf-rulegroup-rule-'">
                                 <td style="width: 21%;">
                                     <select rv-on-change="onChangeRuleSubject" rv-value="rule.subject">
                                         <optgroup rv-each-group="activeConditionOptions" rv-label="group.group">
@@ -74,17 +84,37 @@ use SW_WAPF\Includes\Classes\Helper;
                                     </div>
 
                                 </td>
-                                <td style="width:15%; text-align: right;">
-                                    <a href="#" rv-show="group.rules | isLastIteration $index " rv-on-click="addRule" class="button button-small"><?php _e('And','advanced-product-fields-for-woocommerce'); ?></a>
-                                    <a href="#" rv-on-click="deleteRule" class="button button-small">x</a>
+
+                                <td style="width: 1%">
+                                    <button class="apf-button" rv-on-click="addRule" rv-show="group.rules | isLastIteration $index">
+                                        <span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 512 512"><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM232 344c0 13.3 10.7 24 24 24s24-10.7 24-24V280h64c13.3 0 24-10.7 24-24s-10.7-24-24-24H280V168c0-13.3-10.7-24-24-24s-24 10.7-24 24v64H168c-13.3 0-24 10.7-24 24s10.7 24 24 24h64v64z"></path></svg>
+                                        </span>
+                                        <span style="padding-left: 6px;text-transform: uppercase"><?php esc_html_e( 'And','advanced-product-fields-for-woocommerce' ); ?></span>
+                                    </button>
                                 </td>
+                                <td style="width: 1%">
+                                    <button class="apf-button-transparent" rv-on-click="deleteRule" title="<?php esc_attr_e( 'Delete rule', 'advanced-product-fields-for-woocommerce' ) ?>">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="14px" height="14px"><path d="M170.5 51.6L151.5 80h145l-19-28.4c-1.5-2.2-4-3.6-6.7-3.6H177.1c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80H368h48 8c13.3 0 24 10.7 24 24s-10.7 24-24 24h-8V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V128H24c-13.3 0-24-10.7-24-24S10.7 80 24 80h8H80 93.8l36.7-55.1C140.9 9.4 158.4 0 177.1 0h93.7c18.7 0 36.2 9.4 46.6 24.9zM80 128V432c0 17.7 14.3 32 32 32H336c17.7 0 32-14.3 32-32V128H80zm80 64V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V192c0-8.8 7.2-16 16-16s16 7.2 16 16z"></path></svg>
+                                    </button>
+                                </td>
+                                
                             </tr>
                         </table>
                     </div>
-                    <div rv-cloak style="width:100%;">
-                        <div class="wapf-conditions-list__footer" rv-show="rulegroups | isNotEmpty">
-                            <a href="#" class="button button-primary button-large" rv-on-click="addRuleGroup"><?php _e('Or','advanced-product-fields-for-woocommerce'); ?></a>
+                       
+                        <div rv-cloak style="width:100%;">
+                            <div class="apf-conditions-footer" rv-show="rulegroups | isNotEmpty">
+                                <button class="apf-button" rv-on-click="addRuleGroup">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 512 512"><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM232 344c0 13.3 10.7 24 24 24s24-10.7 24-24V280h64c13.3 0 24-10.7 24-24s-10.7-24-24-24H280V168c0-13.3-10.7-24-24-24s-24 10.7-24 24v64H168c-13.3 0-24 10.7-24 24s10.7 24 24 24h64v64z"></path></svg>
+                                    </span>
+                                    <span style="padding-left: 6px;text-transform: uppercase"><?php esc_html_e( 'Or', 'advanced-product-fields-for-woocommerce' ) ?></span>
+                                </button>
+                            </div>
                         </div>
+                        
+                    </div>
                     </div>
                 </div>
             </div>

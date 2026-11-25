@@ -4,72 +4,51 @@ namespace SW_WAPF\Includes\Classes {
 
     class Woocommerce_Service {
 
+        private static $display_options = null;
+
         public static function find_tags_by_name($term) {
 
             if(empty($term))
-                return array();
+                return [];
 
-            $tag_args = array(
+            $tag_args = [
                 'taxonomy'   => 'product_tag',
                 'orderby'    => 'name',
                 'order'      => 'ASC',
                 'hide_empty' => false,
                 'name__like' => $term
-            );
+            ];
 
             $product_tags = get_terms( $tag_args );
 
             if(!is_array($product_tags))
-                return array();
+                return [];
 
             return Enumerable::from($product_tags)->select(function($term){
-                return array('id' => $term->term_id, 'name' => $term->name);
+                return ['id' => $term->term_id, 'name' => $term->name];
             })->toArray();
 
         }
 
         public static function find_category_by_name($term) {
             if(empty($term))
-                return array();
+                return [];
 
-            $tag_args = array(
+            $tag_args = [
                 'taxonomy'   => 'product_cat',
                 'orderby'    => 'name',
                 'order'      => 'ASC',
                 'hide_empty' => false,
                 'name__like' => $term
-            );
+            ];
 
             $product_tags = get_terms( $tag_args );
 
             if(!is_array($product_tags))
-                return array();
+                return [];
 
             return Enumerable::from($product_tags)->select(function($term){
-                return array('id' => $term->term_id, 'name' => $term->name);
-            })->toArray();
-        }
-
-        public static function find_coupons_by_name($term){
-
-            if(empty($term))
-                return array();
-
-            $args = array(
-                'posts_per_page'   => 10,
-                'orderby'          => 'title',
-                'order'            => 'asc',
-                'post_type'        => 'shop_coupon',
-                'post_status'      => 'publish',
-            );
-
-            $coupons = get_posts( $args );
-
-            return Enumerable::from($coupons)->select(function($coupon){
-                return array(
-                    'name' => $coupon->post_title,
-                    'id' => $coupon->ID
-                );
+                return ['id' => $term->term_id, 'name' => $term->name];
             })->toArray();
         }
 
@@ -77,12 +56,12 @@ namespace SW_WAPF\Includes\Classes {
         {
 
             if(empty($term))
-                return array();
+                return [];
 
             $ds = new \WC_Product_Data_Store_CPT();
             $product_ids = $ds->search_products($term, '', false, true, 10);
 
-            $products = array();
+            $products = [];
 
             foreach($product_ids as $pid) {
                 if($pid === 0)
@@ -92,28 +71,29 @@ namespace SW_WAPF\Includes\Classes {
                 if(empty($product))
                     continue;
 
-                $products[] = array(
+                $products[] = [
                     'name' => $product->get_title(),
                     'id' => $product->get_id()
-                );
+                ];
 
             }
 
             return $products;
         }
 
+        // TODO: when Woo finally launches the version with custom product table, this will no longer work.
         public static function find_variations_by_name($term) {
 
             if(empty($term))
-                return array();
+                return [];
 
-            $args = array(
+            $args = [
                 'posts_per_page'    => -1,
                 'post_type'         => 'product_variation',
-                'post_status'       => array('publish', 'pending', 'draft', 'future', 'private', 'inherit'),
+                'post_status'       => ['publish', 'pending', 'draft', 'future', 'private', 'inherit'],
                 'fields'            => 'ids',
                 's'                 => $term
-            );
+            ];
 
             $variable_product_ids = get_posts($args);
 
@@ -132,10 +112,10 @@ namespace SW_WAPF\Includes\Classes {
                         $attributes[$key] = __('any', 'advanced-product-fields-for-woocommerce') . ' ' .  strtolower(wc_attribute_label(str_replace('attribute_', '', $key)));
                 }
 
-                $products[] = array(
+                $products[] = [
                     'name'  => sprintf('%s (%s)', $product->get_title(), join(', ',$attributes)),
                     'id'    => $id
-                );
+                ];
 
             }
 
@@ -143,6 +123,11 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
+        /**
+         * @param $id string
+         *
+         * @return \WC_Product
+         */
         public static function get_product($id)
         {
             $product = wc_get_product($id);
@@ -166,13 +151,20 @@ namespace SW_WAPF\Includes\Classes {
 
         public static function get_price_display_options() {
 
-            return array(
-                'format'      => get_woocommerce_price_format(),
-                'symbol'   => get_woocommerce_currency_symbol(),
-                'decimals'          => wc_get_price_decimals(),
-                'decimal'       => wc_get_price_decimal_separator(),
-                'thousand'      => wc_get_price_thousand_separator()
-            );
+            if(!self::$display_options) {
+
+                self::$display_options = [
+                    'format'        => get_woocommerce_price_format(),
+                    'symbol'        => get_woocommerce_currency_symbol(),
+                    'decimals'      => wc_get_price_decimals(),
+                    'decimal'       => wc_get_price_decimal_separator(),
+                    'thousand'      => wc_get_price_thousand_separator(),
+                    'trimzero'      => apply_filters( 'woocommerce_price_trim_zeros', false )
+                ];
+
+            }
+
+            return self::$display_options;
 
         }
     }

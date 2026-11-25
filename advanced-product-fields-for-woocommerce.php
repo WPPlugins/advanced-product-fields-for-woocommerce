@@ -1,14 +1,15 @@
 <?php
 /*
- * Plugin Name: Advanced Product Fields for WooCommerce
- * Plugin URI: https://studiowombat.com/plugin/advanced-product-fields-for-woocommerce
+ * Plugin Name: Advanced Product Fields (Product Addons) for WooCommerce
+ * Plugin URI: https://www.studiowombat.com/plugin/advanced-product-fields-for-woocommerce/?utm_source=apffree&utm_medium=plugin&utm_campaign=plugins
  * Description: Customize WooCommerce product pages with powerful and intuitive fields ( = product add-ons).
- * Version: 1.3.4
+ * Version: 1.7.5
  * Author: StudioWombat
- * Author URI: https://studiowombat.com/
+ * Author URI: https://www.studiowombat.com/?utm_source=apffree&utm_medium=plugin&utm_campaign=plugins
  * Text Domain: advanced-product-fields-for-woocommerce
- * WC requires at least: 3.2.0
- * WC tested up to: 4.7.0
+ * WC requires at least: 6.0
+ * WC tested up to: 11.3
+ * License: GPLv2 or later
 */
 
 if( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
@@ -39,7 +40,7 @@ spl_autoload_register('SW_WAPF_auto_loader');
 function wapf() {
 
     // version
-    $version = '1.3.4';
+    $version = '1.7.5';
 
     // globals
     global $wapf;
@@ -47,7 +48,7 @@ function wapf() {
     // initialize
     if( !isset($wapf) ) {
         $wapf = new \SW_WAPF\WAPF();
-        $wapf->initialize($version,__FILE__);
+        $wapf->initialize($version, __FILE__);
     }
 
     return $wapf;
@@ -56,3 +57,10 @@ function wapf() {
 
 // initialize
 wapf();
+
+// Declare HPOS compatibility.
+add_action( 'before_woocommerce_init', function() {
+    if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+    }
+} );

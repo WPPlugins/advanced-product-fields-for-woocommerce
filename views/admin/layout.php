@@ -16,48 +16,46 @@ use SW_WAPF\Includes\Classes\Field_Groups;
 
             <?php
 
-                Html::setting(array(
+                Html::setting([
                     'type'              => 'select',
                     'id'                => 'labels_position',
                     'label'             => __('Label position','advanced-product-fields-for-woocommerce'),
                     'description'       => __('Where should the label be positioned in relation to the field?','advanced-product-fields-for-woocommerce'),
-                    'options'           => array(
+                    'options'           => [
                         'above'         => __('Above the field', 'advanced-product-fields-for-woocommerce'),
                         'below'         => __('Below the field', 'advanced-product-fields-for-woocommerce'),
-                        /*'left'          => __('Left from the field', 'advanced-product-fields-for-woocommerce'),
-                        'right'         => __('Right from the field', 'advanced-product-fields-for-woocommerce'),*/
-                    ),
+                    ],
                     'is_field_setting'  => false
-                ));
+                ]);
 
-                Html::setting(array(
+                Html::setting([
                     'type'              => 'select',
                     'id'                => 'instructions_position',
                     'label'             => __('Instruction position','advanced-product-fields-for-woocommerce'),
                     'description'       => __('Where should the instructions be positioned?','advanced-product-fields-for-woocommerce'),
-                    'options'           => array(
+                    'options'           => [
                         'label'         => __('Below the label', 'advanced-product-fields-for-woocommerce'),
                         'field'         => __('Below the field', 'advanced-product-fields-for-woocommerce'),
-                    ),
+                    ],
                     'is_field_setting'  => false
-                ));
+                ]);
 
-                Html::setting(array(
+                Html::setting([
                     'type'              => 'true-false',
                     'id'                => 'mark_required',
                     'label'             => __('Mark required fields','advanced-product-fields-for-woocommerce'),
                     'description'       => __('Add a *-symbol next to required fields.','advanced-product-fields-for-woocommerce'),
                     'is_field_setting'  => false
-                ));
+                ]);
 
-                Html::setting(array(
-	            'type'              => 'true-false',
-	            'id'                => 'product_image',
-	            'label'             => __('Change product image','advanced-product-fields-for-woocommerce'),
-	            'description'       => __('Should the product image change when options are selected?','advanced-product-fields-for-woocommerce'),
-	            'is_field_setting'  => true,
-	            'pro'               => true
-            ));
+                Html::setting([
+                    'type'              => 'true-false',
+                    'id'                => 'product_image',
+                    'label'             => __('Change product image','advanced-product-fields-for-woocommerce'),
+                    'description'       => __('Should the product image change when options are selected?','advanced-product-fields-for-woocommerce'),
+                    'is_field_setting'  => true,
+                    'pro'               => true
+                ]);
 
             ?>
 

@@ -10,90 +10,99 @@ namespace SW_WAPF\Includes\Classes {
     {
         public static function get_field_visibility_conditions() {
 
-            $options = array(
-                array(
-                    'type'          => 'text',
-                    'conditions'    => array(
-                        array('value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'),
-                        array('value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'),
-                        array('value' => '==contains', 'label' => __('Value contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true),
-                    )
-                ),
-                array(
-                    'type'          => 'email',
-                    'conditions'    => array(
-                        array('value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'),
-                        array('value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'),
-                        array('value' => '==contains', 'label' => __('Value contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true),
-                    )
-                ),
-                array(
-                    'type'          => 'url',
-                    'conditions'    => array(
-                        array('value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'),
-                        array('value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'),
-                        array('value' => '==contains', 'label' => __('Value contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true),
-                    )
-                ),
-                array(
-                    'type'          => 'number',
-                    'conditions'    => array(
-                        array('value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'),
-                        array('value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'),
-                        array('value' => 'gt', 'label' => __('Value is greater than','advanced-product-fields-for-woocommerce'), 'type' => 'number'),
-                        array('value' => 'lt', 'label' => __('Value is lesser than','advanced-product-fields-for-woocommerce'), 'type' => 'number'),
-                        array('value' => '==contains', 'label' => __('Value contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true),
-                    )
-                ),
-                array(
-                    'type'          => 'textarea',
-                    'conditions'    => array(
-                        array('value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'),
-                        array('value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'),
-                        array('value' => '==contains', 'label' => __('Value contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true),
-                    )
-                ), array(
-                    'type'          => 'true-false',
-                    'conditions'    => array(
-                        array('value' => 'check', 'label' => __('Is checked', 'advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '!check', 'label' => __('Is not checked', 'advanced-product-fields-for-woocommerce'), 'type' => false)
-                    )
-                ), array(
-                    'type'          => 'select',
-                    'conditions'    => array(
-                        array('value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'),
-                        array('value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'),
-                    )
-                ), array(
-                    'type'          => 'checkboxes',
-                    'conditions'    => array(
-                        array('value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'),
-                        array('value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'),
-                    )
-                ), array(
-                    'type'          => 'radio',
-                    'conditions'    => array(
-                        array('value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false),
-                        array('value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'),
-                        array('value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'),
-                    )
-                ),
-            );
+	        $options = [
+		        [
+			        'type'          => 'text',
+			        'conditions'    => [
+				        ['value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'],
+				        ['value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'],
+				        ['value' => '==contains', 'label' => __('Value contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true],
+                        ['value' => '!=contains', 'label' => __('Value doesn\'t contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true],
+			        ]
+		        ],
+		        [
+			        'type'          => 'email',
+			        'conditions'    => [
+				        ['value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'],
+				        ['value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'],
+				        ['value' => '==contains', 'label' => __('Value contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true],
+                        ['value' => '!=contains', 'label' => __('Value doesn\'t contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true],
+
+                    ]
+		        ],
+		        [
+			        'type'          => 'url',
+			        'conditions'    => [
+				        ['value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'],
+				        ['value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'],
+				        ['value' => '==contains', 'label' => __('Value contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true],
+                        ['value' => '!=contains', 'label' => __('Value doesn\'t contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true],
+
+                    ]
+		        ],
+		        [
+			        'type'          => 'number',
+			        'conditions'    => [
+				        ['value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'],
+				        ['value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'],
+				        ['value' => 'gt', 'label' => __('Value is greater than','advanced-product-fields-for-woocommerce'), 'type' => 'number'],
+				        ['value' => 'lt', 'label' => __('Value is lesser than','advanced-product-fields-for-woocommerce'), 'type' => 'number'],
+				        ['value' => '==contains', 'label' => __('Value contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true],
+                        ['value' => '!=contains', 'label' => __('Value doesn\'t contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true],
+
+                    ]
+		        ],
+		        [
+			        'type'          => 'textarea',
+			        'conditions'    => [
+				        ['value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'],
+				        ['value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'text'],
+				        ['value' => '==contains', 'label' => __('Value contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true],
+                        ['value' => '!=contains', 'label' => __('Value doesn\'t contains (Pro only)','advanced-product-fields-for-woocommerce'), 'type' => 'text', 'pro' => true],
+
+                    ]
+		        ], [
+			        'type'          => 'true-false',
+			        'conditions'    => [
+				        ['value' => 'check', 'label' => __('Is checked', 'advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '!check', 'label' => __('Is not checked', 'advanced-product-fields-for-woocommerce'), 'type' => false]
+			        ]
+		        ], [
+			        'type'          => 'select',
+			        'conditions'    => [
+				        ['value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'],
+				        ['value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'],
+			        ]
+		        ], [
+			        'type'          => 'checkboxes',
+			        'conditions'    => [
+				        ['value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'],
+				        ['value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'],
+			        ]
+		        ], [
+			        'type'          => 'radio',
+			        'conditions'    => [
+				        ['value' => 'empty', 'label' => __('Value is empty','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '!empty', 'label' => __('Value is any value','advanced-product-fields-for-woocommerce'), 'type' => false],
+				        ['value' => '==', 'label' => __('Value is equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'],
+				        ['value' => '!=', 'label' => __('Value is not equal to','advanced-product-fields-for-woocommerce'), 'type' => 'options'],
+			        ]
+		        ],
+	        ];
 
            return $options;
 
@@ -101,114 +110,125 @@ namespace SW_WAPF\Includes\Classes {
 
         public static function get_fieldgroup_visibility_conditions() {
 
-            $product_options = array(
+	        $product_options = [
+		        [
+			        'group'                 => __('User','advanced-product-fields-for-woocommerce'),
+			        'children'              => [
+				        [
+					        'id'            => 'auth',
+					        'label'         => __('Authentication','advanced-product-fields-for-woocommerce'),
+					        'conditions'    => [
+						        [
+							        'id'    => 'auth',
+							        'label' => __('Logged in', 'advanced-product-fields-for-woocommerce'),
+							        'value' => []
+                                ], [
+		        'id'    => '!auth',
+		        'label' => __('Not logged in', 'advanced-product-fields-for-woocommerce'),
+		        'value' => []
+	        ]
+                            ]
+                        ],[
+		        'id'            => 'role',
+		        'label'         => __('User role','advanced-product-fields-for-woocommerce'),
+		        'pro'           => true,
+		        'conditions'    => []
+	        ]
+                    ]
+                ],
+                [
+	                'group'                 => __('Product', 'advanced-product-fields-for-woocommerce'),
+	                'children'              => [
+		                [
+			                'id'            => 'product',
+			                'label'         => __('Product', 'advanced-product-fields-for-woocommerce'),
+			                'conditions'    => [
+				                [
+					                'id'    => 'product',
+					                'label' => __('Is equal to','advanced-product-fields-for-woocommerce'),
+					                'value' => [
+						                'type'          => 'select2',
+						                'placeholder'   => __("Search a product...",'advanced-product-fields-for-woocommerce'),
+						                'action'        => 'wapf_search_products',
+						                'single'        => true
+					                ]
+				                ],
+				                [
+					                'id'    => '!product',
+					                'label' => __('Is not equal to','advanced-product-fields-for-woocommerce'),
+					                'value' => [
+						                'type'          => 'select2',
+						                'placeholder'   => __("Search a product...",'advanced-product-fields-for-woocommerce'),
+						                'action'        => 'wapf_search_products',
+						                'single'        => true
+					                ]
+				                ],
+				                [
+					                'id'    => 'products',
+					                'label' => __('In list','advanced-product-fields-for-woocommerce'),
+					                'value' => [
+						                'type'          => 'select2',
+						                'placeholder'   => __("Search a product...",'advanced-product-fields-for-woocommerce'),
+						                'action'        => 'wapf_search_products',
+					                ]
+				                ],
+				                [
+					                'id'    => '!products',
+					                'label' => __('Not in list','advanced-product-fields-for-woocommerce'),
+					                'value' => [
+						                'type'          => 'select2',
+						                'placeholder'   => __("Search a product...",'advanced-product-fields-for-woocommerce'),
+						                'action'        => 'wapf_search_products',
+					                ]
+				                ],
+			                ]
+		                ], [
+			                'id'            => 'product_variation',
+			                'label'         => __('Product variation', 'advanced-product-fields-for-woocommerce'),
+			                'pro'           => true,
+			                'conditions'    => []
+		                ],
+		                [
+			                'id'            => 'var_attr',
+			                'label'         => __('Product attribute', 'advanced-product-fields-for-woocommerce'),
+			                'pro'           => true,
+			                'conditions'    => []
+		                ], [
+			                'id'            => 'product_cat',
+			                'label'         => __('Product category', 'advanced-product-fields-for-woocommerce'),
+			                'pro'           => true,
+			                'conditions'    => []
+		                ],
+		                [
+			                'id'            => 'ptag',
+			                'label'         => __('Product tag', 'advanced-product-fields-for-woocommerce'),
+			                'pro'           => true,
+			                'conditions'    => []
+		                ],
+		                [
+			                'id'            => 'product_type',
+			                'label'         => __('Product type', 'advanced-product-fields-for-woocommerce'),
+			                'pro'           => true,
+			                'conditions'    => []
+		                ]
 
-                array(
-                    'group'                 => __('User','advanced-product-fields-for-woocommerce'),
-                    'children'              => array(
-                        array(
-                            'id'            => 'auth',
-                            'label'         => __('Authentication','advanced-product-fields-for-woocommerce'),
-                            'conditions'    => array(
-                                array(
-                                    'id'    => 'auth',
-                                    'label' => __('Logged in', 'advanced-product-fields-for-woocommerce'),
-                                    'value' => array()
-                                ), array(
-                                    'id'    => '!auth',
-                                    'label' => __('Not logged in', 'advanced-product-fields-for-woocommerce'),
-                                    'value' => array()
-                                )
-                            )
-                        ),array(
-                            'id'            => 'role',
-                            'label'         => __('User role','advanced-product-fields-for-woocommerce'),
-                            'pro'           => true,
-                            'conditions'    => array(
-                            )
-                        )
-                    )
-                ),
-                array(
-                    'group'                 => __('Product', 'advanced-product-fields-for-woocommerce'),
-                    'children'              => array(
-                        array(
-                            'id'            => 'product',
-                            'label'         => __('Product', 'advanced-product-fields-for-woocommerce'),
-                            'conditions'    => array(
-                                array(
-                                    'id'    => 'product',
-                                    'label' => __('Is equal to','advanced-product-fields-for-woocommerce'),
-                                    'value' => array(
-                                        'type'          => 'select2',
-                                        'placeholder'   => __("Search a product...",'advanced-product-fields-for-woocommerce'),
-                                        'action'        => 'wapf_search_products',
-                                        'single'        => true
-                                    )
-                                ),
-                                array(
-                                    'id'    => '!product',
-                                    'label' => __('Is not equal to','advanced-product-fields-for-woocommerce'),
-                                    'value' => array(
-                                        'type'          => 'select2',
-                                        'placeholder'   => __("Search a product...",'advanced-product-fields-for-woocommerce'),
-                                        'action'        => 'wapf_search_products',
-                                        'single'        => true
-                                    )
-                                ),
-                                array(
-                                    'id'    => 'products',
-                                    'label' => __('In list','advanced-product-fields-for-woocommerce'),
-                                    'value' => array(
-                                        'type'          => 'select2',
-                                        'placeholder'   => __("Search a product...",'advanced-product-fields-for-woocommerce'),
-                                        'action'        => 'wapf_search_products',
-                                    )
-                                ),
-                                array(
-                                    'id'    => '!products',
-                                    'label' => __('Not in list','advanced-product-fields-for-woocommerce'),
-                                    'value' => array(
-                                        'type'          => 'select2',
-                                        'placeholder'   => __("Search a product...",'advanced-product-fields-for-woocommerce'),
-                                        'action'        => 'wapf_search_products',
-                                    )
-                                ),
-
-                            )
-                        ), array(
-                            'id'            => 'product_variation',
-                            'label'         => __('Product variation', 'advanced-product-fields-for-woocommerce'),
-                            'pro'           => true,
-                            'conditions'    => array()
-                        ), array(
-                            'id'            => 'product_cat',
-                            'label'         => __('Product category', 'advanced-product-fields-for-woocommerce'),
-                            'pro'           => true,
-                            'conditions'    => array()
-                        ),
-                        array(
-                            'id'            => 'product_type',
-                            'label'         => __('Product type', 'advanced-product-fields-for-woocommerce'),
-                            'pro'           => true,
-                            'conditions'    => array()
-                        )
-
-                    )
-                )
-            );
+	                ]
+                ]
+            ];
 
             $product_options = apply_filters('wapf/condition_options_products', $product_options);
 
-            return array('wapf_product' => $product_options);
+            return ['wapf_product' => $product_options];
         }
 
         public static function is_field_group_valid(FieldGroup $field_group)
         {
 
+            // No rules are set, so it's valid.
             if(empty($field_group->rules_groups))
                 return true;
 
+            // Check rule group validity (in "or" fashion)
             foreach ($field_group->rules_groups as $rule_group) {
                 if(self::is_rule_group_valid($rule_group))
                     return true;
@@ -235,11 +255,13 @@ namespace SW_WAPF\Includes\Classes {
             if(empty($group->rules))
                 return true;
 
+            // Allow to pass in a product to check for that, instead of the current viewing product.
             foreach ($group->rules as $rule) {
 
                 $value = $rule->value;
 
-                if(is_array($value) && count($value) > 0 && isset($value[0]['text']))
+                // Prepare 'value' to a proper array if needed.
+                if(is_array($value) && count($value) > 0 && isset($value[0]['id']))
                     $value = Enumerable::from($value)->select(function($x) {
                         return $x['id'];
                     })->toArray();
@@ -257,6 +279,7 @@ namespace SW_WAPF\Includes\Classes {
         {
 
             switch ($condition) {
+                // User-related
                 case 'auth':
                     return is_user_logged_in() === true;
                 case '!auth':
@@ -267,6 +290,7 @@ namespace SW_WAPF\Includes\Classes {
             $product = empty($product) ? $GLOBALS['product'] : $product;
 
             switch ($condition) {
+                // Product tests
                 case 'product':
                 case 'products':
                     return self::is_current_product($product, (array)$value) === true;
@@ -279,7 +303,7 @@ namespace SW_WAPF\Includes\Classes {
 
         }
 
-        private static function is_current_product($product, $product_ids = array()) {
+        private static function is_current_product($product, $product_ids = []) {
 
             if(empty($product_ids))
                 return false;

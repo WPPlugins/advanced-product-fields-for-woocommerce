@@ -19,38 +19,48 @@ namespace SW_WAPF\Includes\Controllers {
 
     class Admin_Controller{
 
-        private $clamp = 5;
-
         public function __construct()
         {
-            add_action( 'admin_enqueue_scripts',                                array($this, 'register_assets') );
-            add_action('admin_menu',                                            array($this, 'admin_menus'));
-            add_filter('plugin_action_links_' . wapf_get_setting('basename'),   array($this, 'add_plugin_action_links'));
+            // Cover the basics
+            add_action( 'admin_enqueue_scripts',                                [$this, 'register_assets']);
+            add_action('admin_menu',                                            [$this, 'admin_menus']);
+            add_filter('plugin_action_links_' . wapf_get_setting('basename'),   [$this, 'add_plugin_action_links']);
 
-            add_action('current_screen',                                        array($this, 'setup_screen'));
-            add_action('admin_notices',                                         array($this, 'display_preloader'));
+            // Setup screen and post saving
+            add_action('current_screen',                                        [$this, 'setup_screen']);
+            add_action('admin_notices',                                         [$this, 'display_preloader']);
             foreach(wapf_get_setting('cpts') as $cpt) {
-                add_action('save_post_' . $cpt,                                 array($this, 'save_post'), 10, 3);
+                add_action('save_post_' . $cpt,                                 [$this, 'save_post'], 10, 3);
             }
 
-            add_filter('woocommerce_settings_tabs_array',                       array($this,'woocommerce_settings_tab'), 100);
-            add_action('woocommerce_settings_tabs_wapf_settings',               array($this,'woocommerce_settings_screen'));
-            add_action( 'woocommerce_update_options_wapf_settings',             array($this, 'update_woo_settings') );
+            // WooCommerce settings screen
+            add_filter('woocommerce_settings_tabs_array',                       [$this,'woocommerce_settings_tab'], 100);
+            add_action('woocommerce_settings_tabs_wapf_settings',               [$this,'woocommerce_settings_screen']);
+            add_action( 'woocommerce_update_options_wapf_settings',             [$this, 'update_woo_settings']);
 
-            add_filter( 'woocommerce_product_data_tabs',                        array($this, 'add_product_tab'));
-            add_action( 'woocommerce_product_data_panels',                      array($this, 'customfields_options_product_tab_content') );
-            add_action( 'woocommerce_process_product_meta_simple',              array($this, 'save_fieldgroup_on_product'));
-            add_action( 'woocommerce_process_product_meta_variable',            array($this, 'save_fieldgroup_on_product'));
+            // WooCommerce "edit product" screen
+            add_filter( 'woocommerce_product_data_tabs',                        [$this, 'add_product_tab']);
+            add_action( 'woocommerce_product_data_panels',                      [$this, 'customfields_options_product_tab_content']);
+            add_action( 'woocommerce_process_product_meta_simple',              [$this, 'save_fieldgroup_on_product']);
+            add_action( 'woocommerce_process_product_meta_variable',            [$this, 'save_fieldgroup_on_product']);
 
-            add_action('wp_ajax_wapf_search_products',                          array($this, 'search_woo_products'));
-            add_action('wp_ajax_wapf_search_coupons',                           array($this, 'search_woo_coupons'));
-            add_action('wp_ajax_wapf_search_tags',                              array($this, 'search_woo_tags'));
-            add_action('wp_ajax_wapf_search_cat',                               array($this, 'search_woo_categories'));
-            add_action('wp_ajax_wapf_search_variations',                        array($this, 'search_woo_variations'));
+            // Ajax
+            add_action('wp_ajax_wapf_search_products',                          [$this, 'search_woo_products']);
+
+            add_filter('admin_footer_text',                                     [$this, 'change_footer']);
 
         }
 
         #region Basics
+
+        public function change_footer() {
+            if(
+                (isset($_GET['page']) && $_GET['page'] === 'wapf-field-groups') ||
+                $this->is_screen(wapf_get_setting('cpts'))
+            ) {
+                return '<div style="font-size: 1.13em;padding:15px;background:#fff;border:1px solid #c4c4c7">This plugin is free - if you find it useful, please <a style="color:inherit;font-weight: bold;text-decoration: none;" href="https://wordpress.org/support/plugin/advanced-product-fields-for-woocommerce/reviews/#new-post" target="_blank">leave a quick ⭐⭐⭐⭐⭐ rating</a>. Your support helps the plugin grow and ensures we can keep improving the free version. <i>Thank you!</i></div>';
+            }
+        }
 
         public function register_assets() {
 
@@ -63,34 +73,43 @@ namespace SW_WAPF\Includes\Controllers {
                 $url =  trailingslashit(wapf_get_setting('url')) . 'assets/';
                 $version = wapf_get_setting('version');
 
-                wp_enqueue_style('wapf-admin-css', $url . 'css/admin.min.css', array(), $version);
-                wp_enqueue_script('wapf-admin-js', $url . 'js/admin.min.js', array('jquery','wp-color-picker'), $version, false); 
+                wp_enqueue_style('wapf-admin-css', $url . 'css/admin.min.css', [], $version);
+                wp_enqueue_script('wapf-admin-js', $url . 'js/admin.min.js', ['jquery','wp-color-picker'], $version, false); // Make sure colorpicker is loaded as well.
+                // Styles & scripts for media selector
                 wp_enqueue_media();
+                // Add the color picker css file
                 wp_enqueue_style( 'wp-color-picker' );
 
-                wp_localize_script( 'wapf-admin-js', 'wapf_language',array(
+                wp_localize_script( 'wapf-admin-js', 'wapf_language', [
                     'title_required'        => __("Please add a field group title first.", 'advanced-product-fields-for-woocommerce'),
-                    'fields_required'       => __("Please add some fields first.", 'advanced-product-fields-for-woocommerce'),
-                    'field_limit'           => __('You can only add 5 fields in the free version. Please consider upgrading to premium to support our product. Thank you!','advanced-product-fields-for-woocommerce'),
-                    'fieldgroup_limit'      => __("You've reached the amount of field groups you can create in the free version. Please consider upgrading to premium to add unlimited field groups. Thank you!",'advanced-product-fields-for-woocommerce')
-                ));
+                    'fields_required'       => __("Please add some input fields first.", 'advanced-product-fields-for-woocommerce'),
+                    'fieldgroup_limit'      => __("You've reached the amount of groups you can create in the free version. Please consider upgrading to premium to add unlimited field groups. Thank you!",'advanced-product-fields-for-woocommerce')
+                ]);
 
-                $localize_array = array(
+                $localize_array = [
 	                'ajaxUrl'               => admin_url( 'admin-ajax.php' ),
-	                'isWooProductScreen'    => $this->is_screen('product')
-                );
+	                'isWooProductScreen'    => $this->is_screen('product'),
+                    'nonce'                 => wp_create_nonce( 'wapf_search_products' ),
+                    'priceDecimalSep'       => wc_get_price_decimal_separator(),
+                    'priceThousandSep'      => wc_get_price_thousand_separator(),
+                ];
 
-	            if($this->is_screen(wapf_get_setting('cpts'))) {
-	                $localize_array['clamp'] = $this->clamp;
-	                $localize_array['fieldgroupCount'] = Helper::get_fieldgroup_counts()['publish'];
-	            }
+                wp_localize_script( 'wapf-admin-js', 'wapf_config', $localize_array );
 
-                wp_localize_script('wapf-admin-js', 'wapf_config', $localize_array);
+                // Woo's admin script validates .wc_input_price inputs (decimal separator errors) via delegated handlers, so it catches our dynamically rendered price inputs too.
+                wp_enqueue_script( 'woocommerce_admin' );
 
-                wp_dequeue_script('autosave');
+                // Don't do autosave
+                wp_dequeue_script( 'autosave' );
+
+                // Add CSS variable for admin color.
+                add_action( 'admin_head', function() {
+                    global $_wp_admin_css_colors;
+                    $active_color_scheme = get_user_option( 'admin_color' );
+                    echo '<style>:root{ --apf-primary-color: ' . $_wp_admin_css_colors[ $active_color_scheme]->colors[2] . ';--apf-secondary-color: ' . Helper::lighten_darken_hex( $_wp_admin_css_colors[ $active_color_scheme]->colors[2], 0.2 ) . ';--apf-tertiary-color: ' . Helper::lighten_darken_hex( $_wp_admin_css_colors[ $active_color_scheme]->colors[2], 0.9 ) . ' }</style>';
+                });
+                
             }
-
-
 
         }
 
@@ -100,19 +119,19 @@ namespace SW_WAPF\Includes\Controllers {
 
             add_submenu_page(
                 'woocommerce',
-                __('Product Fields','advanced-product-fields-for-woocommerce'),
-                __('Product Fields','advanced-product-fields-for-woocommerce'),
+                __('Product Input Fields','advanced-product-fields-for-woocommerce'),
+                __('Product Input Fields','advanced-product-fields-for-woocommerce'),
                 $cap,
                 'wapf-field-groups',
-                array($this,'render_field_group_list')
+                [$this,'render_field_group_list']
             );
         }
 
         public function add_plugin_action_links($links) {
-            $links = array_merge( array(
+            $links = array_merge( [
                 '<a href="' . esc_url( admin_url( '/admin.php?page=wc-settings&tab=wapf_settings' ) ) . '">' . __( 'Settings', 'advanced-product-fields-for-woocommerce' ) . '</a>',
                 '<a href="' . esc_url( admin_url( '/admin.php?page=wapf-field-groups' ) ) . '">' . __( 'Global fields', 'advanced-product-fields-for-woocommerce' ) . '</a>'
-            ), $links );
+            ], $links );
 
             return $links;
         }
@@ -130,40 +149,37 @@ namespace SW_WAPF\Includes\Controllers {
             if(!$post)
                 return false;
 
-	        if(wp_count_posts('wapf_product')->publish >= $this->clamp) {
-		        add_action( 'admin_notices', array($this,'show_duplicate_clamped_notice') );
-		        return false;
-	        }
+            // Capability check for safety
+            if ( ! current_user_can( wapf_get_setting('capability') ) ) {
+                return false;
+            }
+
+            // Nonce check
+            if ( empty( $_GET['_dupenonce'] ) || ! wp_verify_nonce( $_GET['_dupenonce'], 'wapf_duplicate' ) ) {
+                return false;
+            }
 
             $fg = Field_Groups::get_by_id($post_id);
 	        if(empty($fg))
 		        return false;
 
-            $fg->id = null;
+            $this->make_unique($fg);
 
-	        foreach($fg->fields as $f){
-		        $f->id = uniqid();
-	        }
-
+            // Unhook to avoid infinite loop when calling wp_update_post (see note: https://codex.wordpress.org/Plugin_API/Action_Reference/save_post)
             foreach(wapf_get_setting('cpts') as $cpt) {
-                remove_action('save_post_' . $cpt, array($this, 'save_post'), 10);
+                remove_action('save_post_' . $cpt, [$this, 'save_post'], 10);
             }
 
             Field_Groups::save($fg,$post->post_type,null,$post->post_title . ' - '. __('Copy','advanced-product-fields-for-woocommerce'), 'publish' );
 
+            // Re-hook
             foreach(wapf_get_setting('cpts') as $cpt) {
-                remove_action( 'save_post_' . $cpt, array($this, 'save_post'),10 );
+                add_action( 'save_post_' . $cpt, [$this, 'save_post'],10 );
             }
 
-            return true;
-        }
-
-        public function show_duplicate_clamped_notice() {
-	        ?>
-	        <div class="notice error my-acf-notice is-dismissible">
-		        <p><?php _e( "Sorry :( We can't duplicate this field group. You've reached the amount of field groups allowed in the free version. Consider removing an old field group or upgrading to premium for unlimited field groups.", 'advanced-product-fields-for-woocommerce' ); ?></p>
-	        </div>
-	        <?php
+            wp_safe_redirect( remove_query_arg([ 'wapf_duplicate', '_dupenonce' ]) );
+            exit;
+            
         }
 
         #endregion
@@ -171,11 +187,13 @@ namespace SW_WAPF\Includes\Controllers {
         #region WooCommerce product backend
 
         public function add_product_tab($tabs) {
-            $tabs['customfields'] = array(
-                'label'		=> __( 'Custom fields', 'advanced-product-fields-for-woocommerce' ),
+            
+            $tabs['customfields'] = [
+                'label'		=> __( 'Product input fields', 'advanced-product-fields-for-woocommerce' ),
                 'target'	=> 'customfields_options',
-                'class'		=> array( 'show_if_simple', 'show_if_variable'  ),
-            );
+                'class'		=> ['show_if_simple', 'show_if_variable'],
+            ];
+            
             return $tabs;
         }
 
@@ -183,23 +201,28 @@ namespace SW_WAPF\Includes\Controllers {
 
             echo '<div id="customfields_options" class="panel woocommerce_options_panel">';
 
-            echo '<h4 class="wapf-product-admin-title">' .  __('Fields','advanced-product-fields-for-woocommerce') .' &mdash; <span style="opacity:.5;">'.__('Add some custom fields to this group.','advanced-product-fields-for-woocommerce').'</span>' . '</h4>';
-
+            echo '<div class="wapf-admin">';
+            
+            echo '<h4 class="wapf-product-admin-title">' .  esc_html__('Input Fields','advanced-product-fields-for-woocommerce') .' &mdash; <span style="opacity:.5;">'. esc_html__('Add input fields to this product', 'advanced-product-fields-for-woocommerce').'</span>' . '</h4>';
+            
             $this->display_field_group_fields(true);
 
+            // Hide field group settings and make them default to only the product.
             echo '<div style="display:none;">';
             $this->display_field_group_conditions(true);
             echo '</div>';
 
-            echo '<h4 class="wapf-product-admin-title">' .  __('Layout','advanced-product-fields-for-woocommerce') .' &mdash; <span style="opacity:.5;">'.__('Field group layout settings','advanced-product-fields-for-woocommerce').'</span>' . '</h4>';
+            echo '<h4 class="wapf-product-admin-title">' .  esc_html__('Layout','advanced-product-fields-for-woocommerce') .' &mdash; <span style="opacity:.5;">'. esc_html__('Field group layout settings','advanced-product-fields-for-woocommerce').'</span>' . '</h4>';
             $this->display_field_group_layout(true);
-
+            
+            echo '</div>';
             echo '</div>';
         }
 
         public function save_fieldgroup_on_product($post_id) {
+            // Nothing filled out - remove if it already existed
+            // The conditions aren't checked: a product's own group doesn't use them, and they're empty when the group has no rules.
             if(empty($_POST['wapf-fields']) ||
-                empty($_POST['wapf-conditions']) ||
                 empty($_POST['wapf-layout'])) {
                 delete_post_meta($post_id,'_wapf_fieldgroup');
                 return;
@@ -221,42 +244,51 @@ namespace SW_WAPF\Includes\Controllers {
         }
 
         public function get_settings() {
-            $settings = array();
+            $settings = [];
 
-            $settings[] = array(
+            $settings[] = [
                 'name'      => __( 'Product field settings', 'advanced-product-fields-for-woocommerce' ),
                 'type'      => 'title',
-            );
+            ];
 
-            $settings[] = array(
+            $settings[] = [
                 'name'      => __( 'Show in cart', 'advanced-product-fields-for-woocommerce' ),
                 'id'        => 'wapf_settings_show_in_cart',
                 'type'      => 'checkbox',
                 'default'   => 'yes',
                 'desc'      => __( "Show on customer's cart page.", 'advanced-product-fields-for-woocommerce' ),
                 'desc_tip'  => __('When a user has filled out your fields, should they be summarized on their cart page after adding the product to their cart?', 'advanced-product-fields-for-woocommerce')
-            );
+            ];
 
-            $settings[] = array(
+            $settings[] = [
                 'name'      => __( 'Show on checkout', 'advanced-product-fields-for-woocommerce' ),
                 'id'        => 'wapf_settings_show_in_checkout',
                 'type'      => 'checkbox',
                 'default'   => 'yes',
                 'desc'      => __( "Show on the checkout page.", 'advanced-product-fields-for-woocommerce' ),
                 'desc_tip'  => __('When a user has filled out your fields, should they be summarized on their checkout page?', 'advanced-product-fields-for-woocommerce')
-            );
+            ];
 
-            $settings[] = array(
+            $settings[] = [
                 'name'      => __( '"Add to cart" button text', 'advanced-product-fields-for-woocommerce' ),
                 'type'      => 'text',
                 'id'        => 'wapf_add_to_cart_text',
-                'desc_tip'  => __( 'When a product has custom fields, what should the "add to cart" button say?.', 'advanced-product-fields-for-woocommerce' ),
+                'desc_tip'  => __( 'When a product has custom fields, what should the "add to cart" button say?', 'advanced-product-fields-for-woocommerce' ),
                 'default'   => __('Select options','advanced-product-fields-for-woocommerce')
-            );
+            ];
 
-            $settings[] = array(
+            $settings[] = [
+                'name'      => __( 'Show price hints', 'advanced-product-fields-for-woocommerce' ),
+                'id'        => 'wapf_show_pricing_hints',
+                'type'      => 'checkbox',
+                'default'   => 'yes',
+                'desc'      => __( 'Show price hints.', 'advanced-product-fields-for-woocommerce' ),
+                'desc_tip'  => __( 'When an option changes the final product price, a pricing hint is shown next to the option. You can disable that here.', 'advanced-product-fields-for-woocommerce' )
+            ];
+
+            $settings[] = [
                 'type'      => 'sectionend',
-            );
+            ];
 
             return $settings;
         }
@@ -268,59 +300,16 @@ namespace SW_WAPF\Includes\Controllers {
         #endregion
 
         #region Ajax Functions
-
-        public function search_woo_categories() {
-
-            if( !current_user_can(wapf_get_setting('capability')) ) {
-                echo json_encode(array());
-                wp_die();
-            }
-
-            echo json_encode(Woocommerce_Service::find_category_by_name($_POST['q']));
-            wp_die();
-        }
-
-        public function search_woo_tags() {
-
-            if( !current_user_can(wapf_get_setting('capability')) ) {
-                echo json_encode(array());
-                wp_die();
-            }
-
-            echo json_encode(Woocommerce_Service::find_tags_by_name($_POST['q']));
-            wp_die();
-        }
-
-        public function search_woo_coupons() {
-
-            if( !current_user_can(wapf_get_setting('capability')) ) {
-                echo json_encode(array());
-                wp_die();
-            }
-
-            echo json_encode(Woocommerce_Service::find_coupons_by_name($_POST['q']));
-            wp_die();
-        }
-
-        public function search_woo_variations() {
-
-            if( !current_user_can(wapf_get_setting('capability')) ) {
-                echo json_encode(array());
-                wp_die();
-            }
-
-            echo json_encode(Woocommerce_Service::find_variations_by_name($_POST['q']));
-            wp_die();
-        }
-
         public function search_woo_products() {
 
+            check_ajax_referer( 'wapf_search_products' );
+
             if( !current_user_can(wapf_get_setting('capability')) ) {
-                echo json_encode(array());
+                echo json_encode([]);
                 wp_die();
             }
 
-            echo json_encode(Woocommerce_Service::find_products_by_name($_POST['q']));
+            echo json_encode(Woocommerce_Service::find_products_by_name( $_POST['q'] ?? '' ) );
             wp_die();
         }
 
@@ -330,40 +319,43 @@ namespace SW_WAPF\Includes\Controllers {
 
         public function save_post($post_id, $post, $update) {
 
+            // Don't do anything when this is a revision or autosave.
             if (defined('DOING_AUTOSAVE') || is_int(wp_is_post_autosave($post)) || is_int(wp_is_post_revision($post))) {
                 return;
             }
 
+            // AJAX? Not used here
             if (defined('DOING_AJAX') && DOING_AJAX) {
                 return;
             }
 
+            // Don't save an auto-draft
             if (isset($post->post_status) && $post->post_status === 'auto-draft')
                 return;
 
+            // Bail early if request is unauthorized.
             if( !current_user_can(wapf_get_setting('capability')) ) {
                 return;
             }
 
+            // Verify nonce
             if(wp_verify_nonce($_POST['_wpnonce'],'update-post_' . $post_id) === false)
                 return;
-
-	        if(!$update && array_sum((array)wp_count_posts('wapf_product'))>= $this->clamp)
-	        	return;
 
             $this->save($post_id, true);
 
         }
 
         private function save($post_id, $saving_cpt = true) {
+            // Clear all cache as it will be stale.
             Cache::clear();
 
-            $raw = array(
+            $raw = [
                 'id'            => $post_id,
-                'fields'        => array(),
-                'conditions'    => array(),
+                'fields'        => [],
+                'conditions'    => [],
                 'type'          => $_REQUEST['wapf-fieldgroup-type']
-            );
+            ];
 
             if(isset($_POST['wapf-fields']))
                 $raw['fields'] = json_decode(wp_unslash($_POST['wapf-fields']), true);
@@ -376,19 +368,23 @@ namespace SW_WAPF\Includes\Controllers {
 
             $fg = Field_Groups::raw_json_to_field_group($raw);
 
+            // We're saving from the cpt (global field group)
             if($saving_cpt) {
+                // Unhook to avoid infinite loop when calling wp_update_post (see note: https://codex.wordpress.org/Plugin_API/Action_Reference/save_post)
                 foreach(wapf_get_setting('cpts') as $cpt) {
-                    remove_action('save_post_' . $cpt, array($this, 'save_post'), 10);
+                    remove_action('save_post_' . $cpt, [$this, 'save_post'], 10);
                 }
 
                 Field_Groups::save($fg,$_REQUEST['wapf-fieldgroup-type'], $post_id);
 
+                // Re-hook
                 foreach(wapf_get_setting('cpts') as $cpt) {
-                    remove_action( 'save_post_' . $cpt, array($this, 'save_post'),10 );
+                    add_action( 'save_post_' . $cpt, [$this, 'save_post'],10 );
                 }
             } else {
-                $fg->id = 'p_' . $fg->id; 
-                update_post_meta( $post_id, '_wapf_fieldgroup', wp_slash($fg->to_array()));
+                $fg->id = 'p_' . $fg->id; // Prefix the ID so we know this is from a single product instead of the custom post type.
+                // We're saving on the product itself
+                update_post_meta( $post_id, '_wapf_fieldgroup', Helper::wp_slash($fg->to_array()));
             }
 
 
@@ -411,17 +407,26 @@ namespace SW_WAPF\Includes\Controllers {
 
         public function setup_screen() {
 
+            // If on main list screen
             if($this->is_screen('woocommerce_page_wapf-field-groups')) {
                $this->maybe_duplicate();
             }
 
+            // If on "add field group" screens, add metaboxes
             $cpts = wapf_get_setting('cpts');
-            if($this->is_screen($cpts)) {
-
+            
+            if( $this->is_screen($cpts) ) {
+                
+                // Add a class to the body.
+                add_filter('admin_body_class', function($classes) {
+                    $classes .= ' wapf-admin';
+                    return $classes;
+                });
+                    
                 add_meta_box(
                     'wapf-field-list',
-                    __('Fields','advanced-product-fields-for-woocommerce') .' &mdash; <span style="opacity:.5;">'.__('Add some custom fields to this group.','advanced-product-fields-for-woocommerce').'</span>',
-                    array($this, 'display_field_group_fields'),
+                    __('Inputs','advanced-product-fields-for-woocommerce') .' &mdash; <span style="opacity:.5;">'.__('Add input fields to this group','advanced-product-fields-for-woocommerce').'</span>',
+                    [$this, 'display_field_group_fields'],
                     $cpts,
                     'normal',
                     'high'
@@ -429,8 +434,8 @@ namespace SW_WAPF\Includes\Controllers {
 
                 add_meta_box(
                     'wapf-field-group-conditions',
-                    __('Conditions','advanced-product-fields-for-woocommerce') .' &mdash; <span style="opacity:.5;">'.__('When should this field group be displayed?','advanced-product-fields-for-woocommerce').'</span>',
-                    array($this, 'display_field_group_conditions'),
+                    __('Visibility conditions','advanced-product-fields-for-woocommerce') .' &mdash; <span style="opacity:.5;">'.__('When should these input fields be displayed?','advanced-product-fields-for-woocommerce').'</span>',
+                    [$this, 'display_field_group_conditions'],
                     $cpts,
                     'normal',
                     'high'
@@ -438,8 +443,8 @@ namespace SW_WAPF\Includes\Controllers {
 
                 add_meta_box(
                     'wapf-field-group-layout',
-                    __('Layout','advanced-product-fields-for-woocommerce') .' &mdash; <span style="opacity:.5;">'.__('Field group layout settings','advanced-product-fields-for-woocommerce').'</span>',
-                    array($this, 'display_field_group_layout'),
+                    __('Layout','advanced-product-fields-for-woocommerce') .' &mdash; <span style="opacity:.5;">'.__('Various layout settings','advanced-product-fields-for-woocommerce').'</span>',
+                    [$this, 'display_field_group_layout'],
                     $cpts,
                     'normal',
                     'high'
@@ -452,6 +457,7 @@ namespace SW_WAPF\Includes\Controllers {
         public function display_field_group_layout($for_product_admin = false) {
 
             $model = $this->create_layout_model($for_product_admin);
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo Html::view("admin/layout", $model);
 
         }
@@ -459,23 +465,26 @@ namespace SW_WAPF\Includes\Controllers {
         public function display_field_group_conditions($for_product_admin = false) {
 
             $model = $this->create_conditions_model($for_product_admin);
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo Html::view("admin/conditions", $model);
         }
 
-        public function display_field_group_fields($for_product_admin = false) {
+        public function display_field_group_fields( $for_product_admin = false ) {
 
-            $model = $this->create_field_group_model($for_product_admin);
-            echo Html::view("admin/field-list", $model);
+            $model = $this->create_field_group_model( $for_product_admin );
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            echo Html::view('admin/field-list', $model );
 
         }
 
         private function create_layout_model($for_product_admin = false) {
 
+            // Defaults
            $fg = new FieldGroup();
-           $model = array(
+           $model = [
                'layout' => $fg->layout,
                'type'   => $fg->type
-           );
+           ];
 
             global $post;
             if(is_bool($for_product_admin) && $for_product_admin)
@@ -492,14 +501,17 @@ namespace SW_WAPF\Includes\Controllers {
 
         private function create_conditions_model($for_product_admin = false) {
 
-            $model = array(
+            // Defaults.
+            $model = [
                 'condition_options' => Conditions::get_fieldgroup_visibility_conditions(),
-                'conditions'        => array(),
-                'post_type'         => isset($_GET['post_type']) ? $_GET['post_type'] : 'wapf_product'
-            );
+                'conditions'        => [],
+                'post_type'         => 'wapf_product'
+            ];
 
             global $post;
 
+            // We're showing this on the WC product edit screen, so we set the conditions
+            // ourselves to match the product.
             if(is_bool($for_product_admin) && $for_product_admin) {
 
                 $field_group_raw = get_post_meta($post->ID, '_wapf_fieldgroup', true);
@@ -523,13 +535,15 @@ namespace SW_WAPF\Includes\Controllers {
 
         }
 
-        private function create_field_group_model($for_product_admin = false) {
+        private function create_field_group_model( $for_product_admin = false ) {
 
-            $model = array(
-                'fields'            => array(),
+            // Defaults.
+            $model = [
+                'fields'            => [],
                 'condition_options' => Conditions::get_field_visibility_conditions(),
-                'type'              => 'wapf_product'
-            );
+                'type'              => 'wapf_product',
+                'for_product_admin' => $for_product_admin
+            ];
 
             global $post;
 
@@ -553,12 +567,13 @@ namespace SW_WAPF\Includes\Controllers {
             $list = new Wapf_List_Table();
             $list->prepare_items();
 
-            $model = array(
+            $model = [
                 'title'         => __('Product Field Groups', 'advanced-product-fields-for-woocommerce'),
                 'can_create'    => current_user_can($cap),
                 'count'         =>  Helper::get_fieldgroup_counts()['publish']
-            );
+            ];
 
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             Html::wp_list_table('cpt-list-table',$model,$list);
 
         }
@@ -607,7 +622,7 @@ namespace SW_WAPF\Includes\Controllers {
             $rule = new ConditionRule();
             $rule->subject = 'product';
             $rule->condition = 'product';
-            $rule->value = array(array('id' => $post_id, 'text' => ''));
+            $rule->value = [ ['id' => $post_id, 'text' => ''] ];
             $rule_group->rules[] = $rule;
 
             $field_group = new FieldGroup();
@@ -615,6 +630,33 @@ namespace SW_WAPF\Includes\Controllers {
             $field_group->rules_groups[] = $rule_group;
 
             return $field_group;
+        }
+
+        private function make_unique(&$fg) {
+
+            $fg->id = null;
+
+
+            // Give the fields a new ID.
+            foreach($fg->fields as $f) {
+
+                $old_id = $f->id;
+                $f->id = uniqid();
+
+                // Replace old ID's in field conditionals with this new id.
+                foreach ($fg->fields as $f2){
+                    if($f2->has_conditionals()){
+                        foreach($f2->conditionals as $c) {
+                            foreach ($c->rules as $r) {
+                                if($r->field === $old_id)
+                                    $r->field = $f->id;
+                            }
+                        }
+                    }
+                }
+
+            }
+
         }
 
         #endregion

@@ -8,39 +8,88 @@ namespace SW_WAPF\Includes\Classes
 
     class Html
     {
-        private static $minimal_allowed_html = array(
-	        'br'        => array(),
-	        'hr'        => array('class' => array(), 'style' => array()),
-	        'a'         => array('href' => array(), 'target' => array(), 'class' => array(), 'style' => array()),
-	        'i'         => array('class' => array(), 'style' => array()),
-	        'em'        => array('class' => array(), 'style' => array()),
-	        'strong'    => array('class' => array(), 'style' => array()),
-	        'b'         => array('class' => array(), 'style' => array()),
-	        'span'      => array('class' => array(), 'style' => array()),
-	        'div'       => array('class' => array(), 'style' => array()),
-	        'h1'      => array('class' => array(), 'style' => array()),
-	        'h2'      => array('class' => array(), 'style' => array()),
-	        'h3'      => array('class' => array(), 'style' => array()),
-	        'h4'      => array('class' => array(), 'style' => array()),
-	        'h5'      => array('class' => array(), 'style' => array()),
-	        'h6'      => array('class' => array(), 'style' => array()),
-        );
+	    private static $minimal_allowed_html = [
+		    'br'        => [],
+		    'hr'        => ['class' => [], 'style' => []],
+		    'a'         => ['href' => ['protocols' => ['http', 'https', 'mailto']], 'target' => [], 'class' => [], 'style' => []],
+		    'i'         => ['class' => [], 'style' => []],
+		    'em'        => ['class' => [], 'style' => []],
+		    'strong'    => ['class' => [], 'style' => []],
+		    'b'         => ['class' => [], 'style' => []],
+		    'span'      => ['class' => [], 'style' => []],
+		    'div'       => ['class' => [], 'style' => []],
+		    'h1'      => ['class' => [], 'style' => []],
+		    'h2'      => ['class' => [], 'style' => []],
+		    'h3'      => ['class' => [], 'style' => []],
+		    'h4'      => ['class' => [], 'style' => []],
+		    'h5'      => ['class' => [], 'style' => []],
+		    'h6'      => ['class' => [], 'style' => []],
+	    ];
+        
+        public static $allow_only_svg = [
+            'svg' => [
+                'xmlns' => true,
+                'viewbox' => true,
+                'width' => true,
+                'height' => true,
+                'fill' => true,
+                'stroke' => true,
+            ],
+            'g' => [
+                'fill' => true,
+                'stroke' => true,
+            ],
+            'path' => [
+                'd' => true,
+                'fill' => true,
+                'stroke' => true,
+                'stroke-width' => true,
+                'fill-rule' => true,
+            ],
+            'circle' => [
+                'cx' => true,
+                'cy' => true,
+                'r' => true,
+                'fill' => true,
+            ],
+            'rect' => [
+                'x' => true,
+                'y' => true,
+                'width' => true,
+                'height' => true,
+                'fill' => true,
+            ],
+        ];
 
-        #region General views
+	    #region General views
+        /**
+         * Echo a view
+         * @param $view
+         * @param $model
+         */
         public static function partial($view, $model = null)
         {
             ob_start();
             $dir = trailingslashit(wapf_get_setting('path')) . 'views/' . $view;
             include $dir . '.php';
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo ob_get_clean();
         }
 
+        /**
+         * return a view.
+         * @param $view
+         * @param $model
+         *
+         * @return string
+         */
         public static function view($view, $model = null)
         {
             ob_start();
             $dir = trailingslashit(wapf_get_setting('path')) . 'views/' . $view;
 
             include $dir . '.php';
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             return ob_get_clean();
         }
 
@@ -48,18 +97,19 @@ namespace SW_WAPF\Includes\Classes
 
         #region Admin Functions
 	    public static function help_modal($text,$title = '', $button_text = '') {
-		    $model = array(
+		    $model = [
 			    'content'   => $text,
 			    'title'     => $title,
 			    'button'    => $button_text
-		    );
+		    ];
 		    ob_start();
 		    $path = trailingslashit(wapf_get_setting('path')) . 'views/admin/help-modal.php';
 		    include $path;
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		    echo ob_get_clean();
 	    }
 
-        public static function setting($model = array()) {
+        public static function setting($model = []) {
 
             if(!isset($model['type']))
                 return;
@@ -67,13 +117,15 @@ namespace SW_WAPF\Includes\Classes
             ob_start();
             $dir = trailingslashit(wapf_get_setting('path')) . 'views/admin/settings/' . $model['type'];
             include $dir . '.php';
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo ob_get_clean();
         }
 
-        public static function admin_field($field = array(), $type = 'wapf_product') {
+        public static function admin_field($field = [], $type = 'wapf_product') {
             ob_start();
             $path = trailingslashit(wapf_get_setting('path')) . 'views/admin/field.php';
             include $path;
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo ob_get_clean();
         }
 
@@ -81,30 +133,33 @@ namespace SW_WAPF\Includes\Classes
             ob_start();
             $path = trailingslashit(wapf_get_setting('path')) . 'views/admin/'.$view_name.'.php';
             include $path;
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo ob_get_clean();
         }
         #endregion
 
         #region Product-related Functions
-        public static function product_totals($product) {
+        public static function product_totals( $product ) {
 
-            $product_id = $product->get_id();
-	        $product_type = $product->get_type() === 'variation' ? 'variable' : $product->get_type();
-            $product_price = wc_get_price_to_display($product);
+            $product_id     = $product->get_id();
+	        $product_type   = $product->get_type() === 'variation' ? 'variable' : $product->get_type();
+            $product_price  = wc_get_price_to_display( $product );
 
             ob_start();
-            $path = trailingslashit(wapf_get_setting('path')) . 'views/frontend/product-totals.php';
+            $path = trailingslashit( wapf_get_setting( 'path' ) ) . 'views/frontend/product-totals.php';
             include $path;
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             $totals_html = ob_get_clean();
 
-            echo apply_filters('wapf/html/product_totals',$totals_html, $product);
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            echo apply_filters( 'wapf/html/product_totals', $totals_html, $product );
 
         }
         #endregion
 
         #region Field Groups and Fields
 
-        public static function field_group($product, FieldGroup $field_group, $data = array()) {
+        public static function field_group($product, FieldGroup $field_group, $data = [] ) {
 
             if(empty($field_group) || empty($field_group->fields))
                 return '';
@@ -112,20 +167,26 @@ namespace SW_WAPF\Includes\Classes
             ob_start();
             $dir = trailingslashit(wapf_get_setting('path')) . 'views/frontend/field-group.php';
             include $dir;
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             return ob_get_clean();
 
         }
 
         public static function field($product,Field $field, $fieldgroup_id) {
 
-            $model = array(
+            $model = [
             	'product'           => $product,
                 'field'             => $field,
                 'field_value'       => self::field_value($field),
                 'field_attributes'  => self::field_attributes($product,$field,$fieldgroup_id)
-            );
+            ];
 
-            return self::view('frontend/fields/' . $field->type, $model);
+            // Prior to 1.5.7, the "paragraph" file name would be used but then if they upgrade
+            // to premium, it would throw error because there "content.php" is used.
+            // We can probably delete this a year after 1.5.7 is released.
+            $file_name = sanitize_key( $field->type === 'paragraph' ? 'content' : $field->type );
+
+            return self::view('frontend/fields/' . $file_name, $model);
         }
 
         public static function field_description(Field $field) {
@@ -138,11 +199,11 @@ namespace SW_WAPF\Includes\Classes
 
         public static function field_container_classes(Field $field) {
 
-            $extra_classes = apply_filters('wapf/field_classes/' . $field->key, array());
-            $classes = array('wapf-field-container','wapf-field-' . $field->type);
+            $extra_classes = apply_filters( 'wapf/field_container_classes/' . $field->id, [] );
+            $classes = ['wapf-field-container','wapf-field-' . $field->type];
 
             if(!empty($field->class))
-                $classes[] = $field->class;
+                $classes[] = sanitize_html_class($field->class);
 
             if(!empty($field->conditionals))
                 $classes[] = 'wapf-hide';
@@ -152,7 +213,7 @@ namespace SW_WAPF\Includes\Classes
 
         public static function field_container_attributes(Field $field){
 
-            $attributes = array('for' => $field->id);
+            $attributes = ['for' => $field->id];
 
             return Enumerable::from($attributes)->join(function($value,$key){
                 if($value)
@@ -163,33 +224,42 @@ namespace SW_WAPF\Includes\Classes
 
         public static function field_label(Field $field, $product, $show_required_symbol = true) {
 
-            $label = '<span>' . wp_kses($field->label, self::$minimal_allowed_html) .'</span>';
+            $label = '<span>' . wp_kses( $field->label, self::$minimal_allowed_html ) .'</span>';
 
-            if($show_required_symbol && $field->required)
-                $label .= ' <abbr class="required" title="' . esc_attr__( 'required', 'woocommerce' ) . '">*</abbr>';
+            if( $show_required_symbol && $field->required )
+                $label .= ' <abbr class="required" title="' . esc_attr__( 'required', 'advanced-product-fields-for-woocommerce' ) . '">*</abbr>';
 
-            if($field->pricing_enabled() && $field->type !== 'true-false' && !$field->is_choice_field())
-                $label .= ' <span class="wapf-pricing-hint">('. Helper::format_pricing_hint($field->pricing->type, $field->pricing->amount,$product,'shop') .')</span>';
+            if( $field->pricing_enabled() && $field->type !== 'true-false' && ! $field->is_choice_field() && Helper::show_pricing_hints() ) {
+                $label .= ' <span class="wapf-pricing-hint">(' . Helper::format_pricing_hint( $field->pricing->type, $field->pricing->amount, $product, 'shop' ) . ')</span>';
+            }
 
             return $label;
         }
 
+        public static function frontend_option_pricing_hint( $option, $product ): string {
+
+            if( ! Helper::show_pricing_hints() || empty( $option['pricing_type'] ) || $option['pricing_type'] === 'none' )
+                return '';
+
+            return ' <span class="wapf-pricing-hint">(' . Helper::format_pricing_hint( $option['pricing_type'], $option['pricing_amount'], $product, 'shop' ) . ')</span>';
+        }
+
         private static function field_attributes($product,Field $field, $field_group_id) {
 
-            $extra_classes = apply_filters('wapf/field_classes/' . $field->key, array());
-            $classes = array('wapf-input');
+            $extra_classes = apply_filters('wapf/field_classes/' . $field->id, [] );
+            $classes = ['wapf-input'];
 
-            $field_attributes = array(
+            $field_attributes = [
                 'name'              => 'wapf[field_'.$field->id.']',
-                'class'             => implode(' ',array_merge(array_map('sanitize_html_class',$extra_classes,$classes))),
+                'class'             => implode(' ',array_merge( array_map( 'sanitize_html_class', $extra_classes ), $classes ) ),
                 'data-is-required'  => $field->required,
                 'data-field-id'     => $field->id
-            );
+            ];
 
             if($field->required)
                 $field_attributes['required'] = '';
 
-            if($field->type !== 'select' && $field->pricing_enabled() ) { 
+            if($field->type !== 'select' && $field->pricing_enabled() ) { // Select lists will have to pricing attributes on their <option> elements.
                 $field_attributes['data-wapf-price'] = Helper::adjust_addon_price( $product,$field->pricing->amount, $field->pricing->type, 'shop' );
 
                 $field_attributes['data-wapf-pricetype'] = $field->pricing->type;
@@ -201,18 +271,21 @@ namespace SW_WAPF\Includes\Classes
             if(isset($field->options['placeholder']))
                 $field_attributes['placeholder'] = $field->options['placeholder'];
 
-            if(isset($field->options['minimum']))
+            if( isset($field->options['minimum']) && $field->options['minimum'] !== '' )
                 $field_attributes['min'] = $field->options['minimum'];
 
-            if(isset($field->options['maximum']))
+            if( isset( $field->options['maximum'] ) && $field->options['maximum'] !== '')
                 $field_attributes['max'] = $field->options['maximum'];
 
             if($field->type === 'true-false' && isset($field->options['default']) && $field->options['default'] === 'checked')
                 $field_attributes['checked'] = '';
 
+            if(isset($field->options['number_type']) && $field->options['number_type'] !== 'int')
+                $field_attributes['step'] = $field->options['number_type'];
+
             return Enumerable::from($field_attributes)->join(function($value,$key){
-                if($value)
-                    return $key . '="' . esc_attr($value) .'"';
+                if( $value !== '' )
+                    return $key . '="' . esc_attr( $value ) .'"';
                 else return $key;
             },' ');
 
@@ -220,9 +293,18 @@ namespace SW_WAPF\Includes\Classes
 
         private static function field_value(Field $field) {
 
-            $value = empty($field->options['default']) ? '' : esc_html($field->options['default']);
+	        if( $field->type === 'paragraph' || $field->type === 'content' ) {
+		        return empty($field->options['p_content']) ?
+			        '' :
+			        esc_html( $field->options['p_content'] );
+	        }
+            
+            if( $field->type === 'number' ) {
+                return isset( $field->options['default'] ) && $field->options['default'] !== '' ? esc_attr( $field->options['default'] ) : '';
+            }
 
-            return $value;
+            return empty($field->options['default']) ? '' : esc_attr($field->options['default']);
+
         }
 
         #endregion

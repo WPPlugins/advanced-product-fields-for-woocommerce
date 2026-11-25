@@ -2,6 +2,7 @@
 /** @var array $model */
 use SW_WAPF\Includes\Classes\Helper;
 use SW_WAPF\Includes\Classes\Enumerable;
+use SW_WAPF\Includes\Classes\Html;
 
 if(!empty($model['field']->conditionals))
     $dependencies = Helper::thing_to_html_attribute_string($model['field']->conditionals);
@@ -11,15 +12,15 @@ if(!empty($model['field']->options['choices'])) {
     echo '<div class="wapf-radios">';
 
     foreach ($model['field']->options['choices'] as $option) {
-        $unique = mt_rand(10000,99999);
-        $attributes = array(
+        $unique = wp_rand(10000,99999);
+        $attributes = [
             'id'            => $unique, //'wapf_field_' . $model['field']->id .'_' . $option['slug'],
             'name'          => sprintf('wapf[field_%s]', $model['field']->id),
             'class'         => 'wapf-input',
             'type'          => 'radio',
             'data-field-id' => $model['field']->id,
             'value'         => $option['slug'],
-        );
+        ];
         if($model['field']->required)
             $attributes['required'] = '';
         if(isset($dependencies))
@@ -32,7 +33,7 @@ if(!empty($model['field']->options['choices'])) {
             $attributes['data-wapf-pricetype'] = $option['pricing_type'];
         }
 
-        $wrapper_classes = array('wapf-checkable');
+        $wrapper_classes = ['wapf-checkable'];
         if(isset($attributes['checked']))
             $wrapper_classes[] = 'wapf-checked';
 
@@ -45,7 +46,7 @@ if(!empty($model['field']->options['choices'])) {
                     return $key . '="' . esc_attr($value) .'"';
                 else return $key;
             },' '),
-            esc_html($option['label']) . (isset($option['pricing_type']) && $option['pricing_type'] === 'none' ? '' : ' <span class="wapf-pricing-hint">('. Helper::format_pricing_hint($option['pricing_type'], $option['pricing_amount'],$model['product'],'shop') .')</span>')
+            esc_html($option['label']) . Html::frontend_option_pricing_hint( $option, $model['product'] )
         );
 
     }
